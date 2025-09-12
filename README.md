@@ -7,5 +7,4 @@
 - Integrante 4: Gonzalo Garcia Fontenla
 - Integrante 5: Mateo Nicolas Hernandez
 
-## Enunciado
-[Enunciado parte 0](https://docs.google.com/document/d/1KDxkSyRVhbX9jvAFQfhLXnBIpCIDfMOOi_L-Acc1WAU/edit?tab=t.0#heading=h.csnyxti7soc4)
+## [Enunciado](https://docs.google.com/document/d/1vaAtAC_s1R9IJ_BEY2hRz6CniXYnY8xO4MWqz5ilUu0/edit?tab=t.0#heading=h.csnyxti7soc4)
