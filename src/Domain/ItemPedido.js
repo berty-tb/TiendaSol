@@ -1,15 +1,16 @@
-export class ItemPedido{
-  constructor(producto, cantidad, precioUnitario){
-    this.producto = producto;
-    this.cantidad = cantidad;
-    this.precioUnitario = precioUnitario;
-  }
+export class ItemPedido {
+    constructor(producto, cantidad, precioUnitario) {
+        this.producto = producto;
+        this.cantidad = cantidad;
+        this.precioUnitario = precioUnitario;
+    }
 
-  subtotal() {
-    return this.cantidad * this.precioUnitario;
-  }
+    subtotal() {
+        return this.cantidad * this.precioUnitario;
+    }
 
-  estaDisponible(){
-    this.producto.estaDisponible(this.cantidad);
-  }
+    estaDisponible() {
+        return this.producto.estaDisponible(this.cantidad);
+    }
+
 }
