@@ -1,4 +1,4 @@
-import { CambioDeEstadoInvalido } from "../Excepciones/CambioDeEstadoExceptions,js";
+import { CambioDeEstadoInvalido } from "../Excepciones/CambioDeEstadoExceptions.js";
 
 export class CambioEstadoPedido{
     constructor(Pedido, EstadoPedido, usuario, motivo) {

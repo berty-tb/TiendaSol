@@ -1,8 +1,8 @@
 import { DireccionInvalida } from "../Excepciones/DireccionExpections.js";
 
-class DireccionEntrega {
+export class DireccionEntrega {
   constructor(calle, altura, piso, departamento, codigoPostal, ciudad, provincia, pais, latitud, longitud) {
-    validarParametros(calle, altura, piso, departamento, codigoPostal, ciudad, provincia, pais, latitud, longitud)
+    DireccionEntrega.validarParametros(calle, altura, piso, departamento, codigoPostal, ciudad, provincia, pais, latitud, longitud)
     this.calle = calle;
     this.altura = altura;
     this.piso = piso;

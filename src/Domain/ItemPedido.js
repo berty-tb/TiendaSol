@@ -2,7 +2,7 @@ import{ItemPedidoInvalido} from "../Excepciones/ItemPedidoExceptions.js"
 
 export class ItemPedido{
   constructor(producto, cantidad, precioUnitario){
-    validarParametros(producto, cantidad, precioUnitario)
+    ItemPedido.validarParametros(producto, cantidad, precioUnitario)
     this.producto = producto;
     this.cantidad = cantidad;
     this.precioUnitario = precioUnitario;

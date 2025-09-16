@@ -2,7 +2,7 @@ import { UsuarioInvalido } from "../Excepciones/UsuarioExceptions.js";
 
 export class Usuario {
   constructor(nombre, email, telefono, tipo){
-    validarParametros(nombre, email, telefono, tipo)
+    Usuario.validarParametros(nombre, email, telefono, tipo)
     this.nombre = nombre;
     this.email = email;
     this.telefono = telefono;
