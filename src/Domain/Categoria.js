@@ -1,5 +1,5 @@
-export class Categoria{
-  constructor(nombre){
+export class Categoria {
+  constructor(nombre) {
     this.nombre = nombre;
   }
 }

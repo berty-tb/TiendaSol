@@ -1,5 +1,5 @@
 import z from 'zod';
-import { ProductoSchema } from './ProductoSchema.js';
+import {ProductoSchema} from './ProductoSchema.js';
 
 export const ItemPedidoSchema = z.object({
   producto: ProductoSchema,

@@ -1,4 +1,4 @@
-import { DireccionInvalida } from "../Excepciones/DireccionExpections.js";
+import {DireccionInvalida} from "../Excepciones/DireccionExpections.js";
 
 export class DireccionEntrega {
   constructor(calle, altura, piso, departamento, codigoPostal, ciudad, provincia, pais, latitud, longitud) {
@@ -18,7 +18,7 @@ export class DireccionEntrega {
   static validarParametros(calle, altura, piso, departamento, codigoPostal, ciudad, provincia, pais, latitud, longitud) {
     if ([calle, altura, piso, departamento, codigoPostal, ciudad, provincia, pais, latitud, longitud].some(v => !v)) {
       throw new DireccionInvalida(
-        `La Dirección necesita -> calle, altura, piso, departamento, código postal, ciudad, provincia, país, latitud y longitud.
+          `La Dirección necesita -> calle, altura, piso, departamento, código postal, ciudad, provincia, país, latitud y longitud.
         Se recibió -> calle: ${calle}, altura: ${altura}, piso: ${piso}, departamento: ${departamento}, código postal: ${codigoPostal}, ciudad: ${ciudad}, provincia: ${provincia}, país: ${pais}, latitud: ${latitud}, longitud: ${longitud}`
       );
     }

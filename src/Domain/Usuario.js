@@ -1,7 +1,7 @@
-import { UsuarioInvalido } from "../Excepciones/UsuarioExceptions.js";
+import {UsuarioInvalido} from "../Excepciones/UsuarioExceptions.js";
 
 export class Usuario {
-  constructor(nombre, email, telefono, tipo){
+  constructor(nombre, email, telefono, tipo) {
     Usuario.validarParametros(nombre, email, telefono, tipo)
     this.nombre = nombre;
     this.email = email;
@@ -13,7 +13,7 @@ export class Usuario {
   static validarParametros(nombre, email, telefono, tipo) {
     if ([nombre, email, telefono, tipo].some(v => !v)) {
       throw new UsuarioInvalido(
-        `El Usuario necesita -> nombre, email, teléfono y tipo.
+          `El Usuario necesita -> nombre, email, teléfono y tipo.
         Se recibió -> nombre: ${nombre}, email: ${email}, teléfono: ${telefono}, tipo: ${tipo}`
       );
     }

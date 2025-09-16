@@ -1,10 +1,10 @@
 import {CambioEstadoPedido} from "./CambioEstadoPedido.js";
 import {EstadosPedido} from "./EstadoPedido.js";
 import {EstadoInvalidoError, PedidoInvalido} from "../Excepciones/PedidoExceptions.js"
-import { FactoryNotificacion } from "./FactoryNotificacion.js";
+import {FactoryNotificacion} from "./FactoryNotificacion.js";
 
 export class Pedido {
-  constructor(comprador, items, moneda, direccionEntrega){
+  constructor(comprador, items, moneda, direccionEntrega) {
     Pedido.validarParametros(comprador, items, moneda, direccionEntrega)
     this.comprador = comprador;
     this.items = items || [];
@@ -23,12 +23,12 @@ export class Pedido {
     }
   }
 
-    calcularTotal() {
-        return this.items.reduce((total, item) => total + item.subtotal(), 0);
-    }
+  calcularTotal() {
+    return this.items.reduce((total, item) => total + item.subtotal(), 0);
+  }
 
-  actualizarEstado(nuevoEstado, usuario, motivo){
-    if(!Object.values(EstadosPedido).includes(nuevoEstado)){
+  actualizarEstado(nuevoEstado, usuario, motivo) {
+    if (!Object.values(EstadosPedido).includes(nuevoEstado)) {
       throw new EstadoInvalidoError('Estado ${nuevoEstado} no es válido');
     }
     this.estado = nuevoEstado;
@@ -36,12 +36,12 @@ export class Pedido {
     const cambioEstado = new CambioEstadoPedido(this, nuevoEstado, usuario, motivo);
     this.historialEstado.push(cambioEstado);
 
-    if(nuevoEstado === EstadosPedido.ENVIADO || nuevoEstado === EstadosPedido.CANCELADO) {
+    if (nuevoEstado === EstadosPedido.ENVIADO || nuevoEstado === EstadosPedido.CANCELADO) {
       FactoryNotificacion.crearSegunPedido(this);
     }
   }
 
-  validarStock(){
+  validarStock() {
     return this.items.every(item => item.estaDisponible());
   }
 }
