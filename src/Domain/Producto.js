@@ -1,6 +1,7 @@
 //import { ProductoInvalido } from "../Excepciones/ProductoExceptions"
 import { ProductoInvalido } from "../Excepciones/ProductoExceptions.js"; // correccion
- export class Producto {
+
+export class Producto {
   constructor(vendedor, titulo, descripcion, categorias, precio, moneda, stock, fotos){
     Producto.validarParametros(vendedor, titulo, descripcion, categorias, precio, moneda, stock, fotos)
     this.vendedor =  vendedor;
@@ -31,8 +32,6 @@ import { ProductoInvalido } from "../Excepciones/ProductoExceptions.js"; // corr
     if(cantidad > this.stock){
       throw new Error('No hay suficiente stock');
     }
-    this.cantidad -= cantidad;
-  }
 
   aumentarStock(cantidad){
     this.cantidad += cantidad;

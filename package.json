@@ -1,10 +1,13 @@
 {
-  "name": "2025-2c-tp-2025-2c-ma-tn-grupo-01",
+  "name": "tienda-sol",
   "version": "1.0.0",
-  "description": "- Integrante 1: [Nombre y Apellido] - Integrante 2: [Nombre y Apellido] - Integrante 3: [Nombre y Apellido] - Integrante 4: [Nombre y Apellido] - Integrante 5: [Nombre y Apellido]",
-  "main": "index.js",
+  "description": "Trabajo Práctico Integrador DDS UTN - 2C 2025",
+  "main": "src/server.js",
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "test": "echo \"(tests se agregan en Entrega 2)\" && exit 0"
   },
   "repository": {
     "type": "git",
@@ -13,15 +16,16 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "module",
-  "bugs": {
-    "url": "https://github.com/ddso-utn/2025-2c-tp-2025-2c-ma-tn-grupo-01/issues"
-  },
-  "homepage": "https://github.com/ddso-utn/2025-2c-tp-2025-2c-ma-tn-grupo-01#readme",
   "dependencies": {
     "dotenv": "^17.2.2",
     "express": "^5.1.0",
-    "nodemon": "^3.1.10",
     "zod": "^4.1.8"
-  }
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  },
+  "bugs": {
+    "url": "https://github.com/ddso-utn/2025-2c-tp-2025-2c-ma-tn-grupo-01/issues"
+  },
+  "homepage": "https://github.com/ddso-utn/2025-2c-tp-2025-2c-ma-tn-grupo-01#readme"
 }

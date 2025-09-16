@@ -23,10 +23,9 @@ export class Pedido {
     }
   }
 
-  calcularTotal(){
-    //return sumBy(this.items, i => i.subtotal())
-    return this.items.reduce((total, item) => total + item.subtotal(), 0);
-  }
+    calcularTotal() {
+        return this.items.reduce((total, item) => total + item.subtotal(), 0);
+    }
 
   actualizarEstado(nuevoEstado, usuario, motivo){
     if(!Object.values(EstadosPedido).includes(nuevoEstado)){
@@ -43,7 +42,6 @@ export class Pedido {
   }
 
   validarStock(){
-    //return this.items.all(item => item.estaDisponible());
     return this.items.every(item => item.estaDisponible());
   }
 }
