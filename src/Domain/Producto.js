@@ -25,6 +25,7 @@ export class Producto {
         }
     }
 
+    // Además, podrían validar si está activo
     estaDisponible(cantidad) {
         return cantidad <= this.stock
     }
