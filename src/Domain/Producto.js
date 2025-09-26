@@ -15,6 +15,7 @@ export class Producto {
         this.activo = true;
     }
 
+    // mismo comentario que validarParametros en Pedido
     static validarParametros(vendedor, titulo, descripcion, categorias, precio, moneda, stock, fotos) {
         if ([vendedor, titulo, descripcion, categorias, precio, moneda, stock, fotos].some(v => !v)) {
             throw new ProductoInvalido(

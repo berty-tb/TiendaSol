@@ -22,11 +22,15 @@ export class FactoryNotificacion {
             case EstadosPedido.CANCELADO:
                 return this.notificacionPedidoCancelado(pedido);//pedido cancelado
             default:
+                // no es necesariamente un error que no exista una notificacion para un estado
                 throw new Error(`No hay notificacion definida para el estado ${pedido.estado}`);
         }
     }
 
     static notificacionNuevoPedido(pedido) {
+        // estan rompiendo el encapsulamiento de los objetos pidiendoles atributos
+        // privados en cadena, estaria bueno tener metodos que deleguen eso a los
+        // objetos correspondientes
         const productosTexto = pedido.items.map(item => `${item.producto.titulo} (x${item.cantidad})`).join(', ');
         const mensaje = `Nuevo pedido realizado por ${pedido.comprador.nombre}. ` +
                         `Productos: ${productosTexto}. ` +
@@ -52,7 +56,7 @@ export class FactoryNotificacion {
         return vendedores.map(v => new Notificacion(v, mensaje));
     }
 
-
+    // por qué es estático?
     static obtenerVendedores(pedido) {
         return pedido.items.map(item => item.producto.vendedor);
     }

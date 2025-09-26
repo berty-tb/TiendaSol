@@ -8,6 +8,7 @@ export class ItemPedido {
     this.precioUnitario = precioUnitario;
   }
 
+  // mismo comentario que validarParametros en Pedido
   static validarParametros(producto, cantidad, precioUnitario) {
     if ([producto, cantidad, precioUnitario].some(v => !v)) {
       throw new ItemPedidoInvalido(
