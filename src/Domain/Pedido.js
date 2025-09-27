@@ -16,7 +16,6 @@ function saveNotifs(notifs) {
 export class Pedido {
   constructor(comprador, moneda, direccionEntrega, items = []) {
     Pedido.#validarParametros(comprador, items, moneda, direccionEntrega);
-
     this.comprador = comprador;
     this.items = items;
     this.moneda = moneda;

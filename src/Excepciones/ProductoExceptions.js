@@ -5,3 +5,9 @@ export class ProductoInvalido extends Error {
               Se recibió -> ${mensaje}`);
   }
 }
+
+export class ProductoInexistente extends Error {
+  constructor(id) {
+    super(`Producto Inexistente con id ${id}`);
+  }
+}
