@@ -1,9 +1,9 @@
 import {NotificacionInvalida} from "../Excepciones/NotificacionException.js";
+import _ from 'lodash';
 
 export class Notificacion {
   constructor(usuarioDestino, mensaje) {
-    // Notificacion.validarParametros(usuarioDestino, mensaje);
-    //this.id = crypto.randomUUID();
+    Notificacion.#validarParametros(usuarioDestino, mensaje);
     this.usuarioDestino = usuarioDestino;
     this.mensaje = mensaje;
     this.fechaAlta = new Date();
@@ -11,10 +11,10 @@ export class Notificacion {
     this.fechaLeida = null;
   }
 
-  static validarParametros(usuarioDestino, mensaje) {
-    if ([usuarioDestino, mensaje].some(v => !v)) {
+  static #validarParametros(usuarioDestino, mensaje) {
+    if (_.isNil(usuarioDestino) || _.isNil(mensaje)) {
       throw new NotificacionInvalida(
-          `La Notificacion usuarioDestino y mensaje, se recibio usuarioDestino: ${usuarioDestino}, mensaje: ${mensaje}`
+          `La Notificacion requiere usuarioDestino y mensaje, se recibio usuarioDestino: ${usuarioDestino}, mensaje: ${mensaje}`
       );
     }
   }
