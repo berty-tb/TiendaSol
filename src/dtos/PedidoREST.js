@@ -1,4 +1,4 @@
-const PedidoREST = (pedido) => {
+export const PedidoREST = (pedido) => {
   return {
     id: pedido.id,
     items: pedido.items.map(i => ({

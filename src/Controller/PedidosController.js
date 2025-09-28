@@ -1,5 +1,5 @@
 import {PedidoSchema} from "../Schema/PedidoSchema.js";
-import pedidoREST from "../dtos/PedidoREST.js";
+import {PedidoREST} from "../dtos/PedidoREST.js";
 import {PedidoInvalido} from "../Excepciones/PedidoExceptions.js";
 import {ItemInexistente} from "../Excepciones/ItemPedidoExceptions.js";
 
@@ -19,7 +19,7 @@ export class PedidosController {
       }
 
       const pedido = this.pedidoService.crearPedido(pedidoParsed.data.comprador, pedidoParsed.data.moneda, pedidoParsed.data.direccionEntrega, pedidoParsed.data.items);
-      res.status(200).json(pedidoREST(pedido));
+      res.status(200).json(PedidoREST(pedido));
     } catch (err) {
       if (err instanceof PedidoInvalido || err instanceof ItemInexistente) {
         return res.status(400).json({error: err.message});

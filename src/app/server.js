@@ -14,5 +14,3 @@ export const startServer = (app, port, appContext) => {
     console.log(`Servidor corriendo en puerto ${port}`);
   });
 };
-
-startServer();
