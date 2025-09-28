@@ -2,10 +2,10 @@ import {CambioEstadoPedido} from "./CambioEstadoPedido.js";
 import {EstadosPedido} from "./EstadoPedido.js";
 import {EstadoInvalidoError, PedidoInvalido} from "../Excepciones/PedidoExceptions.js";
 import {FactoryNotificacion} from "./FactoryNotificacion.js";
-import {NotificacionRepo} from "../Repositories/NotificacionRepo.js";
+import {NotificacionRepository} from "../Repositories/NotificacionRepository.js";
 import _ from 'lodash';
 
-const notifRepo = new NotificacionRepo();
+const notifRepo = new NotificacionRepository();
 
 //guarda notificaciones en best-effort
 function saveNotifs(notifs) {

@@ -13,4 +13,3 @@ export const ProductoSchema = z.object({
   stock: z.number().min(0, 'El stock no puede ser negativo'),
   fotos: z.array(z.url('La foto debe ser una URL válida')).optional()
 });
-

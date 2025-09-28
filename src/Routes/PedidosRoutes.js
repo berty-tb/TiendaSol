@@ -1,6 +1,9 @@
-import express from 'express';
-import PedidosController from '../Controllers/PedidosController';
+import {Router} from "express";
 
-const router = express.Router();
+export const configurePedidosRouter = (pedidosController) => {
+  const router = Router();
 
-router.post('', PedidosController.crearPedido());
+  router.post("/", pedidosController.crearPedido.bind(pedidosController));
+
+  return router;
+};
