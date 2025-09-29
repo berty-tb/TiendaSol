@@ -15,14 +15,7 @@ export class UserController {
       if (!userParsed.success) {
         return res.status(400).json(userParsed.error.issues);
       }
-
-      const usuario = await this.userService.createUser(
-          userParsed.data.nombre,
-          userParsed.data.email,
-          userParsed.data.telefono,
-          userParsed.data.tipo
-      );
-
+      await this.userService.createUser(userParsed.data);
       return res.status(201);
     } catch (err) {
       if (err instanceof UsuarioInvalido) {
@@ -39,6 +32,9 @@ export class UserController {
       const usuariosDTO = usuarios.map(UserREST);
       return res.status(200).json(usuariosDTO);
     } catch (err) {
+      if (err instanceof UsuarioInvalido) {
+        return res.status(400).json({error: err.message});
+      }
       return res.status(500).json({error: err.message});
     }
   }

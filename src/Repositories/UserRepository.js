@@ -18,4 +18,8 @@ export class UserRepository {
     }
     return usuario;
   }
+
+  async findAll() {
+    return await this.model.find().exec();
+  }
 }

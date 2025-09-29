@@ -6,6 +6,11 @@ export class ProductRepository {
     this.model = ProductoModel;
   }
 
+  async save(productoData) {
+    const producto = new this.model(productoData);
+    return await producto.save();
+  }
+
   async findById(id) {
     const producto = await this.model.findById(id).exec();
 

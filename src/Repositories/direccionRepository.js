@@ -6,6 +6,15 @@ export class DireccionRepository {
     this.model = DireccionModel;
   }
 
+  async save(direccionData) {
+    const usuario = new this.model(direccionData);
+    return await usuario.save();
+  }
+
+  async findAll() {
+    return await this.model.find().exec();
+  }
+
   async findById(id) {
     const direccion = await this.model.findById(id).exec();
     if (!direccion) {

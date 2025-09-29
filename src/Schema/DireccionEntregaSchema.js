@@ -8,6 +8,8 @@ export const DireccionEntregaSchema = z.object({
   codigoPostal: z.string().min(1, 'El código postal es obligatorio'),
   ciudad: z.string().min(1, 'La ciudad es obligatoria'),
   provincia: z.string().min(1, 'La provincia es obligatoria'),
+  pais: z.string().min(1, 'El país es obligatorio'),
   lat: z.number(),
-  lon: z.number()
+  lon: z.number(),
+  usuario: z.string().min(24, 'El ID de usuario debe tener 24 caracteres').max(24, 'El ID de usuario debe tener 24 caracteres'),
 });

@@ -47,4 +47,4 @@ export const DireccionSchema = new mongoose.Schema({
 
 DireccionSchema.loadClass(DireccionEntrega);
 
-export const DireccionModel = mongoose.model("Direccion", DireccionSchema);
+export const DireccionModel = mongoose.model("Direcciones", DireccionSchema);

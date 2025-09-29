@@ -9,11 +9,11 @@ export class PedidoService {
     this.direccionRepository = direccionRepository;
   }
 
-  async createPedido(compradorId, moneda, direccEntregaId, items) {
-    await this.userRepository.getById(compradorId);
-    await this.direccionRepository.findById(direccEntregaId);
+  async createPedido(pedidoData) {
+    await this.userRepository.getById(pedidoData.comprador);
+    await this.direccionRepository.findById(pedidoData.direccionEntrega);
 
-    const itemsPedido = items.map(i => (
+    const itemsPedido = pedidoData.items.map(i => (
         new ItemPedido(
             this.productRepository.findById(i.id),
             i.cantidad,
@@ -21,6 +21,13 @@ export class PedidoService {
         )
     ));
 
-    return this.pedidoRepository.save(new Pedido(compradorId, moneda, direccEntregaId, itemsPedido));
+    const pedido = new Pedido(
+        pedidoData.comprador,
+        pedidoData.moneda,
+        pedidoData.direccionEntrega,
+        itemsPedido
+    );
+
+    return this.pedidoRepository.save(pedido);
   }
 }
