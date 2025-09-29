@@ -1,4 +1,3 @@
-// src/Infra/NotificacionRepository.js
 export class NotificacionRepository {
   constructor() {
     this._db = [];

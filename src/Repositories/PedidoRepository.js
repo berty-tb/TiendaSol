@@ -1,11 +1,12 @@
+import {PedidoModel} from "../models/PedidoSchema.js";
+
 export class PedidoRepository {
-  constructor(db) {
-    this._db = db || [];
+  constructor() {
+    this.model = PedidoModel;
   }
 
-  savePedido(pedido) {
-    pedido.id = this._db.length + 1;
-    this._db.push(pedido);
-    return pedido;
+  async save(pedido) {
+    const nuevoPedido = new this.model(pedido);
+    return await nuevoPedido.save();
   }
 }

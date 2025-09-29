@@ -1,26 +1,26 @@
 import {ItemPedido} from "../Domain/ItemPedido.js";
-import {ProductRepository} from "../Repositories/ProductRepository.js";
-import {PedidoRepository} from "../Repositories/PedidoRepository.js";
 import {Pedido} from "../Domain/Pedido.js";
-import {UserRepository} from "../Repositories/UserRepository.js";
 
 export class PedidoService {
-  constructor(productRepository, userRepository, pedidoRepository) {
-    this.productRepository = productRepository || new ProductRepository();
-    this.userRepository = userRepository || new UserRepository();
-    this.pedidoRepository = pedidoRepository || new PedidoRepository();
+  constructor(productRepository, userRepository, pedidoRepository, direccionRepository) {
+    this.productRepository = productRepository;
+    this.userRepository = userRepository;
+    this.pedidoRepository = pedidoRepository;
+    this.direccionRepository = direccionRepository;
   }
 
-  crearPedido(compradorId, moneda, direccionEntrega, items) {
-    const comprador = this.userRepository.getUserById(compradorId);
+  async crearPedido(compradorId, moneda, direccEntregaId, items) {
+    await this.userRepository.getUserById(compradorId);
+    await this.direccionRepository.findById(direccEntregaId);
+
     const itemsPedido = items.map(i => (
         new ItemPedido(
-            this.productRepository.getProductById(i.id), //va a tener que ser un await
+            this.productRepository.findById(i.id),
             i.cantidad,
             i.precioUnitario
         )
     ));
-    return this.pedidoRepository.savePedido(new Pedido(comprador, moneda, direccionEntrega, itemsPedido));
-  }
 
+    return this.pedidoRepository.save(new Pedido(compradorId, moneda, direccEntregaId, itemsPedido));
+  }
 }

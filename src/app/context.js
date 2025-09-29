@@ -10,9 +10,9 @@ const DB_NAME = "desarrollo-tienda-sol"
 export const buildAppContext = (DB_CLIENT) => {
   const db = DB_CLIENT.db(DB_NAME)
   const notificationRepository = new NotificacionRepository(db)
-  const pedidoRepository = new PedidoRepository(db)
-  const userRepository = new UserRepository(db)
-  const productRepository = new ProductRepository(db)
+  const pedidoRepository = new PedidoRepository()
+  const userRepository = new UserRepository()
+  const productRepository = new ProductRepository()
   const pedidoService = new PedidoService(productRepository, userRepository, pedidoRepository)
   const pedidoController = new PedidosController(pedidoService)
 
