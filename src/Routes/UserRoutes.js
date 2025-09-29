@@ -3,5 +3,8 @@ import {Router} from 'express';
 export const configureUserRouter = (userController) => {
   const router = Router();
 
-  router.post('/', userController.createUser.bind(userController));
+  router.post('/', userController.crearUsuario.bind(userController));
+  router.get('/', userController.listarUsuarios.bind(userController));
+
+  return router;
 }

@@ -5,7 +5,7 @@ export const startServer = (app, port, appContext) => {
   app.use(bodyParser.json());
 
   app.get("/healthCheck", (req, res) => {
-    res.status(200)
+    res.status(200).send("OK");
   });
 
   configureRoutes(app, appContext);

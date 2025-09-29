@@ -5,7 +5,12 @@ export class UserService {
     this.userRepository = userRepository;
   }
 
-  createUser(nombre, email, telefono, tipo) {
-    this.userRepository.save(new Usuario(nombre, email, telefono, tipo));
+  async createUser(nombre, email, telefono, tipo) {
+    const usuario = new Usuario(nombre, email, telefono, tipo);
+    return await this.userRepository.save(usuario);
+  }
+
+  async listUsers() {
+    return await this.userRepository.model.find().exec();
   }
 }

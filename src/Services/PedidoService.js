@@ -9,8 +9,8 @@ export class PedidoService {
     this.direccionRepository = direccionRepository;
   }
 
-  async crearPedido(compradorId, moneda, direccEntregaId, items) {
-    await this.userRepository.getUserById(compradorId);
+  async createPedido(compradorId, moneda, direccEntregaId, items) {
+    await this.userRepository.getById(compradorId);
     await this.direccionRepository.findById(direccEntregaId);
 
     const itemsPedido = items.map(i => (

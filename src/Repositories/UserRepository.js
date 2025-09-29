@@ -6,12 +6,16 @@ export class UserRepository {
     this.model = UsuarioModel;
   }
 
-  async getUserById(id) {
-    const user = await this.model.findById(id).exec();
+  async save(usuarioData) {
+    const usuario = new this.model(usuarioData);
+    return await usuario.save();
+  }
 
-    if (!user) {
+  async getById(id) {
+    const usuario = await this.model.findById(id).exec();
+    if (!usuario) {
       throw new UsuarioInexistente(id);
     }
-    return user;
+    return usuario;
   }
 }

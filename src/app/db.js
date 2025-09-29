@@ -1,23 +1,16 @@
-import {MongoClient, ServerApiVersion} from 'mongodb';
+import mongoose from 'mongoose';
+import 'dotenv/config';
 
-const uri = "mongodb+srv://desarrollo-tienda-sol:<db_password>@cluster0.fbckdhe.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0";
+const PASSWORD_DB = process.env.PASSWORD_DB;
+const DB_URI = `mongodb+srv://desarrollo-tienda-sol:${PASSWORD_DB}@cluster0.fbckdhe.mongodb.net/miBase?retryWrites=true&w=majority`;
 
-export const connectToDB = async (dbUri) => {
-  const client = new MongoClient(dbUri, {
-    serverApi: {
-      version: ServerApiVersion.v1,
-      strict: true,
-      deprecationErrors: true,
-    }
-  });
-
+export const connectToDB = async () => {
   try {
-    await client.connect();
-    await client.db("admin").command({ping: 1});
-    console.log("✅ Conectado a MongoDB Atlas");
-    return client;
+    await mongoose.connect(DB_URI);
+    console.log("✅ Conectado a MongoDB Atlas con Mongoose");
   } catch (err) {
     console.error("❌ Error conectando a MongoDB:", err);
     throw err;
   }
 };
+
