@@ -15,13 +15,13 @@ export class Producto {
     this.activo = true;
   }
 
-  static validarParametros(vendedor, titulo, descripcion, categorias, precio, moneda, stock, fotos) {
-    const campos = [vendedor, titulo, descripcion, categorias, precio, moneda, stock, fotos];
+  static validarParametros(vendedor, titulo, descripcion, categorias, precio, moneda, stock) {
+    const campos = [vendedor, titulo, descripcion, categorias, precio, moneda, stock];
 
     if (campos.some(_.isNil)) {
       throw new ProductoInvalido(
           `vendedor: ${vendedor}, título: ${titulo}, descripción: ${descripcion}, categorías: 
-           ${categorias}, precio: ${precio}, moneda: ${moneda}, stock: ${stock}, fotos: ${fotos}`
+           ${categorias}, precio: ${precio}, moneda: ${moneda}, stock: ${stock}`
       );
     }
   }

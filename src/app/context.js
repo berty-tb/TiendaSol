@@ -9,6 +9,8 @@ import {UserService} from "../Services/UserService.js";
 import {DireccionRepository} from "../Repositories/direccionRepository.js";
 import {DireccionService} from "../Services/DireccionService.js";
 import {DireccionController} from "../Controller/DireccionController.js";
+import {ProductoController} from "../Controller/ProductoController.js";
+import {ProductoService} from "../Services/ProductoService.js";
 
 const DB_NAME = "desarrollo-tienda-sol"
 
@@ -22,24 +24,17 @@ export const buildAppContext = () => {
   const pedidoService = new PedidoService(productRepository, userRepository, pedidoRepository);
   const userService = new UserService(userRepository);
   const direccionService = new DireccionService(direccionRepository, userRepository);
+  const productoService = new ProductoService(productRepository);
 
   const pedidoController = new PedidosController(pedidoService);
   const userController = new UserController(userService);
   const direccionController = new DireccionController(direccionService);
+  const productoController = new ProductoController(productoService);
 
   return {
-    notificationRepository,
-    pedidoRepository,
-    userRepository,
-    productRepository,
-    direccionRepository,
-
     pedidoController,
     userController,
     direccionController,
-
-    pedidoService,
-    userService,
-    direccionService,
+    productoController,
   };
 };

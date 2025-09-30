@@ -17,7 +17,7 @@ export class DireccionController {
         return res.status(400).json(direccionParsed.error.issues);
       }
       await this.direccionService.createDireccion(direccionParsed.data);
-      res.status(201).send();
+      res.status(201).end();
     } catch (err) {
       if (err instanceof DireccionInvalida || err instanceof UsuarioInexistente) {
         return res.status(400).json({error: err.message});

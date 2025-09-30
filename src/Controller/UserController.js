@@ -20,9 +20,8 @@ export class UserController {
     } catch (err) {
       if (err instanceof UsuarioInvalido) {
         return res.status(400).json({error: err.message});
-      } else {
-        return res.status(500).json({error: err.message});
       }
+      return res.status(500).json({error: err.message});
     }
   }
 

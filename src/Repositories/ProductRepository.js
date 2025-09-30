@@ -11,6 +11,10 @@ export class ProductRepository {
     return await producto.save();
   }
 
+  async findAll() {
+    return await this.model.find().exec();
+  }
+
   async findById(id) {
     const producto = await this.model.findById(id).exec();
 

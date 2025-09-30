@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import {Moneda} from "../Domain/Moneda.js";
+import {CategoriaSchema} from "./CategoriaSchema.js";
 
 export const ProductoSchema = new mongoose.Schema({
   vendedor: {
@@ -16,7 +17,7 @@ export const ProductoSchema = new mongoose.Schema({
     required: true
   },
   categorias: {
-    type: [String],
+    type: [CategoriaSchema],
     default: []
   },
   precio: {
