@@ -16,7 +16,7 @@ export class UserController {
         return res.status(400).json(userParsed.error.issues);
       }
       await this.userService.createUser(userParsed.data);
-      return res.status(201);
+      res.status(201).end();
     } catch (err) {
       if (err instanceof UsuarioInvalido) {
         return res.status(400).json({error: err.message});
