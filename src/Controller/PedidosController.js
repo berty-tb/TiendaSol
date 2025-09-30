@@ -18,7 +18,7 @@ export class PedidosController {
         return res.status(400).json(pedidoParsed.error.issues);
       }
 
-      const pedido = await this.pedidoService.createPedido(pedidoParsed.data);
+      await this.pedidoService.createPedido(pedidoParsed.data);
       res.status(200).end();
     } catch (err) {
       if (err instanceof PedidoInvalido || err instanceof ItemInexistente) {

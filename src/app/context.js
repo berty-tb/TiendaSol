@@ -1,4 +1,3 @@
-import {NotificacionRepository} from "../Repositories/NotificacionRepository.js";
 import {PedidoRepository} from "../repositories/PedidoRepository.js";
 import {ProductRepository} from "../Repositories/ProductRepository.js";
 import {UserRepository} from "../Repositories/UserRepository.js";
@@ -11,8 +10,8 @@ import {DireccionService} from "../Services/DireccionService.js";
 import {DireccionController} from "../Controller/DireccionController.js";
 import {ProductoController} from "../Controller/ProductoController.js";
 import {ProductoService} from "../Services/ProductoService.js";
-
-const DB_NAME = "desarrollo-tienda-sol"
+import {NotificationService} from "../Services/NotificationService.js";
+import {NotificacionRepository} from "../Repositories/NotificacionRepository.js";
 
 export const buildAppContext = () => {
   const notificationRepository = new NotificacionRepository();
@@ -21,7 +20,8 @@ export const buildAppContext = () => {
   const productRepository = new ProductRepository();
   const direccionRepository = new DireccionRepository();
 
-  const pedidoService = new PedidoService(productRepository, userRepository, pedidoRepository);
+  const notificationService = new NotificationService(notificationRepository);
+  const pedidoService = new PedidoService(productRepository, userRepository, pedidoRepository, direccionRepository, notificationService);
   const userService = new UserService(userRepository);
   const direccionService = new DireccionService(direccionRepository, userRepository);
   const productoService = new ProductoService(productRepository);

@@ -17,7 +17,7 @@ export const PedidoSchema = new mongoose.Schema({
   },
   direccionEntrega: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: "Direccion",
+    ref: "Direcciones",
     required: true
   },
   items: {
@@ -42,4 +42,4 @@ export const PedidoSchema = new mongoose.Schema({
 
 PedidoSchema.loadClass(Pedido);
 
-export const PedidoModel = mongoose.model("Pedido", ItemPedidoSchema);
+export const PedidoModel = mongoose.model("Pedido", PedidoSchema);

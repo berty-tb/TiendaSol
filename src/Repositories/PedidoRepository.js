@@ -13,4 +13,11 @@ export class PedidoRepository {
   async findAll() {
     return await this.model.find().exec();
   }
+
+  async findByIdWithPopulate(id) {
+    return this.model.findById(id)
+        .populate('comprador')
+        .populate('direccionEntrega')
+        .populate('items.producto');
+  }
 }

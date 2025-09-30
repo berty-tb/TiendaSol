@@ -2,16 +2,7 @@ import {CambioEstadoPedido} from "./CambioEstadoPedido.js";
 import {EstadosPedido} from "./EstadoPedido.js";
 import {EstadoInvalidoError, PedidoInvalido} from "../Excepciones/PedidoExceptions.js";
 import {FactoryNotificacion} from "./FactoryNotificacion.js";
-import {NotificacionRepository} from "../Repositories/NotificacionRepository.js";
 import _ from 'lodash';
-
-const notifRepo = new NotificacionRepository();
-
-//guarda notificaciones en best-effort
-function saveNotifs(notifs) {
-  if (!notifs) return;
-  notifRepo.saveMany(notifs);
-}
 
 export class Pedido {
   constructor(comprador, moneda, direccionEntrega, items = []) {
@@ -23,8 +14,6 @@ export class Pedido {
     this.estado = EstadosPedido.PENDIENTE;
     this.fechaCreacion = new Date();
     this.historialEstado = [];
-
-    saveNotifs(FactoryNotificacion.crearSegunPedido(this));
   }
 
   static #validarParametros(comprador, items, moneda, direccionEntrega) {

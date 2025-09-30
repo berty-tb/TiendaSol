@@ -1,6 +1,6 @@
 import {NotificacionModel} from "../models/NotificacionSchema.js";
 
-export class NotificacionRepo {
+export class NotificacionRepository {
   constructor() {
     this.model = NotificacionModel;
   }

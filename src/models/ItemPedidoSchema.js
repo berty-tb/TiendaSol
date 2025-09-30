@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 import {ItemPedido} from "../Domain/ItemPedido.js";
 
 export const ItemPedidoSchema = new mongoose.Schema({
-  nombre: {
+  producto: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "Producto",
     required: true
