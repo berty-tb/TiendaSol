@@ -23,4 +23,8 @@ export class DireccionEntrega {
       );
     }
   }
+
+  getDireccionCompleta() {
+    return `${this.calle} ${this.altura}, Piso: ${this.piso}, Depto: ${this.departamento}, ${this.ciudad}, ${this.provincia}, ${this.pais}, CP: ${this.codigoPostal}`;
+  }
 }

@@ -1,42 +1,52 @@
-//import { ProductoInvalido } from "../Excepciones/ProductoExceptions"
-import {ProductoInvalido} from "../Excepciones/ProductoExceptions.js"; // correccion
+import {ProductoInvalido} from "../Excepciones/ProductoExceptions.js";
+import _ from "lodash";
 
 export class Producto {
-    constructor(vendedor, titulo, descripcion, categorias, precio, moneda, stock, fotos) {
-        Producto.validarParametros(vendedor, titulo, descripcion, categorias, precio, moneda, stock, fotos)
-        this.vendedor = vendedor;
-        this.titulo = titulo;
-        this.descripcion = descripcion;
-        this.categorias = categorias || [];
-        this.precio = precio;
-        this.moneda = moneda;
-        this.stock = stock;
-        this.fotos = fotos || [];
-        this.activo = true;
-    }
+  constructor(vendedor, titulo, descripcion, categorias, precio, moneda, stock, fotos) {
+    Producto.validarParametros(vendedor, titulo, descripcion, categorias, precio, moneda, stock, fotos)
+    this.vendedor = vendedor;
+    this.titulo = titulo;
+    this.descripcion = descripcion;
+    this.categorias = categorias || [];
+    this.precio = precio;
+    this.moneda = moneda;
+    this.stock = stock;
+    this.fotos = fotos || [];
+    this.activo = true;
+  }
 
-    static validarParametros(vendedor, titulo, descripcion, categorias, precio, moneda, stock, fotos) {
-        if ([vendedor, titulo, descripcion, categorias, precio, moneda, stock, fotos].some(v => !v)) {
-            throw new ProductoInvalido(
-                `El Producto necesita vendedor, título, descripción, categorías, precio, moneda, stock y fotos. 
-       Se recibió -> vendedor: ${vendedor}, título: ${titulo}, descripción: ${descripcion}, categorías: ${categorias}, precio: ${precio}, moneda: ${moneda}, stock: ${stock}, fotos: ${fotos}`
-            );
-        }
-    }
+  static validarParametros(vendedor, titulo, descripcion, categorias, precio, moneda, stock, fotos) {
+    const campos = [vendedor, titulo, descripcion, categorias, precio, moneda, stock, fotos];
 
-    estaDisponible(cantidad) {
-        return cantidad <= this.stock
+    if (campos.some(_.isNil)) {
+      throw new ProductoInvalido(
+          `vendedor: ${vendedor}, título: ${titulo}, descripción: ${descripcion}, categorías: 
+           ${categorias}, precio: ${precio}, moneda: ${moneda}, stock: ${stock}, fotos: ${fotos}`
+      );
     }
+  }
 
-    reducirStock(cantidad) {
-        if (cantidad > this.stock) {
-            throw new Error('No hay suficiente stock');
-        }
-        this.stock -= cantidad;
-    }
+  estaDisponible(cantidad) {
+    return cantidad <= this.stock && this.activo;
+  }
 
-    aumentarStock(cantidad) {
-        if (cantidad <= 0) throw new Error('Cantidad inválida');
-        this.stock += cantidad;
+  reducirStock(cantidad) {
+    if (cantidad > this.stock) {
+      throw new Error('No hay suficiente stock');
     }
+    this.stock -= cantidad;
+  }
+
+  aumentarStock(cantidad) {
+    if (cantidad <= 0) throw new Error('Cantidad inválida');
+    this.stock += cantidad;
+  }
+
+  getTitulo() {
+    return this.titulo;
+  }
+
+  getVendedor() {
+    return this.vendedor;
+  }
 }

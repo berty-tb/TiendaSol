@@ -19,4 +19,7 @@ export class Usuario {
     }
   }
 
+  getNombre() {
+    return this.nombre;
+  }
 }
