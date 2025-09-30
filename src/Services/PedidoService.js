@@ -16,8 +16,8 @@ export class PedidoService {
 
     const itemsPedido = await Promise.all(
         pedidoData.items.map(async i => {
-          await this.productRepository.findById(i.producto);
-          return new ItemPedido(i.producto, i.cantidad, i.precioUnitario);
+          const producto = await this.productRepository.findById(i.producto);
+          return new ItemPedido(i.producto, i.cantidad, producto.precio);
         })
     );
 
