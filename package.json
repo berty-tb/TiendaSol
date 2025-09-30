@@ -1,0 +1,31 @@
+{
+  "name": "tienda-sol-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js",
+    "test": "echo \"(Entrega 0) sin tests aún\" && exit 0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ddso-utn/2025-2c-tp-2025-2c-ma-tn-grupo-01.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.2.2",
+    "express": "^5.1.0",
+    "lodash": "^4.17.21",
+    "zod": "^4.1.8"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  },
+  "bugs": {
+    "url": "https://github.com/ddso-utn/2025-2c-tp-2025-2c-ma-tn-grupo-01/issues"
+  },
+  "homepage": "https://github.com/ddso-utn/2025-2c-tp-2025-2c-ma-tn-grupo-01#readme"
+}
