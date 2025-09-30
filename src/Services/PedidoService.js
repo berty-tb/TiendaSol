@@ -28,6 +28,10 @@ export class PedidoService {
         itemsPedido
     );
 
-    return this.pedidoRepository.save(pedido);
+    return await this.pedidoRepository.save(pedido);
+  }
+
+  async listPedidos() {
+    return await this.pedidoRepository.findAll();
   }
 }

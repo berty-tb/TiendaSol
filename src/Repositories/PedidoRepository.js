@@ -9,4 +9,8 @@ export class PedidoRepository {
     const nuevoPedido = new this.model(pedido);
     return await nuevoPedido.save();
   }
+
+  async findAll() {
+    return await this.model.find().exec();
+  }
 }

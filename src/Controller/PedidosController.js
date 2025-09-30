@@ -9,7 +9,7 @@ export class PedidosController {
     this.pedidoService = pedidoService;
   }
 
-  crearPedido(req, res) {
+  async crearPedido(req, res) {
     try {
       const body = req.body;
       const pedidoParsed = PedidoSchema.safeParse(body);
@@ -18,10 +18,23 @@ export class PedidosController {
         return res.status(400).json(pedidoParsed.error.issues);
       }
 
-      const pedido = this.pedidoService.createPedido(pedidoParsed.data);
-      res.status(200).json(PedidoREST(pedido));
+      const pedido = await this.pedidoService.createPedido(pedidoParsed.data);
+      res.status(200).end();
     } catch (err) {
       if (err instanceof PedidoInvalido || err instanceof ItemInexistente) {
+        return res.status(400).json({error: err.message});
+      }
+      return res.status(500).json({error: err.message});
+    }
+  }
+
+  async listarPedidos(req, res) {
+    try {
+      const pedidos = await this.pedidoService.listPedidos();
+      const pedidosDTO = pedidos.map(PedidoREST);
+      return res.status(200).json(pedidosDTO);
+    } catch (err) {
+      if (err instanceof PedidoInvalido) {
         return res.status(400).json({error: err.message});
       }
       return res.status(500).json({error: err.message});
