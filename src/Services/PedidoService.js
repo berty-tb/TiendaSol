@@ -39,6 +39,6 @@ export class PedidoService {
   }
 
   async listPedidos() {
-    return await this.pedidoRepository.findAll();
+    return await this.pedidoRepository.findAllWithPopulate();
   }
 }

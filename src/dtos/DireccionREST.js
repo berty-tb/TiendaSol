@@ -12,3 +12,12 @@ export const DireccionREST = (direccion) => {
     usuario: direccion.usuario.toString(),
   }
 }
+
+export const DireccionCortaREST = (direccion) => {
+  return {
+    calle: direccion.calle,
+    altura: direccion.altura,
+    piso: direccion.piso,
+    departamento: direccion.departamento
+  }
+}

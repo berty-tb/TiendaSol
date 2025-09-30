@@ -20,4 +20,11 @@ export class PedidoRepository {
         .populate('direccionEntrega')
         .populate('items.producto');
   }
+
+  async findAllWithPopulate() {
+    return this.model.find()
+        .populate('comprador')
+        .populate('direccionEntrega')
+        .populate('items.producto');
+  }
 }
