@@ -2,6 +2,7 @@ import {PedidoSchema} from "../Schema/PedidoSchema.js";
 import {PedidoREST} from "../dtos/PedidoREST.js";
 import {PedidoInvalido} from "../Excepciones/PedidoExceptions.js";
 import {ItemInexistente} from "../Excepciones/ItemPedidoExceptions.js";
+import {StockError} from "../Excepciones/StockExceptions.js";
 
 export class PedidosController {
 
@@ -23,6 +24,9 @@ export class PedidosController {
     } catch (err) {
       if (err instanceof PedidoInvalido || err instanceof ItemInexistente) {
         return res.status(400).json({error: err.message});
+      }
+      if (err instanceof StockError) {
+        return res.status(409).json({error: err.message});
       }
       return res.status(500).json({error: err.message});
     }

@@ -1,41 +1,51 @@
-import {ItemPedido} from "../Domain/ItemPedido.js";
 import {Pedido} from "../Domain/Pedido.js";
+import mongoose from "mongoose";
 
 export class PedidoService {
-  constructor(productRepository, userRepository, pedidoRepository, direccionRepository, notificationService) {
+  constructor(productRepository, userRepository, pedidoRepository, direccionRepository, notificationService, stockService) {
     this.productRepository = productRepository;
     this.userRepository = userRepository;
     this.pedidoRepository = pedidoRepository;
     this.direccionRepository = direccionRepository;
     this.notificationService = notificationService;
+    this.stockService = stockService;
   }
 
   async createPedido(pedidoData) {
-    await this.userRepository.getById(pedidoData.comprador);
-    await this.direccionRepository.findById(pedidoData.direccionEntrega);
+    const session = await mongoose.startSession();
+    session.startTransaction();
 
-    const itemsPedido = await Promise.all(
-        pedidoData.items.map(async i => {
-          const producto = await this.productRepository.findById(i.producto);
-          return new ItemPedido(i.producto, i.cantidad, producto.precio);
-        })
-    );
+    try {
+      await this.userRepository.getById(pedidoData.comprador);
+      await this.direccionRepository.findById(pedidoData.direccionEntrega);
 
-    const pedido = new Pedido(
-        pedidoData.comprador,
-        pedidoData.moneda,
-        pedidoData.direccionEntrega,
-        itemsPedido
-    );
+      const itemsPedido = await this.stockService.reservarStock(
+          pedidoData.items,
+          session
+      );
 
-    const pedidoGuardado = await this.pedidoRepository.save(pedido);
+      const pedido = new Pedido(
+          pedidoData.comprador,
+          pedidoData.moneda,
+          pedidoData.direccionEntrega,
+          itemsPedido
+      );
+      const pedidoGuardado = await this.pedidoRepository.save(pedido, {session});
 
-    const pedidoPopulated = await this.pedidoRepository.findByIdWithPopulate(pedidoGuardado._id)
+      await session.commitTransaction();
+      await session.endSession();
 
-    this.notificationService.notificarNuevoPedido(pedidoPopulated)
-        .catch(err => console.error("Error notificando vendedores:", err));
+      const pedidoPopulated = await this.pedidoRepository.findByIdWithPopulate(pedidoGuardado._id);
+      this.notificationService.notificarNuevoPedido(pedidoPopulated)
+          .catch(err => console.error("Error notificando vendedores:", err));
 
-    return pedidoGuardado;
+      return pedidoGuardado;
+
+    } catch (err) {
+      await session.abortTransaction();
+      await session.endSession();
+      throw err;
+    }
   }
 
   async listPedidos() {

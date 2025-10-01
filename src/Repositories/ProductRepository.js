@@ -23,4 +23,11 @@ export class ProductRepository {
     }
     return producto;
   }
+
+  async findOneAndUpdate(filter, update, options = {}) {
+    return ProductoModel.findOneAndUpdate(filter, update, {
+      new: true,
+      ...options
+    });
+  }
 }
