@@ -1,13 +1,38 @@
-import {Usuario} from "../Domain/Usuario.js";
+import bcrypt from "bcrypt";
+import {CredencialesInvalidas} from "../Excepciones/LogginExceptions.js";
+import jwt from "jsonwebtoken";
 
 export class UserService {
   constructor(userRepository) {
     this.userRepository = userRepository;
   }
 
-  async createUser(userData) {
-    const usuario = new Usuario(userData.nombre, userData.email, userData.telefono, userData.tipo);
-    return await this.userRepository.save(usuario);
+  async register(userData) {
+    const passwordHash = await bcrypt.hashSync(userData.password, 10);
+
+    const fullUserData = {...userData, password: passwordHash};
+
+    return await this.userRepository.save(fullUserData);
+  }
+
+  async login(email, password) {
+    const user = await this.userRepository.findByEmail(email);
+
+    const valid = await bcrypt.compare(password, user.password);
+
+    if (!valid) throw new CredencialesInvalidas("Error durante la comprobacion de credenciales");
+
+    const token = jwt.sign(
+        {id: user._id, tipo: user.tipo},
+        process.env.JWT_SECRET,
+        {expiresIn: "1h"}
+    );
+
+    return {token, user};
+  }
+
+  verifyToken(token) {
+    return jwt.verify(token, process.env.JWT_SECRET);
   }
 
   async listUsers() {

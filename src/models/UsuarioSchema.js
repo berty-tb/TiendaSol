@@ -14,7 +14,7 @@ export const UsuarioSchema = new mongoose.Schema({
   },
   telefono: {
     type: String,
-    required: true
+    required: true,
   },
   tipo: {
     type: String,
@@ -24,7 +24,11 @@ export const UsuarioSchema = new mongoose.Schema({
   fechaRegistro: {
     type: Date,
     default: Date.now
-  }
+  },
+  password: {
+    type: String,
+    required: true
+  },
 });
 
 UsuarioSchema.loadClass(Usuario);

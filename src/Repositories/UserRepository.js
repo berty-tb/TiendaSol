@@ -7,8 +7,9 @@ export class UserRepository {
   }
 
   async save(usuarioData) {
+    console.log(usuarioData);
     const usuario = new this.model(usuarioData);
-    return await usuario.save();
+    return await usuario.save()
   }
 
   async getById(id) {
@@ -21,5 +22,15 @@ export class UserRepository {
 
   async findAll() {
     return await this.model.find().exec();
+  }
+
+  async findByEmail(email) {
+    const usuario = await this.model.findOne({email}).exec();
+
+    if (!usuario) {
+      throw new UsuarioInexistente(email);
+    }
+
+    return usuario;
   }
 }

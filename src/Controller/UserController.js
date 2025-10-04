@@ -15,8 +15,34 @@ export class UserController {
       if (!userParsed.success) {
         return res.status(400).json(userParsed.error.issues);
       }
-      await this.userService.createUser(userParsed.data);
+      await this.userService.register(userParsed.data);
       res.status(201).end();
+
+    } catch (err) {
+      if (err instanceof UsuarioInvalido) {
+        return res.status(400).json({error: err.message});
+      }
+      return res.status(500).json({error: err.message});
+    }
+  }
+
+  async loginUsuario(req, res) {
+    try {
+      const {email, password} = req.body;
+      if (!email || !password) {
+        return res.status(400).json({error: "Faltan credenciales"});
+      }
+
+      const {token, user} = await this.userService.login(email, password);
+      const userDTO = UserREST(user);
+
+      res.cookie("token", token, {
+        httpOnly: false,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "strict",
+      });
+
+      return res.status(200).json({user: userDTO, token});
     } catch (err) {
       if (err instanceof UsuarioInvalido) {
         return res.status(400).json({error: err.message});
