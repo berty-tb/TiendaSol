@@ -20,7 +20,7 @@ export class UserService {
 
     const valid = await bcrypt.compare(password, user.password);
 
-    if (!valid) throw new CredencialesInvalidas("Error durante la comprobacion de credenciales");
+    if (!valid) throw new CredencialesInvalidas("Email o password incorrecto...");
 
     const token = jwt.sign(
         {id: user._id, tipo: user.tipo},

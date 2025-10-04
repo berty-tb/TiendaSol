@@ -1,6 +1,7 @@
 import {UsuarioInvalido} from "../Excepciones/UsuarioExceptions.js";
 import {UsuarioSchema} from "../Schema/UsuarioSchema.js";
 import {UserREST} from "../dtos/UserREST.js";
+import {CredencialesInvalidas} from "../Excepciones/LogginExceptions.js";
 
 export class UserController {
   constructor(userService) {
@@ -46,6 +47,9 @@ export class UserController {
     } catch (err) {
       if (err instanceof UsuarioInvalido) {
         return res.status(400).json({error: err.message});
+      }
+      if (err instanceof CredencialesInvalidas) {
+        return res.status(401).json({error: err.message});
       }
       return res.status(500).json({error: err.message});
     }
