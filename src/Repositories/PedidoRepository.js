@@ -41,6 +41,8 @@ export class PedidoRepository {
   }
 
   async findByUser(userId) {
-    return await this.model.find({comprador: userId}).exec();
+    return this.model.find({comprador: userId})
+        .populate('direccionEntrega')
+        .populate('items.producto');
   }
 }
