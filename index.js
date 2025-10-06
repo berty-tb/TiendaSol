@@ -9,8 +9,8 @@ const PORT = process.env.PORT || 3000;
 
 (async () => {
   try {
-    await connectToDB();  // Conecta Mongoose
-    const appContext = buildAppContext(); // Ya no necesitamos DB_CLIENT
+    await connectToDB();
+    const appContext = buildAppContext();
     startServer(app, PORT, appContext);
   } catch (err) {
     console.error("Error arrancando la app:", err);

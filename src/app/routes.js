@@ -5,7 +5,7 @@ import {configureProductoRouter} from "../Routes/ProductoRoutes.js";
 
 export const configureRoutes = (app, {pedidoController, userController, direccionController, productoController}) => {
   app.use("/pedidos", configurePedidosRouter(pedidoController));
-  app.use("/usuarios", configureUserRouter(userController));
+  app.use("/usuarios", configureUserRouter(userController, pedidoController));
   app.use("/direcciones", configureDireccionRouter(direccionController));
   app.use("/productos", configureProductoRouter(productoController));
 };

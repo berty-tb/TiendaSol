@@ -3,6 +3,7 @@ import {PedidoREST} from "../dtos/PedidoREST.js";
 import {PedidoInexistente, PedidoInvalido} from "../Excepciones/PedidoExceptions.js";
 import {ItemInexistente} from "../Excepciones/ItemPedidoExceptions.js";
 import {StockError} from "../Excepciones/StockExceptions.js";
+import {UsuarioInexistente} from "../Excepciones/UsuarioExceptions.js";
 
 export class PedidosController {
 
@@ -58,6 +59,19 @@ export class PedidosController {
         return res.status(404).json({error: err.message});
       }
       return res.status(500).json({error: err.message});
+    }
+  }
+
+  async listarPedidosDeUnUsuario(req, res) {
+    try {
+      const {id} = req.params;
+      const pedidos = await this.pedidoService.listarPedidosDeUnUsuario(id);
+      return res.status(200).json(pedidos.map(PedidoREST));
+    } catch (err) {
+      if (err instanceof UsuarioInexistente) {
+        return res.status(404).json({error: err.message});
+      }
+        return res.status(500).json({error: err.message});
     }
   }
 }

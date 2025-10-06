@@ -38,4 +38,8 @@ export class UserService {
   async listUsers() {
     return await this.userRepository.findAll();
   }
+
+  async findUser(id) {
+    return await this.userRepository.getById(id);
+  }
 }

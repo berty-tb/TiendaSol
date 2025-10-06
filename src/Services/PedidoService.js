@@ -69,4 +69,8 @@ export class PedidoService {
 
     return pedidoGuardado;
   }
+
+  async listarPedidosDeUnUsuario(userId) {
+    return await this.pedidoRepository.findByUser(userId);
+  }
 }

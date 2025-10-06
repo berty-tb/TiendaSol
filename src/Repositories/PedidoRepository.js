@@ -36,8 +36,11 @@ export class PedidoRepository {
     );
   }
 
-
   async findById(id) {
     return await this.model.findById(id).exec();
+  }
+
+  async findByUser(userId) {
+    return await this.model.find({comprador: userId}).exec();
   }
 }
