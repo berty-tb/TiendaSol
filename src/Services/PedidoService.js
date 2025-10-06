@@ -71,6 +71,7 @@ export class PedidoService {
   }
 
   async listarPedidosDeUnUsuario(userId) {
+    // TODO: hacerle el populate a esto para que se muestren correctamente con el titulo del producto y la direccion
     return await this.pedidoRepository.findByUser(userId);
   }
 
@@ -81,5 +82,30 @@ export class PedidoService {
     }
     const pedidoGuardado = await this.pedidoRepository.update(id, {estado: EstadosPedido.ENVIADO});
     return pedidoGuardado;
+  }
+
+  async modificarCantidadItem(pedidoId, productId, nuevaCantidad) {
+    if (nuevaCantidad <= 0) {
+      throw new Error("La nueva cantidad debe ser mayor a cero.");
+    }
+    const pedido = await this.pedidoRepository.findById(pedidoId);
+    if (pedido.estado === EstadosPedido.CANCELADO) {
+      throw new PedidoCanceladoError(pedidoId);
+    }
+    const item = pedido.items.find(i => i.producto == productId);
+    if (!item) {
+      throw new Error(`Producto con ID ${productId} no encontrado en el pedido ${pedidoId}.`);
+    }
+    const diferencia = nuevaCantidad - item.cantidad;
+    if (!diferencia) {
+      const session = await mongoose.startSession();
+      session.startTransaction();
+      await this.stockService.actualizarStock(item.producto, diferencia, session);
+      // TODO: actualizar el pedido para que se muestre bien
+      await session.commitTransaction();
+      await session.endSession();
+      return pedidoActualizado;
+    }
+    return pedido
   }
 }

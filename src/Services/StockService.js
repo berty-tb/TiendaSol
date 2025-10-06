@@ -36,5 +36,15 @@ export class StockService {
     ));
   }
 
+  //si la diferencia es 0, estaria bueno que ni se llame para no hablar con la base de datos al pedo
+  async actualizarStock(product, diferencia, session) {
+    const productoActualizado = await this.productRepository.findOneAndUpdate(
+        {_id: product, stock: {$gte: diferencia}},
+        {$inc: {stock: -diferencia}},
+        {new: true, session}
+    )
+    return productoActualizado;
+  }
+
 
 }

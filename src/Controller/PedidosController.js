@@ -91,4 +91,24 @@ export class PedidosController {
       return res.status(500).json({error: err.message});
     }
   }
+
+  async modificarCantidadItem(req, res) {
+    try {
+      const {id, itemId} = req.params;
+      const {nuevaCantidad} = req.body;
+      const pedido = await this.pedidoService.modificarCantidadItem(id, itemId, parseInt(nuevaCantidad));
+      return res.status(200).json({
+        mensaje: "Cantidad del ítem modificada exitosamente",
+        pedido: PedidoREST(pedido)
+      });
+    } catch (err) {
+      if (err instanceof PedidoInexistente || err instanceof ItemInexistente) {
+        return res.status(404).json({error: err.message});
+      }
+      if (err instanceof StockError) {
+        return res.status(400).json({error: err.message});
+      }
+      return res.status(500).json({error: err.message});
+    }
+  }
 }

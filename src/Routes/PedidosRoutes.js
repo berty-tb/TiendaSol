@@ -7,6 +7,7 @@ export const configurePedidosRouter = (pedidosController) => {
   router.get("/", pedidosController.listarPedidos.bind(pedidosController));
   router.patch("/:id/cancelar", pedidosController.cancelarPedido.bind(pedidosController));
   router.patch('/:id/enviado', pedidosController.marcarComoEnviado.bind(pedidosController));
+  router.patch('/:id/items/:itemId/modificarCantidad', pedidosController.modificarCantidadItem.bind(pedidosController));
 
   return router;
 };
