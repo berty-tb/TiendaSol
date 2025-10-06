@@ -1,5 +1,6 @@
 import {ProductoInvalido} from "../Excepciones/ProductoExceptions.js";
 import _ from "lodash";
+import { Moneda } from "./Moneda.js";
 
 export class Producto {
   constructor(vendedor, titulo, descripcion, categorias, precio, moneda, stock, fotos) {
@@ -12,7 +13,7 @@ export class Producto {
     this.moneda = moneda;
     this.stock = stock;
     this.fotos = fotos || [];
-    this.activo = true;
+    this.activo = false;
   }
 
   static validarParametros(vendedor, titulo, descripcion, categorias, precio, moneda, stock) {
