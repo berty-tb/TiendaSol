@@ -13,5 +13,6 @@ export const PedidoREST = (pedido) => {
     direccionEntrega: DireccionCortaREST(pedido.direccionEntrega),
     fechaCreacion: pedido.fechaCreacion,
     total: pedido.calcularTotal(),
+    estado: pedido.estado,
   }
 };

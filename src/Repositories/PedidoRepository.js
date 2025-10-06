@@ -27,4 +27,17 @@ export class PedidoRepository {
         .populate('direccionEntrega')
         .populate('items.producto');
   }
+
+  async update(id, cambios) {
+    return PedidoModel.findByIdAndUpdate(
+        id,
+        cambios,
+        {new: true}
+    );
+  }
+
+
+  async findById(id) {
+    return await this.model.findById(id).exec();
+  }
 }

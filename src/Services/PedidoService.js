@@ -1,5 +1,7 @@
 import {Pedido} from "../Domain/Pedido.js";
 import mongoose from "mongoose";
+import {EstadosPedido} from "../Domain/EstadoPedido.js";
+import {PedidoCanceladoError, PedidoEntregadoError} from "../Excepciones/PedidoExceptions.js";
 
 export class PedidoService {
   constructor(productRepository, userRepository, pedidoRepository, direccionRepository, notificationService, stockService) {
@@ -50,5 +52,21 @@ export class PedidoService {
 
   async listPedidos() {
     return await this.pedidoRepository.findAllWithPopulate();
+  }
+
+  async cancelarPedido(id) {
+    const pedido = await this.pedidoRepository.findById(id);
+    if (pedido.estado === EstadosPedido.ENVIADO) {
+      throw new PedidoEntregadoError(id);
+    }
+    if (pedido.estado === EstadosPedido.CANCELADO) {
+      throw new PedidoCanceladoError(id);
+    }
+
+    const pedidoGuardado = await this.pedidoRepository.update(id, {estado: EstadosPedido.CANCELADO});
+
+    await this.stockService.liberarStock(pedido.items);
+
+    return pedidoGuardado;
   }
 }

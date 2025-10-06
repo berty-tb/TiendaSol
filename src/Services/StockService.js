@@ -26,4 +26,15 @@ export class StockService {
     return itemsPedido;
   }
 
+  async liberarStock(items) {
+    await Promise.all(items.map(i =>
+        this.productRepository.findOneAndUpdate(
+            {_id: i.producto},
+            {$inc: {stock: i.cantidad}},
+            {new: true}
+        )
+    ));
+  }
+
+
 }

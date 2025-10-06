@@ -5,6 +5,7 @@ export const configurePedidosRouter = (pedidosController) => {
 
   router.post("/", pedidosController.crearPedido.bind(pedidosController));
   router.get("/", pedidosController.listarPedidos.bind(pedidosController));
+  router.patch("/:id/cancelar", pedidosController.cancelarPedido.bind(pedidosController));
 
   return router;
 };

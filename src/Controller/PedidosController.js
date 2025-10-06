@@ -1,6 +1,6 @@
 import {PedidoSchema} from "../Schema/PedidoSchema.js";
 import {PedidoREST} from "../dtos/PedidoREST.js";
-import {PedidoInvalido} from "../Excepciones/PedidoExceptions.js";
+import {PedidoInexistente, PedidoInvalido} from "../Excepciones/PedidoExceptions.js";
 import {ItemInexistente} from "../Excepciones/ItemPedidoExceptions.js";
 import {StockError} from "../Excepciones/StockExceptions.js";
 
@@ -40,6 +40,22 @@ export class PedidosController {
     } catch (err) {
       if (err instanceof PedidoInvalido) {
         return res.status(400).json({error: err.message});
+      }
+      return res.status(500).json({error: err.message});
+    }
+  }
+
+  async cancelarPedido(req, res) {
+    try {
+      const {id} = req.params;
+      const pedido = await this.pedidoService.cancelarPedido(id);
+      return res.status(200).json({
+        mensaje: "Pedido cancelado exitosamente",
+        pedido: PedidoREST(pedido)
+      });
+    } catch (err) {
+      if (err instanceof PedidoInexistente) {
+        return res.status(404).json({error: err.message});
       }
       return res.status(500).json({error: err.message});
     }
