@@ -73,4 +73,13 @@ export class PedidoService {
   async listarPedidosDeUnUsuario(userId) {
     return await this.pedidoRepository.findByUser(userId);
   }
+
+  async marcarComoEnviado(id) {
+    const pedido = await this.pedidoRepository.findById(id);
+    if (pedido.estado === EstadosPedido.CANCELADO) {
+      throw new PedidoCanceladoError(id);
+    }
+    const pedidoGuardado = await this.pedidoRepository.update(id, {estado: EstadosPedido.ENVIADO});
+    return pedidoGuardado;
+  }
 }
