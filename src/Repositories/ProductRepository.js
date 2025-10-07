@@ -52,4 +52,15 @@ export class ProductRepository {
 
         return {items, total};
     }
+
+    async incrementarSoldCount(items, session) {
+        const ops = items.map(it => ({
+            updateOne: {
+                filter: {_id: it.getProducto()._id},
+                update: {$inc: {soldCount: it.getCantidad()}},
+            },
+        }));
+        const result = await ProductoModel.bulkWrite(ops, {session});
+        return result;
+    }
 }

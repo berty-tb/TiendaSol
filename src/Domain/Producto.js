@@ -31,6 +31,7 @@ export class Producto {
     return cantidad <= this.stock && this.activo;
   }
 
+  //Son necesarias?
   reducirStock(cantidad) {
     if (cantidad > this.stock) {
       throw new Error('No hay suficiente stock');
@@ -38,7 +39,8 @@ export class Producto {
     this.stock -= cantidad;
   }
 
-  aumentarStock(cantidad) {
+    //Son necesarias?
+    aumentarStock(cantidad) {
     if (cantidad <= 0) throw new Error('Cantidad inválida');
     this.stock += cantidad;
   }

@@ -24,3 +24,6 @@ export const ProductosPageREST = (page) => ({
     nextPage: page.nextPage,
     prevPage: page.prevPage,
 });
+
+//En definitiva, el service de productos siempre devolverá
+//Paginas de productos o productos individuales
