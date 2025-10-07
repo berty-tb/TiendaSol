@@ -12,6 +12,7 @@ const PORT = process.env.PORT || 3000;
     try {
         await connectToDB();
         await initIndexes();
+
         const appContext = buildAppContext();
         startServer(app, PORT, appContext);
     } catch (err) {

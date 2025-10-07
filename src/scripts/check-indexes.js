@@ -1,12 +1,12 @@
 import mongoose from "mongoose";
-import { ProductoModel } from "../src/models/ProductSchema.js";
+import { ProductoModel } from "../models/ProductSchema.js";
 
 const uri = process.env.MONGO_URI || "mongodb://localhost:27017/tienda-sol";
 
 (async () => {
     try {
         await mongoose.connect(uri);
-        await ProductoModel.init(); // asegura índices
+        await ProductoModel.init();
         const idx = await ProductoModel.collection.indexes();
         console.log("Índices de Producto:");
         for (const i of idx) console.log(`- ${i.name} :: ${JSON.stringify(i.key)}`);
