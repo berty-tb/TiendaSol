@@ -1,3 +1,7 @@
+import { ProductRepository } from "../Repositories/ProductRepository.js";
+import { ListadoProductosFiltro } from "../queries/ListadoProductosFiltro.js";
+import { Page } from "../pagination/Page.js";
+import { ProductosPageREST } from "../dtos/ProductoREST.js";
 import {Producto} from "../Domain/Producto.js";
 
 export class ProductoService {
@@ -20,7 +24,21 @@ export class ProductoService {
     return await this.productRepository.save(producto);
   }
 
-  async listProductos() {
-    return await this.productRepository.findAll();
-  }
+    async listarPorVendedor(params) {
+      //VO u objeto de valor
+        const vo = (params instanceof ListadoProductosFiltro)
+            ? params
+            : new ListadoProductosFiltro(params);
+
+        const { items, total } = await this.repo.listarPorVendedor(vo);
+
+        const page = new Page({
+            items,
+            total,
+            page: vo.page,
+            size: vo.size,
+        });
+
+        return ProductosPageREST(page);
+    }
 }
