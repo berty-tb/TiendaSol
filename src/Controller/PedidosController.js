@@ -110,4 +110,20 @@ export class PedidosController {
       return res.status(500).json({error: err.message});
     }
   }
+
+  async confirmarPedido(req, res) {
+    try {
+      const {id} = req.params;
+      const pedido = await this.pedidoService.confirmPedido(id);
+      return res.status(200).json({
+        mensaje: "Pedido confirmado exitosamente",
+        pedido: PedidoREST(pedido)
+      });
+    } catch (err) {
+      if (err instanceof PedidoInexistente) {
+        return res.status(404).json({error: err.message});
+      }
+      return res.status(500).json({error: err.message});
+    }
+  }
 }

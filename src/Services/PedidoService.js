@@ -43,6 +43,8 @@ export class PedidoService {
       await session.endSession();
 
       const pedidoPopulated = await this.pedidoRepository.findByIdWithPopulate(pedidoGuardado._id);
+      console.log(pedidoPopulated);
+
       this.notificationService.notificarNuevoPedido(pedidoPopulated)
           .catch(err => console.error("Error notificando vendedores:", err));
 
@@ -53,6 +55,16 @@ export class PedidoService {
       await session.endSession();
       throw err;
     }
+  }
+
+  async confirmPedido(id) {
+    const pedido = await this.pedidoRepository.update(id, {estado: EstadosPedido.CONFIRMADO});
+
+    const pedidoPopulated = await this.pedidoRepository.findByIdWithPopulate(id);
+    this.notificationService.notificarConfirmacionPedido(pedidoPopulated)
+        .catch(err => console.error("Error notificando vendedores:", err));
+
+    return pedido;
   }
 
   async listPedidos() {

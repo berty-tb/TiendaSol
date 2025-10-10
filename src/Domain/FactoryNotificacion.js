@@ -20,6 +20,8 @@ export class FactoryNotificacion {
         return [this.notificacionPedidoEnviado(pedido)];
       case EstadosPedido.CANCELADO:
         return this.notificacionPedidoCancelado(pedido);
+      case EstadosPedido.CONFIRMADO:
+        return this.notificacionConfirmacionPedido(pedido);
       default:
         return
     }
@@ -50,5 +52,10 @@ export class FactoryNotificacion {
 
   static obtenerVendedores(pedido) {
     return pedido.items.map(item => item.getProducto().getVendedor());
+  }
+
+  static notificacionConfirmacionPedido(pedido) {
+    const mensaje = `El vendedor ${pedido.getComprador().getNombre()} confirmo el pedido.`;
+    return new Notificacion(pedido.getComprador(), mensaje);
   }
 }

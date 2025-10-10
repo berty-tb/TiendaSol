@@ -9,20 +9,29 @@ export class NotificationService {
   }
 
   async notificarNuevoPedido(pedidoDoc) {
-    try {
-      const pedido = PedidoMapper.toDomain(pedidoDoc);
+    const pedido = PedidoMapper.toDomain(pedidoDoc);
 
-      const notificaciones = FactoryNotificacion.crearSegunPedido(pedido);
+    const notificaciones = FactoryNotificacion.crearSegunPedido(pedido);
 
-      if (!notificaciones || notificaciones.length === 0) return;
+    if (!notificaciones || notificaciones.length === 0) return;
 
-      await this.notificacionRepository.saveMany(notificaciones);
+    await this.notificacionRepository.saveMany(notificaciones);
 
-      console.log(`✅ Se enviaron ${notificaciones.length} notificaciones para el pedido ${pedidoDoc._id}`);
-      console.log(notificaciones);
-    } catch (err) {
-      console.error("Error generando notificaciones:", err);
-    }
+    console.log(`✅ Se enviaron ${notificaciones.length} notificaciones para el pedido ${pedidoDoc._id}`);
+    console.log(notificaciones);
+  }
+
+  async notificarConfirmacionPedido(pedidoDoc) {
+    const pedido = PedidoMapper.toDomain(pedidoDoc);
+
+    const notificacion = FactoryNotificacion.crearSegunPedido(pedido);
+
+    if (!notificacion) return;
+
+    await this.notificacionRepository.save(notificacion);
+
+    console.log(`✅ Se envio una notificacion para el pedido ${pedidoDoc._id}`);
+    console.log(notificacion);
   }
 
   async listNotifications(id, estado) {
