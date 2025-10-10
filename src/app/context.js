@@ -14,6 +14,9 @@ import {NotificationService} from "../Services/NotificationService.js";
 import {NotificacionRepository} from "../Repositories/NotificacionRepository.js";
 import {StockService} from "../Services/StockService.js";
 import {NotificacionController} from "../Controller/NotificacionesController.js";
+import {CarritoRepository} from "../Repositories/CarritoRepository.js";
+import {CarritoService} from "../Services/CarritoService.js";
+import {CarritoController} from "../Controller/CarritoController.js";
 
 export const buildAppContext = () => {
   const notificationRepository = new NotificacionRepository();
@@ -21,6 +24,7 @@ export const buildAppContext = () => {
   const userRepository = new UserRepository();
   const productRepository = new ProductRepository();
   const direccionRepository = new DireccionRepository();
+  const carritoRepository = new CarritoRepository();
 
   const stockService = new StockService(productRepository);
   const notificationService = new NotificationService(notificationRepository, userRepository);
@@ -28,18 +32,21 @@ export const buildAppContext = () => {
   const userService = new UserService(userRepository);
   const direccionService = new DireccionService(direccionRepository, userRepository);
   const productoService = new ProductoService(productRepository);
+  const carritoService = new CarritoService(carritoRepository, pedidoService, productRepository, userRepository, direccionRepository);
 
   const pedidoController = new PedidosController(pedidoService);
   const userController = new UserController(userService);
   const direccionController = new DireccionController(direccionService);
   const productoController = new ProductoController(productoService);
   const notificationController = new NotificacionController(notificationService);
+  const carritoController = new CarritoController(carritoService);
 
   return {
     pedidoController,
     userController,
     direccionController,
     productoController,
-    notificationController
+    notificationController,
+    carritoController,
   };
 };
