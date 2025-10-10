@@ -19,18 +19,14 @@ export class NotificacionRepository {
   }
 
   async findByUserAndFilter(filter) {
-    const notificaciones = await this.model.find(filter).sort({fecha: -1}).exec();
-    console.log(notificaciones);
-    return notificaciones;
+    return await this.model.find(filter).sort({fecha: -1}).exec();
   }
 
-
   async markAsRead(id) {
-    return await this.model.findByIdAndUpdate(id, {leida: true}, {new: true}).exec();
+    return await this.model.findByIdAndUpdate(id, {leida: true, fechaLeida: Date.now()}, {new: true}).exec();
   }
 
   async markAllAsRead(idUser) {
     return await this.model.updateMany({usuario: idUser, leida: false}, {leida: true}).exec();
   }
-
 }

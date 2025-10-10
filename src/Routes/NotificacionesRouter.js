@@ -1,9 +1,9 @@
 import {Router} from "express";
 
-export const configureNotificacionesRouter = (notificacionesController) => {
+export const configureNotificacionesRouter = (notificationController) => {
   const router = Router();
 
-  router.patch("/:id", notificacionesController.leerNotificacion.bind(notificacionesController));
+  router.patch("/:id/leer", notificationController.leerNotificacion.bind(notificationController));
 
   return router;
 };

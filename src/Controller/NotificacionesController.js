@@ -31,8 +31,8 @@ export class NotificacionController {
   async leerNotificacion(req, res) {
     try {
       const {id} = req.params;
-      await this.notificacionService.leerNotificacion(id);
-      return res.status(200).end;
+      await this.notificacionService.marcarNotificacionComoLeida(id);
+      return res.status(200).end();
     } catch (err) {
       if (err instanceof NotificacionInexistente) {
         return res.status(404).json({error: err.message});

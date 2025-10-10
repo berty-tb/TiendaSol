@@ -12,6 +12,6 @@ export class NotificacionInexistente extends Error {
 
 export class NotificacionLeida extends Error {
   constructor(id) {
-    super (`Notificacion que se esta intentado leer con ${id}, ya esta leida`);
+    super(`La notificacion ${id}, ya esta leida`);
   }
 }

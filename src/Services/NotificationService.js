@@ -38,8 +38,7 @@ export class NotificationService {
     if (notificacion.leida) {
       throw new NotificacionLeida(id);
     }
-    const notificacionLeida = await this.notificacionRepository.readNotificacion(id);
-    return notificacionLeida;
+    return await this.notificacionRepository.markAsRead(id);
   }
 }
 
