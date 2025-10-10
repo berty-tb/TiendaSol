@@ -13,6 +13,7 @@ import {ProductoService} from "../Services/ProductoService.js";
 import {NotificationService} from "../Services/NotificationService.js";
 import {NotificacionRepository} from "../Repositories/NotificacionRepository.js";
 import {StockService} from "../Services/StockService.js";
+import {NotificacionController} from "../Controller/NotificacionesController.js";
 
 export const buildAppContext = () => {
   const notificationRepository = new NotificacionRepository();
@@ -22,7 +23,7 @@ export const buildAppContext = () => {
   const direccionRepository = new DireccionRepository();
 
   const stockService = new StockService(productRepository);
-  const notificationService = new NotificationService(notificationRepository);
+  const notificationService = new NotificationService(notificationRepository, userRepository);
   const pedidoService = new PedidoService(productRepository, userRepository, pedidoRepository, direccionRepository, notificationService, stockService);
   const userService = new UserService(userRepository);
   const direccionService = new DireccionService(direccionRepository, userRepository);
@@ -32,11 +33,13 @@ export const buildAppContext = () => {
   const userController = new UserController(userService);
   const direccionController = new DireccionController(direccionService);
   const productoController = new ProductoController(productoService);
+  const notificationController = new NotificacionController(notificationService);
 
   return {
     pedidoController,
     userController,
     direccionController,
     productoController,
+    notificationController
   };
 };
