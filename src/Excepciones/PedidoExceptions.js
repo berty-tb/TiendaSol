@@ -27,3 +27,9 @@ export class PedidoEntregadoError extends Error {
     super(`No se puede modificar el pedido con id ${mensaje} porque ya fue entregado.`);
   }
 }
+
+export class CantidadMenorIgualACeroError extends Error {
+  constructor(mensaje) {
+    super(`La cantidad debe ser mayor a cero. Se recibió: ${mensaje}`);
+  }
+}

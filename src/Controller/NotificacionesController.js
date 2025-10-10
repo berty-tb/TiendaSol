@@ -1,4 +1,4 @@
-import {NotificacionInexistente} from "../Excepciones/NotificacionException.js";
+import {NotificacionInexistente, NotificacionLeida} from "../Excepciones/NotificacionException.js";
 import {NotificacionREST} from "../dtos/NotificacionREST.js"
 import {UsuarioInexistente} from "../Excepciones/UsuarioExceptions.js";
 
@@ -36,6 +36,9 @@ export class NotificacionController {
     } catch (err) {
       if (err instanceof NotificacionInexistente) {
         return res.status(404).json({error: err.message});
+      }
+      if (err instanceof NotificacionLeida) {
+        return res.status(400).json({error: err.message});
       }
       return res.status(500).json({error: err.message});
     }

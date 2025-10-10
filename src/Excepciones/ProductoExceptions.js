@@ -11,3 +11,9 @@ export class ProductoInexistente extends Error {
     super(`Producto Inexistente con id ${id}`);
   }
 }
+
+export class ProductoInexistenteEnPedido extends Error {
+  constructor(idProducto, idPedido) {
+    super(`El producto con id ${idProducto} no existe en el pedido ${idPedido}`);
+  }
+}

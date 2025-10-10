@@ -1,8 +1,13 @@
 import {Pedido} from "../Domain/Pedido.js";
 import mongoose from "mongoose";
 import {EstadosPedido} from "../Domain/EstadoPedido.js";
-import {PedidoCanceladoError, PedidoEntregadoError, PedidoInexistente} from "../Excepciones/PedidoExceptions.js";
-import {ProductoInexistente} from "../Excepciones/ProductoExceptions.js";
+import {
+  CantidadMenorIgualACeroError,
+  PedidoCanceladoError,
+  PedidoEntregadoError,
+  PedidoInexistente
+} from "../Excepciones/PedidoExceptions.js";
+import {ProductoInexistenteEnPedido} from "../Excepciones/ProductoExceptions.js";
 
 export class PedidoService {
   constructor(userRepository, pedidoRepository, direccionRepository, notificationService, stockService) {
@@ -56,12 +61,7 @@ export class PedidoService {
 
   async cancelarPedido(id) {
     const pedido = await this.pedidoRepository.findById(id);
-    if (pedido.estado === EstadosPedido.ENVIADO) {
-      throw new PedidoEntregadoError(id);
-    }
-    if (pedido.estado === EstadosPedido.CANCELADO) {
-      throw new PedidoCanceladoError(id);
-    }
+    validarEstadoPedido(pedido.estado, id);
 
     const pedidoGuardado = await this.pedidoRepository.update(id, {estado: EstadosPedido.CANCELADO});
 
@@ -76,31 +76,28 @@ export class PedidoService {
 
   async marcarComoEnviado(id) {
     const pedido = await this.pedidoRepository.findById(id);
-    if (pedido.estado === EstadosPedido.CANCELADO) {
-      throw new PedidoCanceladoError(id);
-    }
+    validarEstadoPedido(pedido.estado, id);
+
     return await this.pedidoRepository.update(id, {estado: EstadosPedido.ENVIADO});
   }
 
   async modificarCantidadItem(pedidoId, productId, nuevaCantidad) {
     if (nuevaCantidad <= 0) {
-      throw new Error("La nueva cantidad debe ser mayor a cero.");
+      throw new CantidadMenorIgualACeroError(nuevaCantidad);
     }
 
     const pedido = await this.pedidoRepository.findById(pedidoId);
     if (!pedido) {
       throw new PedidoInexistente(pedidoId);
     }
-    if (pedido.estado === EstadosPedido.CANCELADO) {
-      throw new PedidoCanceladoError(pedidoId);
-    }
+    validarEstadoPedido(pedido.estado, pedidoId);
 
     const itemIndex = pedido.items.findIndex(
         i => i.producto._id.toString() === productId
     );
 
     if (itemIndex === -1) {
-      throw new ProductoInexistente(productId);
+      throw new ProductoInexistenteEnPedido(productId, pedidoId);
     }
 
     const item = pedido.items[itemIndex];
@@ -110,9 +107,8 @@ export class PedidoService {
     }
 
     const session = await mongoose.startSession();
+    session.startTransaction();
     try {
-      session.startTransaction();
-
       await this.stockService.actualizarStock(productId, diferencia, session);
 
       const pedidoActualizado = await this.pedidoRepository.update(
@@ -129,5 +125,14 @@ export class PedidoService {
       await session.endSession();
       throw error;
     }
+  }
+}
+
+function validarEstadoPedido(estado, idPedido) {
+  if (estado === EstadosPedido.CANCELADO) {
+    throw new PedidoCanceladoError(idPedido);
+  }
+  if (estado === EstadosPedido.ENVIADO) {
+    throw new PedidoEntregadoError(idPedido);
   }
 }

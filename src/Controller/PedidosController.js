@@ -1,8 +1,8 @@
 import {PedidoSchema} from "../Schema/PedidoSchema.js";
 import {PedidoREST} from "../dtos/PedidoREST.js";
-import {PedidoInexistente, PedidoInvalido} from "../Excepciones/PedidoExceptions.js";
+import {CantidadMenorIgualACeroError, PedidoInexistente, PedidoInvalido} from "../Excepciones/PedidoExceptions.js";
 import {ItemInexistente} from "../Excepciones/ItemPedidoExceptions.js";
-import {StockError} from "../Excepciones/StockExceptions.js";
+import {StockInsuficienteError} from "../Excepciones/StockExceptions.js";
 import {UsuarioInexistente} from "../Excepciones/UsuarioExceptions.js";
 
 export class PedidosController {
@@ -26,7 +26,7 @@ export class PedidosController {
       if (err instanceof PedidoInvalido || err instanceof ItemInexistente) {
         return res.status(400).json({error: err.message});
       }
-      if (err instanceof StockError) {
+      if (err instanceof StockInsuficienteError) {
         return res.status(409).json({error: err.message});
       }
       return res.status(500).json({error: err.message});
@@ -71,7 +71,7 @@ export class PedidosController {
       if (err instanceof UsuarioInexistente) {
         return res.status(404).json({error: err.message});
       }
-        return res.status(500).json({error: err.message});
+      return res.status(500).json({error: err.message});
     }
   }
 
@@ -83,8 +83,7 @@ export class PedidosController {
         mensaje: "Pedido marcado como enviado exitosamente",
         pedido: PedidoREST(pedido)
       });
-    }
-    catch (err) {
+    } catch (err) {
       if (err instanceof PedidoInexistente) {
         return res.status(404).json({error: err.message});
       }
@@ -105,7 +104,7 @@ export class PedidosController {
       if (err instanceof PedidoInexistente || err instanceof ItemInexistente) {
         return res.status(404).json({error: err.message});
       }
-      if (err instanceof StockError) {
+      if (err instanceof StockInsuficienteError || err instanceof CantidadMenorIgualACeroError) {
         return res.status(400).json({error: err.message});
       }
       return res.status(500).json({error: err.message});

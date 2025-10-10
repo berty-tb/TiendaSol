@@ -1,5 +1,5 @@
-export class StockError extends Error {
+export class StockInsuficienteError extends Error {
   constructor(mensaje) {
-    super(mensaje);
+    super(`Stock insuficiente para producto con id ${mensaje}`);
   }
 }
