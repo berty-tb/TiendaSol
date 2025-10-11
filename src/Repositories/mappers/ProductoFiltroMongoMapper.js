@@ -18,6 +18,14 @@ export function mapToMongoCriteria(vo) {
         filter['categorias.nombre'] = vo.categoria;
     }
 
+    if (vo.q) {
+        filter.$or = [ //filtra si cumple alguno
+            { titulo: { $regex: vo.q, $options: 'i' } }, //tiene el termino el titiulo
+            { descripcion: { $regex: vo.q, $options: 'i'}}, //tiene el termino la descripcion
+            { 'categorias.nombre': { $regex: vo.q, $options: 'i' } }
+        ];
+    }
+
     // Rango de precios
     if (vo.minPrice != null || vo.maxPrice != null) {
         filter.precio = {};
@@ -35,9 +43,9 @@ export function mapToMongoCriteria(vo) {
     };
 
     // Proyección (más adelante para limitar campos si el front lo requiere)
-    const projection = null;
+   // const projection = null;
 
-    return { filter, sort, pagination, projection };
+    return { filter, sort, pagination };
 }
 
 export { SORT_MAP };

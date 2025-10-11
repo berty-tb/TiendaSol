@@ -12,34 +12,56 @@ export class ListadoProductosFiltro {
                     sort = 'price_asc',
                     activo = true,
                 }) {
-        // Vendedor obligatorio
-        if (!vendedorId) throw new Error('vendedorId es requerido');
-
-        // Normalizaciones
-        this.vendedorId = vendedorId;
-        this.q = q?.toString().trim() || null;
-        this.categoria = categoria?.toString().trim() || null;
-
-        // Se validan que los precios sean numéricos
-        this.minPrice = (minPrice != null) ? Number(minPrice) : null;
-        this.maxPrice = (maxPrice != null) ? Number(maxPrice) : null;
-        if (this.minPrice != null && Number.isNaN(this.minPrice)) throw new Error('minPrice inválido');
-        if (this.maxPrice != null && Number.isNaN(this.maxPrice)) throw new Error('maxPrice inválido');
-        if (this.minPrice != null && this.maxPrice != null && this.minPrice > this.maxPrice) {
+        if (!vendedorId) throw new Error('vendedorId es requerido'); //es??
+        this.q = q || null;
+        this.categoria = categoria || null;
+        this.minPrice = minPrice ? this._parsePrice(minPrice, 'minPrice') : null;
+        this.maxPrice = maxPrice ? this._parsePrice(maxPrice, 'maxPrice') : null;
+        if (this.minPrice !== null && this.maxPrice !== null && this.minPrice > this.maxPrice) {
             throw new Error('minPrice no puede ser mayor que maxPrice');
         }
-
-        // Paginación
-        this.page = Math.max(1, Number(page));
-        this.size = Math.min(100, Math.max(1, Number(size)));
-
-        // Sort estricto
-        if (!SORTS.includes(sort)) {
-            throw new Error(`sort inválido. Valores permitidos: ${SORTS.join(', ')}`);
+        this.page = this._parsePage(page);
+        this.size = this._parseSize(size);
+        this.sort = this._parseSort(sort);
+        this.activo = this._parseBoolean(activo);
+    }
+    
+    _parsePrice(valor, precio) {
+        const parsed = parseFloat(valor);
+        if (isNaN(parsed) || parsed < 0) {
+            throw new Error(`${precio} tiene que ser un numero positivo`);
         }
-        this.sort = sort;
-
-        // Filtro por activo (por defecto true)
-        this.activo = !!activo;
+        return parsed;
+    }
+    
+    _parsePage(valor) {
+        const parsed = parseInt(valor, 10);
+        if (isNaN(parsed) || parsed < 1) {
+            throw new Error('page tiene que ser un numero mayor o igual a 1');
+        }
+        return parsed;
+    }
+    
+    _parseSize(valor) {
+        const parsed = parseInt(valor, 10);
+        if (isNaN(parsed) || parsed < 1 || parsed > 100) {
+            throw new Error('size tiene que estar entre 1 y 100');
+        }
+        return parsed;
+    }
+    
+    _parseSort(valor) {
+        if (!SORTS.includes(valor)) {
+            throw new Error(`sort invalido. Valores permitidos: ${SORTS.join(', ')}`);
+        }
+        return valor;
+    }
+    
+    _parseBoolean(value) {
+        if (value === undefined || value === null) return true;
+        if (typeof value === 'boolean') return value;
+        if (value === 'true') return true;
+        if (value === 'false') return false;
+        return true;
     }
 }
