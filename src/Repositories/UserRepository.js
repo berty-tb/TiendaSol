@@ -7,7 +7,6 @@ export class UserRepository {
   }
 
   async save(usuarioData) {
-    console.log(usuarioData);
     const usuario = new this.model(usuarioData);
     return await usuario.save()
   }

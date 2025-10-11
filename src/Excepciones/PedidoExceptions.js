@@ -33,3 +33,9 @@ export class CantidadMenorIgualACeroError extends Error {
     super(`La cantidad debe ser mayor a cero. Se recibió: ${mensaje}`);
   }
 }
+
+export class PedidoConfirmadoError extends Error {
+  constructor(mensaje) {
+    super(`No se puede modificar el pedido con id ${mensaje} porque ya fue confirmado.`);
+  }
+}

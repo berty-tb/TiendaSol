@@ -56,6 +56,6 @@ export class FactoryNotificacion {
 
   static notificacionConfirmacionPedido(pedido) {
     const mensaje = `El vendedor ${pedido.getComprador().getNombre()} confirmo el pedido.`;
-    return new Notificacion(pedido.getComprador(), mensaje);
+    return new Notificacion(pedido.getComprador().getNombre(), mensaje);
   }
 }

@@ -7,10 +7,10 @@ import {DireccionEntrega} from "../Domain/DireccionEntrega.js";
 export class PedidoMapper {
   static toDomain(pedidoDoc) {
     const comprador = new Usuario(
-        pedidoDoc.comprador.nombre,
+        pedidoDoc.comprador._id,
         pedidoDoc.comprador.email,
         pedidoDoc.comprador.telefono,
-        pedidoDoc.comprador.tipo
+        pedidoDoc.comprador.tipo,
     );
 
     const direccion = new DireccionEntrega(

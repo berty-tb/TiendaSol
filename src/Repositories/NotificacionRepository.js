@@ -6,8 +6,7 @@ export class NotificacionRepository {
   }
 
   async save(notificacion) {
-    const nueva = new this.model(notificacion);
-    return await nueva.save();
+    return this.model.create(notificacion);
   }
 
   async saveMany(notificaciones) {
