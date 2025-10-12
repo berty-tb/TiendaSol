@@ -1,0 +1,87 @@
+openapi: 3.0.0
+info:
+  title: Componentes comunes - API Tienda Sol
+  version: 1.0.0
+  description: >
+    Definiciones de componentes (schemas) reutilizables por todos los módulos de la API.
+
+components:
+  schemas:
+    Producto:
+      type: object
+      description: Representa un producto publicado o en borrador dentro de la plataforma.
+      properties:
+        id:
+          type: string
+          example: "6749e0c42a1c8a9d01c5b3e2"
+        vendedor:
+          type: string
+          description: ID del vendedor propietario del producto.
+          example: "6725e1b22a1c8a9d01c5b3e0"
+        titulo:
+          type: string
+          example: "Zapatillas Urbanas"
+        descripcion:
+          type: string
+          example: "Calzado deportivo color negro, suela de goma antideslizante."
+        categorias:
+          type: array
+          items:
+            type: object
+            properties:
+              nombre:
+                type: string
+                example: "Calzado"
+        precio:
+          type: number
+          format: double
+          example: 45000
+        moneda:
+          type: string
+          enum: [ARS, USD, BRL]
+          example: ARS
+        stock:
+          type: integer
+          example: 12
+        fotos:
+          type: array
+          items:
+            type: string
+            example: "https://cdn.tiendasol.com/productos/zapatilla1.jpg"
+        activo:
+          type: boolean
+          description: >
+            Indica si el producto está visible para los compradores.
+            Por defecto es `false` al momento de creación.
+          default: false
+          example: true
+        soldCount:
+          type: integer
+          description: >
+            Cantidad total de ventas asociadas al producto.
+            Campo de solo lectura calculado a partir de los pedidos enviados.
+          example: 23
+        fechaCreacion:
+          type: string
+          format: date-time
+          readOnly: true
+          example: "2025-10-06T15:32:10.123Z"
+
+    ProductosPage:
+      type: object
+      description: Página de resultados de productos para un vendedor.
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Producto"
+        page:
+          type: integer
+          example: 1
+        size:
+          type: integer
+          example: 10
+        total:
+          type: integer
+          description: Cantidad total de productos que cumplen los filtros.
+          example: 42
