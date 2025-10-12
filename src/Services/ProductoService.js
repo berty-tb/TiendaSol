@@ -26,37 +26,20 @@ export class ProductoService {
         return await this.productRepository.save(producto);
     }
 
-    async listarPorVendedor(params) {
-        //VO u objeto de valor
-        const vo = (params instanceof ListadoProductosFiltro)
+    async listarProductosPorVendedor(params) {
+        const requestProducto = (params instanceof ListadoProductosFiltro)
             ? params
             : new ListadoProductosFiltro(params);
 
-        const {items, total} = await this.productRepository.listarPorVendedor(vo);
+        const {items, total} = await this.productRepository.listarPorVendedor(requestProducto);
 
         const page = new Page({
             items,
             total,
-            page: vo.page,
-            size: vo.size,
+            page: requestProducto.page,
+            size: requestProducto.size,
         });
 
         return ProductosPageREST(page); //Revisar DTO (equipo A)
     }
-
-    async incrementarSoldCount(items) {
-        validateItems(items)
-
-        const session = await mongoose.startSession();
-        session.startTransaction();
-        try {
-            await this.productRepository.incrementarSoldCount(items, session);
-            await session.commitTransaction();
-        } catch (err) {
-            await session.abortTransaction();
-            throw err;
-        } finally {
-            await session.endSession();
-        }
-    } //Devolver DTO? (equipo A)
 }
