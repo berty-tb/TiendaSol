@@ -35,8 +35,7 @@ export class ProductRepository {
             new: true,
             ...options
         });
-    }
-
+    
 
     async listarPorVendedor(filtroParams) {
         const listadoProductoFiltro = (filtroParams instanceof ListadoProductosFiltro) //vo
@@ -45,17 +44,33 @@ export class ProductRepository {
 
         const {filter, sort, pagination, projection} = mapToMongoCriteria(listadoProductoFiltro);
 
-        const total = await this.model.countDocuments(filter);
+         const total = await this.model.countDocuments(filter);
 
-        const items = await this.model
-            .find(filter, projection)
-            .sort(sort)
-            .skip(pagination.skip)
-            .limit(pagination.limit)
-            .exec();
+         const items = await this.model
+             .find(filter, projection)
+             .sort(sort)
+             .skip(pagination.skip)
+             .limit(pagination.limit)
+             .exec();
 
-        return {items, total};
-    }
+         return {items, total}; 
+     }
+
+async listarPorVendedor(vo) {
+    const { filter, sort, pagination } = mapToMongoCriteria(vo);
+
+    const [items, total] = await Promise.all([
+        this.model
+            .find(filter)          
+            .sort(sort)                
+            .skip(pagination.skip)     
+            .limit(pagination.limit)   
+            .lean(), //items
+        this.model.countDocuments(filter) //total
+    ]);
+
+    return { items, total };
+}
 
     async incrementarSoldCount(items, session) {
         const ops = items.map(it => ({
