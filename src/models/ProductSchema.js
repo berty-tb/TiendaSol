@@ -62,15 +62,11 @@ export const ProductoSchema = new Schema({
 //        ÍNDICES
 // =========================
 
-// 1) Índice de texto
-// Como el nombre indica, es un índice de texto en estas categorías
-ProductoSchema.index({
-    titulo: "text",
-    descripcion: "text",
-    "categorias.nombre": "text"
-});
+// 1) Compuestos
+ProductoSchema.index({ vendedor: 1, activo: 1, titulo: 1 });
+ProductoSchema.index({ vendedor: 1, activo: 1, descripcion: 1 });
+ProductoSchema.index({ vendedor: 1, activo: 1, "categorias.nombre": 1 });
 
-// 2) Compuestos
 ProductoSchema.index({ vendedor: 1, precio: 1 });      // Listar por vendedor | ord_asc por precio
 ProductoSchema.index({ vendedor: 1, soldCount: -1 });  // Listar por vendedor | ord_desc por mas vendido
 ProductoSchema.index({ vendedor: 1, activo: 1 });      // No importa el orden, se usa para filtrado

@@ -18,7 +18,11 @@ export class ProductRepository {
     }
 
     async findById(id) {
-        const producto = await this.model.findById(id).exec();
+        const producto = await this.model.findById(id).exec()
+            .findById(id)
+            .populate({path: 'vendedor', select: 'nombre email telefono tipo _id'})
+            .lean()
+            .exec();
 
         if (!producto) {
             throw new ProductoInexistente(id);
@@ -31,27 +35,26 @@ export class ProductRepository {
             new: true,
             ...options
         });
-    }
+    
 
+    async listarPorVendedor(filtroParams) {
+        const listadoProductoFiltro = (filtroParams instanceof ListadoProductosFiltro) //vo
+            ? filtroParams
+            : new ListadoProductosFiltro(filtroParams);
 
-    // async listarPorVendedor(filtroParams) {
-    //     const vo = (filtroParams instanceof ListadoProductosFiltro)
-    //         ? filtroParams
-    //         : new ListadoProductosFiltro(filtroParams);
+        const {filter, sort, pagination, projection} = mapToMongoCriteria(listadoProductoFiltro);
 
-    //     const {filter, sort, pagination, projection} = mapToMongoCriteria(vo);
+         const total = await this.model.countDocuments(filter);
 
-    //     const total = await this.model.countDocuments(filter);
+         const items = await this.model
+             .find(filter, projection)
+             .sort(sort)
+             .skip(pagination.skip)
+             .limit(pagination.limit)
+             .exec();
 
-    //     const items = await this.model
-    //         .find(filter, projection)
-    //         .sort(sort)
-    //         .skip(pagination.skip)
-    //         .limit(pagination.limit)
-    //         .exec();
-
-    //     return {items, total}; 
-    // }
+         return {items, total}; 
+     }
 
 async listarPorVendedor(vo) {
     const { filter, sort, pagination } = mapToMongoCriteria(vo);

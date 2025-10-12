@@ -3,7 +3,8 @@ const SORTS = ['price_asc', 'price_desc', 'sold_desc'];
 export class ListadoProductosFiltro {
     constructor({
                     vendedorId,
-                    q,
+                    titulo,
+                    descripcion,
                     categoria,
                     minPrice,
                     maxPrice,
@@ -12,14 +13,18 @@ export class ListadoProductosFiltro {
                     sort = 'price_asc',
                     activo = true,
                 }) {
-        if (!vendedorId) throw new Error('vendedorId es requerido'); //es??
-        this.q = q || null;
-        this.categoria = categoria || null;
-        this.minPrice = minPrice ? this._parsePrice(minPrice, 'minPrice') : null;
-        this.maxPrice = maxPrice ? this._parsePrice(maxPrice, 'maxPrice') : null;
-        if (this.minPrice !== null && this.maxPrice !== null && this.minPrice > this.maxPrice) {
-            throw new Error('minPrice no puede ser mayor que maxPrice');
-        }
+        // Vendedor obligatorio
+        if (!vendedorId) throw new Error('vendedorId es requerido');
+
+        // Normalizaciones
+        this.vendedorId = vendedorId;
+        this.titulo       = titulo?.toString().trim() || null;
+        this.descripcion  = descripcion?.toString().trim() || null;
+        this.categoria = categoria?.toString().trim() || null;
+
+        // Se validan que los precios sean numéricos
+        this.minPrice = (minPrice != null) ? Number(minPrice) : null;
+        this.maxPrice = (maxPrice != null) ? Number(maxPrice) : null;
         this.page = this._parsePage(page);
         this.size = this._parseSize(size);
         this.sort = this._parseSort(sort);
