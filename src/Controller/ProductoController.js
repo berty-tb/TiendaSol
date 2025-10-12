@@ -54,7 +54,7 @@ export class ProductoController {
         activos: req.query.activo
       });
 
-      const resultado = await this.productoService.listarPorVendedor(filtros);
+      const resultado = await this.productoService.listarProductosPorVendedor(filtros);
       
       return res.status(200).json(ProductosPageREST(resultado));
       

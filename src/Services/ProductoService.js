@@ -26,18 +26,18 @@ export class ProductoService {
         return await this.productRepository.save(producto);
     }
 
-    async listarProductosPorVendedor(params) {
-        const requestProducto = (params instanceof ListadoProductosFiltro)
-            ? params
-            : new ListadoProductosFiltro(params);
+    async listarProductosPorVendedor(filtros) {
+        const filtroParams = (filtros instanceof ListadoProductosFiltro)
+            ? filtros
+            : new ListadoProductosFiltro(filtros);
 
-        const {items, total} = await this.productRepository.listarPorVendedor(requestProducto);
+        const {items, total} = await this.productRepository.listarPorVendedor(filtroParams);
 
         const page = new Page({
             items,
             total,
-            page: requestProducto.page,
-            size: requestProducto.size,
+            page: filtroParams.page,
+            size: filtroParams.size,
         });
 
         return ProductosPageREST(page); //Revisar DTO (equipo A)
