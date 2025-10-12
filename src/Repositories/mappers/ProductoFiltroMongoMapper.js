@@ -4,37 +4,40 @@ const SORT_MAP = {
     sold_desc:  { soldCount: -1, _id: 1 },
 };
 
-export function mapToMongoCriteria(vo) {
+export function mapToMongoCriteria(listadoProductoFiltro) {
 
-    const filter = { vendedor: vo.vendedorId, activo: vo.activo }; //Solo filrar por productos activos
+    const filter = { vendedor: listadoProductoFiltro.vendedorId, activo: listadoProductoFiltro.activo }; //Solo filrar por productos activos
 
-    // Búsqueda textual
-    if (vo.q) {
-        filter.$text = { $search: vo.q };
+    // Filtros independientes
+    if (listadoProductoFiltro.titulo) {
+        filter.titulo = { $regex: escapeRegExp(listadoProductoFiltro.titulo), $options: 'i' }; // contiene, case-insensitive
+    }
+    if (listadoProductoFiltro.descripcion) {
+        filter.descripcion = { $regex: escapeRegExp(listadoProductoFiltro.descripcion), $options: 'i' };
     }
 
     // Categoría por nombre dentro del array
-    if (vo.categoria) {
-        filter['categorias.nombre'] = vo.categoria;
+    if (listadoProductoFiltro.categoria) {
+        filter['categorias.nombre'] = listadoProductoFiltro.categoria;
     }
 
     // Rango de precios
-    if (vo.minPrice != null || vo.maxPrice != null) {
+    if (listadoProductoFiltro.minPrice != null || listadoProductoFiltro.maxPrice != null) {
         filter.precio = {};
-        if (vo.minPrice != null) filter.precio.$gte = vo.minPrice;
-        if (vo.maxPrice != null) filter.precio.$lte = vo.maxPrice;
+        if (listadoProductoFiltro.minPrice != null) filter.precio.$gte = listadoProductoFiltro.minPrice;
+        if (listadoProductoFiltro.maxPrice != null) filter.precio.$lte = listadoProductoFiltro.maxPrice;
     }
 
     // Orden
-    const sort = SORT_MAP[vo.sort];
+    const sort = SORT_MAP[listadoProductoFiltro.sort];
 
     // Paginación
     const pagination = {
-        skip: (vo.page - 1) * vo.size,
-        limit: vo.size,
+        skip: (listadoProductoFiltro.page - 1) * listadoProductoFiltro.size,
+        limit: listadoProductoFiltro.size,
     };
 
-    // Proyección (más adelante para limitar campos si el front lo requiere)
+    // Proyección (más adelante para limitar campos si el front lo requiere. Es decir, no devolver el objeto completo)
     const projection = null;
 
     return { filter, sort, pagination, projection };

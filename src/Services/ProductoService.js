@@ -44,6 +44,8 @@ export class ProductoService {
         return ProductosPageREST(page); //Revisar DTO (equipo A)
     }
 
+    //Chequar si generar endpoint o hardcodear en bbdd
+    //Verificar si hace falta usar transaction
     async incrementarSoldCount(items) {
         validateItems(items)
 

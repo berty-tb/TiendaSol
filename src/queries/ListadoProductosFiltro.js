@@ -3,7 +3,8 @@ const SORTS = ['price_asc', 'price_desc', 'sold_desc'];
 export class ListadoProductosFiltro {
     constructor({
                     vendedorId,
-                    q,
+                    titulo,
+                    descripcion,
                     categoria,
                     minPrice,
                     maxPrice,
@@ -17,7 +18,8 @@ export class ListadoProductosFiltro {
 
         // Normalizaciones
         this.vendedorId = vendedorId;
-        this.q = q?.toString().trim() || null;
+        this.titulo       = titulo?.toString().trim() || null;
+        this.descripcion  = descripcion?.toString().trim() || null;
         this.categoria = categoria?.toString().trim() || null;
 
         // Se validan que los precios sean numéricos
