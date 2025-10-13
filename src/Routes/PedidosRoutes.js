@@ -5,10 +5,10 @@ export const configurePedidosRouter = (pedidosController) => {
 
   router.post("/", pedidosController.crearPedido.bind(pedidosController));
   router.get("/", pedidosController.listarPedidos.bind(pedidosController));
-  router.patch("/:id/cancelar", pedidosController.cancelarPedido.bind(pedidosController));
-  router.patch('/:id/enviado', pedidosController.marcarComoEnviado.bind(pedidosController));
-  router.patch('/:id/items/:itemId/modificarCantidad', pedidosController.modificarCantidadItem.bind(pedidosController));
-  router.patch('/:id/confirmar', pedidosController.confirmarPedido.bind(pedidosController));
+  router.patch("/:id/cancelacion", pedidosController.cancelarPedido.bind(pedidosController));
+  router.patch('/:id/confirmacion', pedidosController.confirmarPedido.bind(pedidosController));
+  router.patch('/:id/envio', pedidosController.marcarComoEnviado.bind(pedidosController));
+  router.patch('/:id/items/:itemId/modificacionCantidad', pedidosController.modificarCantidadItem.bind(pedidosController));
 
   return router;
 };
