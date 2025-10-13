@@ -42,21 +42,18 @@ describe('flujo general integrationTest',() => {
     const vendedorRes = await request(app)
         .post('/usuarios/register')
         .send(vendedorData);
-    console.log('vendedorRes:', vendedorRes.body);
     expect(vendedorRes.status).toBe(201);
     vendedorId = vendedorRes.body._id || vendedorRes.body.id;
 
     const compradorRes = await request(app)
         .post('/usuarios/register')
         .send(compradorData);
-    console.log('compradorRes:', compradorRes.body);
     expect(compradorRes.status).toBe(201);
     compradorId = compradorRes.body._id || compradorRes.body.id;
 
     const vendedorLoginRes = await request(app)
         .post('/usuarios/login')
         .send({ email: vendedorData.email, password: vendedorData.password });
-    console.log('vendedorLoginRes:', vendedorLoginRes.body);
     expect(vendedorLoginRes.status).toBe(200);
     vendedorToken = vendedorLoginRes.body.token;
 
@@ -81,7 +78,6 @@ describe('flujo general integrationTest',() => {
         .post('/productos')
         .set('Authorization', `Bearer ${vendedorToken}`)
         .send(globalProductoData);
-    console.log('resGlobalProducto:', resGlobalProducto.body);
     expect(resGlobalProducto.status).toBe(201);
     globalProductoId = resGlobalProducto.body._id || resGlobalProducto.body.id;
 
@@ -128,4 +124,63 @@ describe('flujo general integrationTest',() => {
     let userToken = userLoginRes.body.token;
     expect(userToken).toBeDefined();
   });
+
+  it('el vendedor crea un producto', async () => {
+    const testProductoData = {
+      vendedor: vendedorId.toString(),
+      titulo: "TestProduct",
+      descripcion: "producto para tests",
+      categorias: [{nombre: "test"}],
+      precio: 100,
+      moneda: "ARS",
+      stock: 5,
+      fotos: ["https://misfotos.com/productos/test.jpg"],
+      activo: true
+    };
+    const resTestProducto = await request(app)
+        .post('/productos')
+        //.set('Authorization', `Bearer ${vendedorToken}`)
+        .send(testProductoData);
+    expect(resTestProducto.status).toBe(201);
+    let testProductoId = resTestProducto.body._id || resTestProducto.body.id;
+    expect(testProductoId).toBeDefined();
+  });
+
+  it('el comprador crea una direccion de entrega', async () => {
+    const testDireccionData = {
+      calle: 'Calle test',
+      altura: '999',
+      piso: 'PB',
+      departamento: 'G',
+      codigoPostal: '9999',
+      ciudad: 'TestCity',
+      provincia: 'TestProvince',
+      pais: 'TestLand',
+      lat: -34.6037,
+      lon: -58.3816,
+      usuario: compradorId,
+    };
+    const resTestDireccion = await request(app)
+        .post('/direcciones')
+        //.set('Authorization', `Bearer ${compradorToken}`)
+        .send(testDireccionData);
+    expect(resTestDireccion.status).toBe(201);
+    globalDireccionEntregaId = resTestDireccion.body._id || resTestDireccion.body.id;
+    expect(globalDireccionEntregaId).toBeDefined();
+  });
+
+  /*it('el comprador crea un pedido', async () => {
+    const testPedidoData = {
+      comprador: compradorId,
+      moneda: "ARS",
+      direccionEntrega: globalDireccionEntregaId,
+      items: [
+        {
+          producto: globalProductoId,
+          cantidad: 2
+        }],
+    }
+
+  });*/
+
 });
