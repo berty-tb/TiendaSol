@@ -20,8 +20,8 @@ export class PedidosController {
         return res.status(400).json(pedidoParsed.error.issues);
       }
 
-      await this.pedidoService.createPedido(pedidoParsed.data);
-      res.status(200).end();
+      const pedido = await this.pedidoService.createPedido(pedidoParsed.data);
+      return res.status(201).json(pedido);
     } catch (err) {
       if (err instanceof PedidoInvalido || err instanceof ItemInexistente) {
         return res.status(400).json({error: err.message});
