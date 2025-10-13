@@ -5,6 +5,7 @@ export const configureProductoRouter = (productoController) => {
 
   router.post('/', productoController.crearProducto.bind(productoController));
   router.get('/', productoController.listarProductos.bind(productoController));
+  router.get('/vendedor/:vendedorId', productoController.listarProductosPorVendedor.bind(productoController)); 
 
   return router;
 }

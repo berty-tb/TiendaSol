@@ -1,5 +1,5 @@
-import {Notificacion} from './Notificacion.js';
-import {EstadosPedido} from './EstadoPedido.js';
+import {Notificacion} from '../Notificacion.js';
+import {EstadosPedido} from '../EstadoPedido.js';
 
 export class FactoryNotificacion {
 
