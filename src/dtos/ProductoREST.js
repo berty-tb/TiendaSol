@@ -10,7 +10,8 @@ export const ProductoREST = (producto) => ({
     precio: producto.precio,
     moneda: producto.moneda,
     stock: producto.stock,
-    activo:producto.activo,
+    activo: producto.activo,
+    soldCount: producto.soldCount,
 });
 
 //OUTPUT DTO PAGE

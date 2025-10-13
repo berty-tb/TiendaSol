@@ -75,7 +75,7 @@ describe('GET /productos/vendedor/:vendedorId',() => {
     });
 
     describe('Dado que existen productos de un vendedor', () => {
-        test('Cunado se consulta sin filtros, entonces debe devolver todos los productos activos', async()=>{
+        test('Cuando se consulta sin filtros, entonces debe devolver todos los productos activos', async()=>{
             const res = await request(app).get('/productos/vendedor/507f1f77bcf86cd799439011').expect(200);
 
             expect(res.body.items).toHaveLength(4);
@@ -97,8 +97,8 @@ describe('GET /productos/vendedor/:vendedorId',() => {
         });
     });
 
-    describe('dado que existen productos con diferentes cateogiras', ()=>{
-        test('Cuando se filtra por categoria electornica entonces debe devolver todos de esa categoria', async () => {
+    describe('dado que existen productos con diferentes categorias', ()=>{
+        test('Cuando se filtra por categoria electronica entonces debe devolver todos de esa categoria', async () => {
             const res = await request(app).get('/productos/vendedor/507f1f77bcf86cd799439011').query({ categoria: 'electronica' }).expect(200);
 
             expect(res.body.items.length).toBeGreaterThan(0);
@@ -166,15 +166,15 @@ describe('GET /productos/vendedor/:vendedorId',() => {
             }
         });
 
-        // test('Cuando se ordena por mas vendidos, entonces debe estar ordenado por soldcount', async () => {
-        //     const res = await request(app).get('/productos/vendedor/507f1f77bcf86cd799439011').query({ sort: 'sold_desc' }).expect(200);
+        test('Cuando se ordena por mas vendidos, entonces debe estar ordenado por soldcount', async () => {
+            const res = await request(app).get('/productos/vendedor/507f1f77bcf86cd799439011').query({ sort: 'sold_desc' }).expect(200);
 
-        //     const soldCounts = res.body.items.map(item => item.soldCount);
+            const soldCounts = res.body.items.map(item => item.soldCount);
             
-        //     for (let i = 1; i < soldCounts.length; i++) {
-        //         expect(soldCounts[i]).toBeLessThanOrEqual(soldCounts[i - 1]);
-        //     }
-        // });
+            for (let i = 1; i < soldCounts.length; i++) {
+                expect(soldCounts[i]).toBeLessThanOrEqual(soldCounts[i - 1]);
+            }
+        });
 
         test('cuando se usa sort invalido entonces debe devolver error 400', async () => {
             const res = await request(app).get('/productos/vendedor/507f1f77bcf86cd799439011').query({ sort: 'invalid_sort' }).expect(400);
@@ -183,7 +183,7 @@ describe('GET /productos/vendedor/:vendedorId',() => {
         });
     });
 
-    describe('Dado qu existen multples productos', () => {
+    describe('Dado que existen multples productos', () => {
         test('Cuando se solicita pagina 1 con tamanio 2, entonces debe paginar correctamente', async()=> {
             const res = await request(app).get('/productos/vendedor/507f1f77bcf86cd799439011').query({ page: 1, size: 2 }).expect(200);
 
