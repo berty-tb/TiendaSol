@@ -3,6 +3,8 @@ import mongoose from 'mongoose';
 
 let mongoServer;
 
+process.env.JWT_SECRET = 'testsecret';
+
 export async function setupTestDB() {
     mongoServer = await MongoMemoryServer.create(); //creo db en memoria
     const uri = mongoServer.getUri();
