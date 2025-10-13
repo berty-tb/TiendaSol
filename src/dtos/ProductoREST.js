@@ -5,11 +5,12 @@ export const ProductoREST = (producto) => ({
     titulo: producto.titulo,
     descripcion: producto.descripcion,
     categorias: Array.isArray(producto.categorias)
-        ? producto.categorias.map(c => c?.nombre)
+        ? producto.categorias.map(c => c?.nombre).filter(Boolean)
         : [],
     precio: producto.precio,
     moneda: producto.moneda,
     stock: producto.stock,
+    activo:producto.activo,
 });
 
 //OUTPUT DTO PAGE

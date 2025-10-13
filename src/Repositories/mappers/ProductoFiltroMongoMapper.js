@@ -4,6 +4,11 @@ const SORT_MAP = {
     sold_desc:  { soldCount: -1, _id: 1 },
 };
 
+//p escapar caracteers especiales del regex
+function escapeRegExp(string) {
+    return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 export function mapToMongoCriteria(listadoProductoFiltro) {
 
     const filter = { vendedor: listadoProductoFiltro.vendedorId, activo: listadoProductoFiltro.activo }; //Solo filrar por productos activos
@@ -16,16 +21,16 @@ export function mapToMongoCriteria(listadoProductoFiltro) {
         filter.descripcion = { $regex: escapeRegExp(listadoProductoFiltro.descripcion), $options: 'i' };
     }
 
-    // Categoría por nombre dentro del array
+    // Categoría por nombre dentro del array (case-insensitive)
     if (listadoProductoFiltro.categoria) {
-        filter['categorias.nombre'] = listadoProductoFiltro.categoria;
+        filter['categorias.nombre'] = { $regex: `^${escapeRegExp(listadoProductoFiltro.categoria)}$`, $options: 'i' };
     }
 
-    if (vo.q) {
+    if (listadoProductoFiltro.q) {
         filter.$or = [ //filtra si cumple alguno
-            { titulo: { $regex: vo.q, $options: 'i' } }, //tiene el termino el titiulo
-            { descripcion: { $regex: vo.q, $options: 'i'}}, //tiene el termino la descripcion
-            { 'categorias.nombre': { $regex: vo.q, $options: 'i' } }
+            { titulo: { $regex: listadoProductoFiltro.q, $options: 'i' } }, //tiene el termino el titiulo
+            { descripcion: { $regex: listadoProductoFiltro.q, $options: 'i'}}, //tiene el termino la descripcion
+            { 'categorias.nombre': { $regex: listadoProductoFiltro.q, $options: 'i' } }
         ];
     }
 

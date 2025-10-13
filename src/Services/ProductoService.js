@@ -1,7 +1,6 @@
 import {ProductRepository} from "../Repositories/ProductRepository.js";
 import {ListadoProductosFiltro} from "../queries/ListadoProductosFiltro.js";
 import {Page} from "../pagination/Page.js";
-import {ProductosPageREST} from "../dtos/ProductoREST.js";
 import {Producto} from "../Domain/Producto.js";
 import {validateItems} from "../Utils/Utils.js";
 import mongoose from "mongoose";
@@ -40,6 +39,6 @@ export class ProductoService {
             size: filtroParams.size,
         });
 
-        return ProductosPageREST(page); //Revisar DTO (equipo A)
+        return page;
     }
 }

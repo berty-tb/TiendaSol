@@ -59,7 +59,7 @@ export class ProductoController {
       return res.status(200).json(ProductosPageREST(resultado));
       
       } catch (err) {
-            if (err instanceof ProductoInvalido) {
+            if (err instanceof ProductoInvalido || err instanceof Error) {
                 return res.status(400).json({ error: err.message });
             }
             return res.status(500).json({ error: err.message });

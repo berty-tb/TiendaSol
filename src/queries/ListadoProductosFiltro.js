@@ -49,10 +49,10 @@ export class ListadoProductosFiltro {
     
     _parseSize(valor) {
         const parsed = parseInt(valor, 10);
-        if (isNaN(parsed) || parsed < 1 || parsed > 100) {
-            throw new Error('size tiene que estar entre 1 y 100');
+        if (isNaN(parsed) || parsed < 1) {
+            throw new Error('size tiene que ser un numero mayor o igual a 1');
         }
-        return parsed;
+        return Math.min(parsed, 100);
     }
     
     _parseSort(valor) {
