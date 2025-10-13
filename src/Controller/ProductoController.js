@@ -16,7 +16,7 @@ export class ProductoController {
       }
       const producto = await this.productoService.createProducto(productoParsed.data);
 
-      return res.status(201).end();
+      return res.status(201).json(producto);
     } catch (err) {
       if (err instanceof ProductoInvalido) {
         return res.status(400).json({error: err.message});

@@ -16,8 +16,8 @@ export class UserController {
       if (!userParsed.success) {
         return res.status(400).json(userParsed.error.issues);
       }
-      await this.userService.register(userParsed.data);
-      res.status(201).end();
+      const user = await this.userService.register(userParsed.data);
+      res.status(201).json(user);
 
     } catch (err) {
       if (err instanceof UsuarioInvalido) {

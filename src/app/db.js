@@ -13,4 +13,3 @@ export const connectToDB = async () => {
     throw err;
   }
 };
-
