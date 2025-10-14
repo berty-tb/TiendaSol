@@ -26,13 +26,13 @@ export function mapToMongoCriteria(listadoProductoFiltro) {
         filter['categorias.nombre'] = { $regex: `^${escapeRegExp(listadoProductoFiltro.categoria)}$`, $options: 'i' };
     }
 
-    if (listadoProductoFiltro.q) {
-        filter.$or = [ //filtra si cumple alguno
-            { titulo: { $regex: listadoProductoFiltro.q, $options: 'i' } }, //tiene el termino el titiulo
-            { descripcion: { $regex: listadoProductoFiltro.q, $options: 'i'}}, //tiene el termino la descripcion
-            { 'categorias.nombre': { $regex: listadoProductoFiltro.q, $options: 'i' } }
-        ];
-    }
+    // if (listadoProductoFiltro.q) {
+    //     filter.$or = [ //filtra si cumple alguno
+    //         { titulo: { $regex: listadoProductoFiltro.q, $options: 'i' } }, //tiene el termino el titiulo
+    //         { descripcion: { $regex: listadoProductoFiltro.q, $options: 'i'}}, //tiene el termino la descripcion
+    //         { 'categorias.nombre': { $regex: listadoProductoFiltro.q, $options: 'i' } }
+    //     ];
+    // }
 
     // Rango de precios
     if (listadoProductoFiltro.minPrice != null || listadoProductoFiltro.maxPrice != null) {
