@@ -18,5 +18,5 @@ export const configureRoutes = (app, {
   app.use("/direcciones", configureDireccionRouter(direccionController));
   app.use("/productos", configureProductoRouter(productoController));
   app.use("/notificaciones", configureNotificacionesRouter(notificationController));
-  app.use("/carrito", configureCarritoRouter(carritoController));
+  app.use("/carritos", configureCarritoRouter(carritoController));
 };

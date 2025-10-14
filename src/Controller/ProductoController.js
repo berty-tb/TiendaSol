@@ -50,13 +50,14 @@ export class ProductoController {
   //(los $ref son referencias a componentes definidos en components.yaml)
   /**
      * @swagger
-     * /productos/vendedor/{vendedorId}:
+     * /productos:
      *   get:
      *     summary: Listar productos de un vendedor con la posibilidad de aplicar filtros
      *     description: |
      *       Obtiene todos los productos activos de un vendedor con filtros opcionales.
      *       
      *       **Capacidades:**
+   *         - Filtro por vendedor (obligatorio)
      *       - Filtro por titulo del producto (busqueda parcial)
      *       - Filtro por descripcion del producto (busqueda parcial)
      *       - Filtro por categoria (case-insensitive)
@@ -65,7 +66,7 @@ export class ProductoController {
      *       
      *     tags: [Productos]
      *     parameters:
-     *       - $ref: '#/components/parameters/VendedorIdPath'
+     *       - $ref: '#/components/parameters/VendedorIdQuery'
      *       - $ref: '#/components/parameters/TituloQuery'
      *       - $ref: '#/components/parameters/DescripcionQuery'
      *       - $ref: '#/components/parameters/CategoriaQuery'
@@ -157,7 +158,7 @@ export class ProductoController {
   async listarProductosPorVendedor(req, res) {
     try{
       const filtros =  new ListadoProductosFiltro({
-        vendedorId: req.params.vendedorId,
+        vendedorId: req.query.vendedorId,
         titulo: req.query.titulo,
         descripcion: req.query.descripcion,
         categoria: req.query.categoria,

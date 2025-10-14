@@ -3,7 +3,7 @@ import request from 'supertest';
 import { app } from '../../src/app/testApp.js';
 import { ProductoModel as Producto } from '../../src/models/ProductSchema.js';
 
-describe('GET /productos/vendedor/:vendedorId',() => {
+describe('GET /productos',() => {
     beforeAll(async()=>{
         await setupTestDB();
     });
@@ -76,7 +76,7 @@ describe('GET /productos/vendedor/:vendedorId',() => {
 
     describe('Dado que existen productos de un vendedor', () => {
         test('Cuando se consulta sin filtros, entonces debe devolver todos los productos activos', async()=>{
-            const res = await request(app).get('/productos/vendedor/507f1f77bcf86cd799439011').expect(200);
+            const res = await request(app).get('/productos').query({vendedorId : '507f1f77bcf86cd799439011'}).expect(200);
 
             expect(res.body.items).toHaveLength(4);
             expect(res.body.total).toBe(4);
@@ -90,7 +90,7 @@ describe('GET /productos/vendedor/:vendedorId',() => {
         });
 
         test('Cuando se consulta a otro vendedor, entonces dee devolver solo sus productos', async () => {
-            const res = await request(app).get('/productos/vendedor/507f1f77bcf86cd799439022').expect(200);
+            const res = await request(app).get('/productos?vendedorId=507f1f77bcf86cd799439022').expect(200);
 
             expect(res.body.items).toHaveLength(1);
             expect(res.body.items[0].titulo).toBe('Monitor');
@@ -99,7 +99,7 @@ describe('GET /productos/vendedor/:vendedorId',() => {
 
     describe('dado que existen productos con diferentes categorias', ()=>{
         test('Cuando se filtra por categoria electronica entonces debe devolver todos de esa categoria', async () => {
-            const res = await request(app).get('/productos/vendedor/507f1f77bcf86cd799439011').query({ categoria: 'electronica' }).expect(200);
+            const res = await request(app).get('/productos?vendedorId=507f1f77bcf86cd799439011').query({ categoria: 'electronica' }).expect(200);
 
             expect(res.body.items.length).toBeGreaterThan(0);
 
@@ -110,14 +110,14 @@ describe('GET /productos/vendedor/:vendedorId',() => {
         });
 
         test('Cuando se filtra por categoria Computacion, entonces debe devolver solo la laptop', async()=>{
-            const res = await request(app).get('/productos/vendedor/507f1f77bcf86cd799439011').query({ categoria: 'computacion' }).expect(200);
+            const res = await request(app).get('/productos?vendedorId=507f1f77bcf86cd799439011').query({ categoria: 'computacion' }).expect(200);
 
             expect(res.body.items).toHaveLength(1);
             expect(res.body.items[0].titulo).toBe('laptop gaming');
         });
 
         test('Cuando se filtra por cateogira inexistente, entonces debe devolver array vacio', async ()=> {
-            const res = await request(app).get('/productos/vendedor/507f1f77bcf86cd799439011').query({ categoria: 'Categoria_inexistente' }).expect(200);
+            const res = await request(app).get('/productos?vendedorId=507f1f77bcf86cd799439011').query({ categoria: 'Categoria_inexistente' }).expect(200);
 
             expect(res.body.items).toEqual([]);
             expect(res.body.total).toBe(0);
@@ -126,7 +126,7 @@ describe('GET /productos/vendedor/:vendedorId',() => {
 
     describe('Dado q existen producots con diferentes precios', () => {
         test('Cuando se filtra por rango valido, entonces debe aplicar filtros', async()=>{
-            const res = await request(app).get('/productos/vendedor/507f1f77bcf86cd799439011').query({ minPrice: 5000, maxPrice: 15000 }).expect(200);
+            const res = await request(app).get('/productos?vendedorId=507f1f77bcf86cd799439011').query({ minPrice: 5000, maxPrice: 15000 }).expect(200);
 
             expect(res.body.items.length).toBeGreaterThan(0);
 
@@ -137,7 +137,7 @@ describe('GET /productos/vendedor/:vendedorId',() => {
         });
 
         test('cuando se filtra por precio maximo, entonces debe devolver productos <= precio', async ()=> {
-            const res = await request(app).get('/productos/vendedor/507f1f77bcf86cd799439011').query({ maxPrice: 10000 }).expect(200);
+            const res = await request(app).get('/productos?vendedorId=507f1f77bcf86cd799439011').query({ maxPrice: 10000 }).expect(200);
 
             res.body.items.forEach(item => {
                  expect(item.precio).toBeLessThan(10001);
@@ -147,7 +147,7 @@ describe('GET /productos/vendedor/:vendedorId',() => {
 
     describe('Dado q existen productos con diferentes precios y ventas', () => {
         test('cuando se ordena por precio ascendente, entonces debe estar ordenado correctamente', async()=>{
-            const res  = await request(app).get('/productos/vendedor/507f1f77bcf86cd799439011').query({ sort: 'price_asc' }).expect(200);
+            const res  = await request(app).get('/productos?vendedorId=507f1f77bcf86cd799439011').query({ sort: 'price_asc' }).expect(200);
 
             const precios = res.body.items.map(item=>item.precio);
 
@@ -157,7 +157,7 @@ describe('GET /productos/vendedor/:vendedorId',() => {
         });
 
         test('Cuando se ordena por precio descendente entonces debe estar ordenado correctamente', async()=>{
-            const res = await request(app).get('/productos/vendedor/507f1f77bcf86cd799439011').query({ sort: 'price_desc' }).expect(200);
+            const res = await request(app).get('/productos?vendedorId=507f1f77bcf86cd799439011').query({ sort: 'price_desc' }).expect(200);
 
             const precios = res.body.items.map(item => item.precio);
 
@@ -167,7 +167,7 @@ describe('GET /productos/vendedor/:vendedorId',() => {
         });
 
         test('Cuando se ordena por mas vendidos, entonces debe estar ordenado por soldcount', async () => {
-            const res = await request(app).get('/productos/vendedor/507f1f77bcf86cd799439011').query({ sort: 'sold_desc' }).expect(200);
+            const res = await request(app).get('/productos?vendedorId=507f1f77bcf86cd799439011').query({ sort: 'sold_desc' }).expect(200);
 
             const soldCounts = res.body.items.map(item => item.soldCount);
             
@@ -177,7 +177,7 @@ describe('GET /productos/vendedor/:vendedorId',() => {
         });
 
         test('cuando se usa sort invalido entonces debe devolver error 400', async () => {
-            const res = await request(app).get('/productos/vendedor/507f1f77bcf86cd799439011').query({ sort: 'invalid_sort' }).expect(400);
+            const res = await request(app).get('/productos?vendedorId=507f1f77bcf86cd799439011').query({ sort: 'invalid_sort' }).expect(400);
 
             expect(res.body.error).toBeDefined();
         });
@@ -185,7 +185,7 @@ describe('GET /productos/vendedor/:vendedorId',() => {
 
     describe('Dado que existen multples productos', () => {
         test('Cuando se solicita pagina 1 con tamanio 2, entonces debe paginar correctamente', async()=> {
-            const res = await request(app).get('/productos/vendedor/507f1f77bcf86cd799439011').query({ page: 1, size: 2 }).expect(200);
+            const res = await request(app).get('/productos?vendedorId=507f1f77bcf86cd799439011').query({ page: 1, size: 2 }).expect(200);
 
             expect(res.body.items.length).toBeLessThanOrEqual(2);
             expect(res.body.page).toBe(1);
@@ -197,7 +197,7 @@ describe('GET /productos/vendedor/:vendedorId',() => {
         });
 
         test('Cuando se solicita pagina 2 con tamanio 2 entonces debe deovlver estos items', async()=>{
-             const res = await request(app).get('/productos/vendedor/507f1f77bcf86cd799439011').query({ page: 2, size: 2 }).expect(200);
+             const res = await request(app).get('/productos?vendedorId=507f1f77bcf86cd799439011').query({ page: 2, size: 2 }).expect(200);
 
              expect(res.body.items.length).toBeLessThanOrEqual(2);
              expect(res.body.page).toBe(2);
@@ -205,19 +205,19 @@ describe('GET /productos/vendedor/:vendedorId',() => {
         });
 
         test('cuando page es menor a 1. entonces debe devolver error 400', async () => {
-            const res = await request(app).get('/productos/vendedor/507f1f77bcf86cd799439011').query({ page: 0 }).expect(400);
+            const res = await request(app).get('/productos?vendedorId=507f1f77bcf86cd799439011').query({ page: 0 }).expect(400);
 
             expect(res.body.error).toBeDefined();
         });
 
         test('Cuando size es menor a 1, entonces debe devolver error 400', async () => {
-            const res = await request(app).get('/productos/vendedor/507f1f77bcf86cd799439011').query({ size: 0 }).expect(400);
+            const res = await request(app).get('/productos?vendedorId=507f1f77bcf86cd799439011').query({ size: 0 }).expect(400);
 
             expect(res.body.error).toBeDefined();
         });
 
         test('Cuando size es mayor a 100, entonces debe limitarse a 100', async () => {
-            const res = await request(app).get('/productos/vendedor/507f1f77bcf86cd799439011').query({ size: 200 }).expect(200);
+            const res = await request(app).get('/productos?vendedorId=507f1f77bcf86cd799439011').query({ size: 200 }).expect(200);
 
             expect(res.body.size).toBeLessThanOrEqual(100);
         });
@@ -226,7 +226,7 @@ describe('GET /productos/vendedor/:vendedorId',() => {
     describe('Dado multiples filtros disponibles', () => {
         test('cuando se aplican categoria y rango de precio, entonces debe combinar filtros', async () => {
             const res = await request(app)
-                .get('/productos/vendedor/507f1f77bcf86cd799439011')
+                .get('/productos?vendedorId=507f1f77bcf86cd799439011')
                 .query({
                     categoria: 'electronica',
                     minPrice: 5000,
@@ -246,7 +246,7 @@ describe('GET /productos/vendedor/:vendedorId',() => {
 
         test('cuando se aplican todos los filtros, entonces debe combinarlos correctamente', async () => {
             const res = await request(app)
-                .get('/productos/vendedor/507f1f77bcf86cd799439011')
+                .get('/productos?vendedorId=507f1f77bcf86cd799439011')
                 .query({
                     categoria: 'Electronica',
                     minPrice: 5000,
@@ -265,7 +265,7 @@ describe('GET /productos/vendedor/:vendedorId',() => {
 
     describe('dado que no existen productos', () => {
         test('Cuando se consulta vendedor sin productos, entonces debe devolver array vacio', async () => {
-            const res = await request(app).get('/productos/vendedor/507f1f77bcf86cd799439033').expect(200);
+            const res = await request(app).get('/productos?vendedorId=507f1f77bcf86cd799439033').expect(200);
 
             expect(res.body.items).toEqual([]);
             expect(res.body.total).toBe(0);
@@ -275,19 +275,19 @@ describe('GET /productos/vendedor/:vendedorId',() => {
 
     describe('Dado parametros invalidos', () => {
         test('Cuando vendedorId es invalido, enotnces debe devolcer error 400', async()=>{
-            const res = await request(app).get('/productos/vendedor/invalid_id').expect(400);
+            const res = await request(app).get('/productos?vendedorId=invalid_id').expect(400);
 
             expect(res.body.error).toBeDefined();
         });
 
         test('cuando minPrice no es numero, entonces debe devolver error 400', async () => {
-            const res = await request(app).get('/productos/vendedor/507f1f77bcf86cd799439011').query({ minPrice: 'no_es_numero' }).expect(400);
+            const res = await request(app).get('/productos?vendedorId=507f1f77bcf86cd799439011').query({ minPrice: 'no_es_numero' }).expect(400);
 
             expect(res.body.error).toBeDefined();
         });
 
         test('cuando maxprice no es numero entonces debe devolver error 400', async () => {
-            const res = await request(app).get('/productos/vendedor/507f1f77bcf86cd799439011').query({ maxPrice: 'no_es_numero' }).expect(400);
+            const res = await request(app).get('/productos?vendedorId=507f1f77bcf86cd799439011').query({ maxPrice: 'no_es_numero' }).expect(400);
 
             expect(res.body.error).toBeDefined();
         });

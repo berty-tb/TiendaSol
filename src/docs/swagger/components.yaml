@@ -152,14 +152,14 @@ components:
 
   # parametros reutilizables
   parameters:
-    VendedorIdPath:
+    VendedorIdQuery:
       name: vendedorId
-      in: path
+      in: query
       required: true
       schema:
         type: string
         pattern: '^[0-9a-fA-F]{24}$'
-      description: id unico del vendedor
+      description: id único del vendedor
       example: "507f1f77bcf86cd799439011"
     
     TituloQuery:
