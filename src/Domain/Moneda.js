@@ -1,5 +1,5 @@
 export const Moneda = Object.freeze({
-  PESO_ARG: 'Peso',
-  DOLAR_USA: 'Dólar',
-  REAL: 'Real'
+  PESO_ARG: 'ARS',
+  DOLAR_USA: 'USD',
+  REAL: 'BRL'
 })
