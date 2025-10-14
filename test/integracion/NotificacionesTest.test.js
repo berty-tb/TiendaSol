@@ -3,7 +3,7 @@ import { NotificacionModel as Notificacion } from "../../src/models/Notificacion
 import { UsuarioModel as User} from "../../src/models/UsuarioSchema.js";
 import { NotificationService } from "../../src/Services/NotificationService.js";
 import { UserRepository } from "../../src/Repositories/UserRepository.js";
-import { NotificacionRepository } from "../../src/repositories/NotificacionRepository.js";
+import { NotificacionRepository } from "../../src/Repositories/NotificacionRepository.js";
 import mongoose  from "mongoose";
 import request from "supertest";
 import { app } from '../../src/app/testApp.js';
