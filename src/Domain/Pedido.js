@@ -1,7 +1,6 @@
 import {CambioEstadoPedido} from "./CambioEstadoPedido.js";
 import {EstadosPedido} from "./EstadoPedido.js";
 import {EstadoInvalidoError, PedidoInvalido} from "../Excepciones/PedidoExceptions.js";
-import {FactoryNotificacion} from "./Factories/FactoryNotificacion.js";
 import _ from 'lodash';
 
 export class Pedido {

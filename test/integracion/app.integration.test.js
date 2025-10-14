@@ -184,9 +184,6 @@ describe('flujo general integrationTest',() => {
         .post('/pedidos')
         .set('Authorization', `Bearer ${compradorToken}`)
         .send(testPedidoData);
-    if (resTestPedido.status !== 201) {
-      console.error('Pedido creation error:', resTestPedido.body);
-    }
     expect(resTestPedido.status).toBe(201);
     let testPedidoId = resTestPedido.body._id || resTestPedido.body.id;
     expect(testPedidoId).toBeDefined();

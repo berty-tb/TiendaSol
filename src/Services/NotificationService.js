@@ -1,39 +1,30 @@
 import {FactoryNotificacion} from "../Domain/Factories/FactoryNotificacion.js";
 import {PedidoMapper} from "../dtos/PedidoMapper.js";
 import {NotificacionLeida} from "../Excepciones/NotificacionException.js";
-import {EstadosPedido} from "../Domain/EstadoPedido.js";
 
 export class NotificationService {
-  constructor(notificacionRepository, userRepository) {
+  constructor(notificacionRepository, userRepository, pedidoRepository) {
     this.notificacionRepository = notificacionRepository;
     this.userRepository = userRepository;
+    this.pedidoRepository = pedidoRepository;
   }
 
-  async notificarNuevoPedido(pedidoDoc) {
-    const pedido = PedidoMapper.toDomain(pedidoDoc);
+  async notificar(pedido, motivo) {
+    const pedidoDoc = await this.pedidoRepository.findByIdWithPopulate(pedido._id);
 
-    const notificaciones = FactoryNotificacion.crearSegunPedido(pedido);
+    const pedidoMapped = PedidoMapper.toDomain(pedidoDoc);
 
+    console.log(pedidoMapped);
+
+    pedidoMapped.actualizarEstado(pedido.estado, pedidoMapped.items[0].producto.vendedor, motivo);
+
+    const notificaciones = FactoryNotificacion.crearSegunPedido(pedidoMapped);
     if (!notificaciones || notificaciones.length === 0) return;
 
     await this.notificacionRepository.saveMany(notificaciones);
 
-    console.log(`✅ Se enviaron ${notificaciones.length} notificaciones para el pedido ${pedidoDoc._id}`);
-  }
-
-  async notificarConfirmacionPedido(pedidoDoc) {
-    const pedido = PedidoMapper.toDomain(pedidoDoc);
-
-    //todo list ver que hacer con esto del usuario...
-    pedido.actualizarEstado(EstadosPedido.CONFIRMADO, "68e988fd9da18e77865ead2d", "Confirmacion de pedido")
-
-    const notificacion = FactoryNotificacion.crearSegunPedido(pedido);
-
-    if (!notificacion) return;
-
-    await this.notificacionRepository.save(notificacion);
-
     console.log(`✅ Se envio una notificacion para el pedido ${pedidoDoc._id}`);
+    console.log(notificaciones);
   }
 
   async listNotifications(id, estado) {

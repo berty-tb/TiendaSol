@@ -40,7 +40,7 @@ export class FactoryNotificacion {
 
   static notificacionPedidoEnviado(pedido) {
     const mensaje = `${this.crearSegunEstadoPedido(EstadosPedido.ENVIADO)} Fecha de envio: ${new Date().toLocaleDateString()}.`;
-    return new Notificacion(pedido.getComprador(), mensaje);
+    return new Notificacion(pedido.getComprador().getNombre(), mensaje);
   }
 
   static notificacionPedidoCancelado(pedido) {
