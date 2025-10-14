@@ -1,7 +1,6 @@
 import {CambioEstadoPedido} from "./CambioEstadoPedido.js";
 import {EstadosPedido} from "./EstadoPedido.js";
 import {EstadoInvalidoError, PedidoInvalido} from "../Excepciones/PedidoExceptions.js";
-import {FactoryNotificacion} from "./FactoryNotificacion.js";
 import _ from 'lodash';
 
 export class Pedido {
@@ -43,10 +42,6 @@ export class Pedido {
 
     const cambioEstado = new CambioEstadoPedido(this, nuevoEstado, usuario, motivo);
     this.historialEstado.push(cambioEstado);
-
-    if (nuevoEstado === EstadosPedido.ENVIADO || nuevoEstado === EstadosPedido.CANCELADO) {
-      saveNotifs(FactoryNotificacion.crearSegunPedido(this));
-    }
   }
 
   validarStock() {

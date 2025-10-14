@@ -27,7 +27,7 @@ export const buildAppContext = () => {
   const carritoRepository = new CarritoRepository();
 
   const stockService = new StockService(productRepository);
-  const notificationService = new NotificationService(notificationRepository, userRepository);
+  const notificationService = new NotificationService(notificationRepository, userRepository, pedidoRepository);
   const pedidoService = new PedidoService(userRepository, pedidoRepository, direccionRepository, notificationService, stockService);
   const userService = new UserService(userRepository);
   const direccionService = new DireccionService(direccionRepository, userRepository);

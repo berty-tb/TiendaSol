@@ -4,6 +4,7 @@ import {EstadosPedido} from "../Domain/EstadoPedido.js";
 import {
   CantidadMenorIgualACeroError,
   PedidoCanceladoError,
+  PedidoConfirmadoError,
   PedidoEntregadoError,
   PedidoInexistente
 } from "../Excepciones/PedidoExceptions.js";
@@ -37,15 +38,13 @@ export class PedidoService {
           pedidoData.direccionEntrega,
           itemsPedido
       );
+
       const pedidoGuardado = await this.pedidoRepository.save(pedido, {session});
 
       await session.commitTransaction();
       await session.endSession();
 
-      const pedidoPopulated = await this.pedidoRepository.findByIdWithPopulate(pedidoGuardado._id);
-
-      this.notificationService.notificarNuevoPedido(pedidoPopulated)
-          .catch(err => console.error("Error notificando vendedores:", err));
+      await this.notificationService.notificar(pedidoGuardado, "Nuevo pedido creado")
 
       return pedidoGuardado;
 
@@ -61,29 +60,20 @@ export class PedidoService {
     const estado = pedido.estado;
 
     validarEstadoPedido(id, estado);
-    //if (estado === EstadosPedido.CONFIRMADO) {
-    //  throw new PedidoConfirmadoError(id);
-    //}
+    if (estado === EstadosPedido.CONFIRMADO) {
+      throw new PedidoConfirmadoError(id);
+    }
 
-    const pedidoUpdated = await this.pedidoRepository.update(id, {estado: EstadosPedido.CONFIRMADO}, {new: true});
-
-    const pedidoPopulated = await this.pedidoRepository.findByIdWithPopulate(id);
-
-    this.notificationService.notificarConfirmacionPedido(pedidoPopulated)
-        .catch(err => console.error("Error notificando vendedores:", err));
-
-    return pedidoUpdated;
+    return await this.cambiarEstadoYNotificar(id, EstadosPedido.CONFIRMADO, "Pedido confirmado por el vendedor")
   }
 
-  async listPedidos() {
-    return await this.pedidoRepository.findAllWithPopulate();
-  }
-
-  async cancelarPedido(id) {
+  async cancelarPedido(id, motivo) {
     const pedido = await this.pedidoRepository.findById(id);
     validarEstadoPedido(pedido.estado, id);
 
-    const pedidoGuardado = await this.pedidoRepository.update(id, {estado: EstadosPedido.CANCELADO});
+    const pedidoGuardado = await this.pedidoRepository.update(id, {estado: EstadosPedido.CANCELADO}, {new: true});
+
+    await this.notificationService.notificar(pedidoGuardado, motivo || "Pedido cancelado")
 
     await this.stockService.liberarStock(pedido.items);
 
@@ -98,7 +88,7 @@ export class PedidoService {
     const pedido = await this.pedidoRepository.findById(id);
     validarEstadoPedido(pedido.estado, id);
 
-    return await this.pedidoRepository.update(id, {estado: EstadosPedido.ENVIADO});
+    return await this.cambiarEstadoYNotificar(id, EstadosPedido.ENVIADO, "Pedido enviado por el vendedor");
   }
 
   async modificarCantidadItem(pedidoId, productId, nuevaCantidad) {
@@ -145,6 +135,18 @@ export class PedidoService {
       await session.endSession();
       throw error;
     }
+  }
+
+  async cambiarEstadoYNotificar(pedidoId, nuevoEstado, motivo) {
+    const pedidoUpdated = await this.pedidoRepository.update(pedidoId, {estado: nuevoEstado}, {new: true});
+
+    await this.notificationService.notificar(pedidoUpdated, motivo)
+
+    return pedidoUpdated;
+  }
+
+  async listPedidos() {
+    return await this.pedidoRepository.findAllWithPopulate();
   }
 }
 
