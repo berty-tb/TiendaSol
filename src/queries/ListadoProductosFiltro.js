@@ -74,4 +74,16 @@ export class ListadoProductosFiltro {
     _esIdValido(id) {
         return /^[0-9a-fA-F]{24}$/.test(id);
     }
+
+    //Getters
+    getVendedorId() { return this.vendedorId; }
+    getTitulo() { return this.titulo; }
+    getDescripcion() { return this.descripcion; }
+    getCategoria() { return this.categoria; }
+    getMinPrice() { return this.minPrice; }
+    getMaxPrice() { return this.maxPrice; }
+    getPage() { return this.page; }
+    getSize() { return this.size; }
+    getSort() { return this.sort; }
+    isActivo() { return this.activo; }
 }

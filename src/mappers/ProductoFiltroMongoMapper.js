@@ -11,19 +11,19 @@ function escapeRegExp(string) {
 
 export function mapToMongoCriteria(listadoProductoFiltro) {
 
-    const filter = { vendedor: listadoProductoFiltro.vendedorId, activo: listadoProductoFiltro.activo }; //Solo filrar por productos activos
+    const filter = { vendedor: listadoProductoFiltro.getVendedorId(), activo: listadoProductoFiltro.isActivo() }; //Solo filrar por productos activos
 
     // Filtros independientes
-    if (listadoProductoFiltro.titulo) {
-        filter.titulo = { $regex: escapeRegExp(listadoProductoFiltro.titulo), $options: 'i' }; // contiene, case-insensitive
+    if (listadoProductoFiltro.getTitulo()) {
+        filter.titulo = { $regex: escapeRegExp(listadoProductoFiltro.getTitulo()), $options: 'i' }; // contiene, case-insensitive
     }
-    if (listadoProductoFiltro.descripcion) {
-        filter.descripcion = { $regex: escapeRegExp(listadoProductoFiltro.descripcion), $options: 'i' };
+    if (listadoProductoFiltro.getDescripcion()) {
+        filter.descripcion = { $regex: escapeRegExp(listadoProductoFiltro.getDescripcion()), $options: 'i' };
     }
 
     // Categoría por nombre dentro del array (case-insensitive)
-    if (listadoProductoFiltro.categoria) {
-        filter['categorias.nombre'] = { $regex: `^${escapeRegExp(listadoProductoFiltro.categoria)}$`, $options: 'i' };
+    if (listadoProductoFiltro.getCategoria()) {
+        filter['categorias.nombre'] = { $regex: `^${escapeRegExp(listadoProductoFiltro.getCategoria())}$`, $options: 'i' };
     }
 
     // if (listadoProductoFiltro.q) {
@@ -35,19 +35,19 @@ export function mapToMongoCriteria(listadoProductoFiltro) {
     // }
 
     // Rango de precios
-    if (listadoProductoFiltro.minPrice != null || listadoProductoFiltro.maxPrice != null) {
+    if (listadoProductoFiltro.getMinPrice() != null || listadoProductoFiltro.getMaxPrice() != null) {
         filter.precio = {};
-        if (listadoProductoFiltro.minPrice != null) filter.precio.$gte = listadoProductoFiltro.minPrice;
-        if (listadoProductoFiltro.maxPrice != null) filter.precio.$lte = listadoProductoFiltro.maxPrice;
+        if (listadoProductoFiltro.getMinPrice() != null) filter.precio.$gte = listadoProductoFiltro.getMinPrice();
+        if (listadoProductoFiltro.getMaxPrice() != null) filter.precio.$lte = listadoProductoFiltro.getMaxPrice();
     }
 
     // Orden
-    const sort = SORT_MAP[listadoProductoFiltro.sort];
+    const sort = SORT_MAP[listadoProductoFiltro.getSort()];
 
     // Paginación
     const pagination = {
-        skip: (listadoProductoFiltro.page - 1) * listadoProductoFiltro.size,
-        limit: listadoProductoFiltro.size,
+        skip: (listadoProductoFiltro.getPage() - 1) * listadoProductoFiltro.getSize(),
+        limit: listadoProductoFiltro.getSize(),
     };
 
     // Proyección (más adelante para limitar campos si el front lo requiere. Es decir, no devolver el objeto completo)
