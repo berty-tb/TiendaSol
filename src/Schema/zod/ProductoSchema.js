@@ -1,5 +1,5 @@
 import z from 'zod';
-import {Moneda} from "../Domain/Moneda.js";
+import {Moneda} from "../../Domain/Moneda.js";
 import {CategoriaSchema} from './CategoriaSchema.js';
 
 export const ProductoSchema = z.object({

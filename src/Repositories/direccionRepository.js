@@ -1,5 +1,5 @@
 import {DireccionInexistente} from "../Excepciones/DireccionExpections.js";
-import {DireccionModel} from "../models/DireccionSchema.js";
+import {DireccionModel} from "../Schema/mongoose/DireccionSchema.js";
 
 export class DireccionRepository {
   constructor() {

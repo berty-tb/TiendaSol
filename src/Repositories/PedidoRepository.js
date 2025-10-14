@@ -1,4 +1,4 @@
-import {PedidoModel} from "../models/PedidoSchema.js";
+import {PedidoModel} from "../Schema/mongoose/PedidoSchema.js";
 
 export class PedidoRepository {
   constructor() {

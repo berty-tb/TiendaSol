@@ -1,5 +1,5 @@
 import {UsuarioInvalido} from "../Excepciones/UsuarioExceptions.js";
-import {UsuarioSchema} from "../Schema/UsuarioSchema.js";
+import {UsuarioSchema} from "../Schema/zod/UsuarioSchema.js";
 import {UserREST} from "../dtos/UserREST.js";
 import {CredencialesInvalidas} from "../Excepciones/LogginExceptions.js";
 

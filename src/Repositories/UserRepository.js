@@ -1,5 +1,5 @@
 import {UsuarioInexistente} from "../Excepciones/UsuarioExceptions.js";
-import {UsuarioModel} from "../models/UsuarioSchema.js";
+import {UsuarioModel} from "../Schema/mongoose/UsuarioSchema.js";
 
 export class UserRepository {
   constructor() {

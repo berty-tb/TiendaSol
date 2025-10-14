@@ -1,5 +1,5 @@
 import z from 'zod';
-import {TipoUsuario} from "../Domain/TipoUsuario.js";
+import {TipoUsuario} from "../../Domain/TipoUsuario.js";
 
 export const UsuarioSchema = z.object({
   nombre: z.string().min(1, 'El nombre es obligatorio'),

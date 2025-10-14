@@ -1,8 +1,8 @@
 import mongoose from 'mongoose';
-import {Moneda} from "../Domain/Moneda.js";
+import {Moneda} from "../../Domain/Moneda.js";
 import {ItemPedidoSchema} from "./ItemPedidoSchema.js";
-import {EstadosPedido} from "../Domain/EstadoPedido.js";
-import {Pedido} from "../Domain/Pedido.js";
+import {EstadosPedido} from "../../Domain/EstadoPedido.js";
+import {Pedido} from "../../Domain/Pedido.js";
 
 export const PedidoSchema = new mongoose.Schema({
   comprador: {

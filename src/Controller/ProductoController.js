@@ -1,5 +1,5 @@
 import {ProductoInvalido} from "../Excepciones/ProductoExceptions.js";
-import {ProductoSchema} from "../Schema/ProductoSchema.js";
+import {ProductoSchema} from "../Schema/zod/ProductoSchema.js";
 import {ProductosPageREST} from "../dtos/ProductoREST.js";
 import { ListadoProductosFiltro } from "../queries/ListadoProductosFiltro.js";
 

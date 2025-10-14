@@ -1,7 +1,7 @@
 import {ProductoInexistente} from "../Excepciones/ProductoExceptions.js";
-import {ProductoModel} from "../models/ProductSchema.js";
+import {ProductoModel} from "../Schema/mongoose/ProductSchema.js";
 import {ListadoProductosFiltro} from "../queries/ListadoProductosFiltro.js";
-import {mapToMongoCriteria} from "./mappers/ProductoFiltroMongoMapper.js";
+import {mapToMongoCriteria} from "../mappers/ProductoFiltroMongoMapper.js";
 
 export class ProductRepository {
     constructor() {

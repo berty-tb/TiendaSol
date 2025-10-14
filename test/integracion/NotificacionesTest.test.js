@@ -1,6 +1,6 @@
 import { setupTestDB, teardownTestDB, clearTestDB } from "../setup/testMemoryServer.js";
-import { NotificacionModel as Notificacion } from "../../src/models/NotificacionSchema.js";
-import { UsuarioModel as User} from "../../src/models/UsuarioSchema.js";
+import { NotificacionModel as Notificacion } from "../../src/Schema/mongoose/NotificacionSchema.js";
+import { UsuarioModel as User} from "../../src/Schema/mongoose/UsuarioSchema.js";
 import { NotificationService } from "../../src/Services/NotificationService.js";
 import { UserRepository } from "../../src/Repositories/UserRepository.js";
 import { NotificacionRepository } from "../../src/Repositories/NotificacionRepository.js";

@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
-import {TipoUsuario} from "../Domain/TipoUsuario.js";
-import {Usuario} from "../Domain/Usuario.js";
+import {TipoUsuario} from "../../Domain/TipoUsuario.js";
+import {Usuario} from "../../Domain/Usuario.js";
 
 export const UsuarioSchema = new mongoose.Schema({
   nombre: {

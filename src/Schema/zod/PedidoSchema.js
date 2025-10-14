@@ -1,6 +1,6 @@
 import z from 'zod';
 import {ItemPedidoSchema} from "./ItemPedidoSchema.js";
-import {Moneda} from "../Domain/Moneda.js";
+import {Moneda} from "../../Domain/Moneda.js";
 
 export const PedidoSchema = z.object({
   comprador: z.string().min(1, 'El campo comprador es obligatorio'),

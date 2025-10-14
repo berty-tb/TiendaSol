@@ -1,7 +1,7 @@
 import { setupTestDB, teardownTestDB, clearTestDB } from "../setup/testMemoryServer.js";  // ← agregar imports faltantes
 import request from 'supertest';
 import { app } from '../../src/app/testApp.js';
-import { ProductoModel as Producto } from '../../src/models/ProductSchema.js';
+import { ProductoModel as Producto } from '../../src/Schema/mongoose/ProductSchema.js';
 
 describe('GET /productos',() => {
     beforeAll(async()=>{

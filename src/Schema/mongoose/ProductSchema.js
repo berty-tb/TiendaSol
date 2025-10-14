@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import { Moneda } from "../Domain/Moneda.js";
+import { Moneda } from "../../Domain/Moneda.js";
 import { CategoriaSchema } from "./CategoriaSchema.js";
 
 const { Schema, model, Types } = mongoose;

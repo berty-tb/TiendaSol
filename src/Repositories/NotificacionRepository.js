@@ -1,4 +1,4 @@
-import {NotificacionModel} from "../models/NotificacionSchema.js";
+import {NotificacionModel} from "../Schema/mongoose/NotificacionSchema.js";
 
 export class NotificacionRepository {
   constructor() {

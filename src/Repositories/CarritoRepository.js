@@ -1,4 +1,4 @@
-import {CarritoModel} from "../models/CarritoSchema.js";
+import {CarritoModel} from "../Schema/mongoose/CarritoSchema.js";
 
 export class CarritoRepository {
   constructor() {

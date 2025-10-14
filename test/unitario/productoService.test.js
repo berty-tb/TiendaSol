@@ -1,6 +1,6 @@
 import { ProductoService } from '../../src/Services/ProductoService.js';
 import { ProductRepository } from '../../src/Repositories/ProductRepository.js';
-import { ProductoSchema } from '../../src/models/ProductSchema.js';
+import { ProductoSchema } from '../../src/Schema/mongoose/ProductSchema.js';
 import mongoose from 'mongoose'; 
 import { ListadoProductosFiltro } from '../../src/queries/ListadoProductosFiltro.js';
 import { setupTestDB, teardownTestDB, clearTestDB } from '../setup/testMemoryServer.js';

@@ -1,5 +1,5 @@
 import {FactoryNotificacion} from "../Domain/Factories/FactoryNotificacion.js";
-import {PedidoMapper} from "../dtos/PedidoMapper.js";
+import {PedidoMapper} from "../mappers/PedidoMapper.js";
 import {NotificacionLeida} from "../Excepciones/NotificacionException.js";
 
 export class NotificationService {

@@ -1,4 +1,4 @@
-import {PedidoSchema} from "../Schema/PedidoSchema.js";
+import {PedidoSchema} from "../Schema/zod/PedidoSchema.js";
 import {PedidoREST} from "../dtos/PedidoREST.js";
 import {CantidadMenorIgualACeroError, PedidoInexistente, PedidoInvalido} from "../Excepciones/PedidoExceptions.js";
 import {ItemInexistente} from "../Excepciones/ItemPedidoExceptions.js";

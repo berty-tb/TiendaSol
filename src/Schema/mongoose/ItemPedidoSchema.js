@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import {ItemPedido} from "../Domain/ItemPedido.js";
+import {ItemPedido} from "../../Domain/ItemPedido.js";
 
 export const ItemPedidoSchema = new mongoose.Schema({
   producto: {

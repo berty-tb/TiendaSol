@@ -1,4 +1,4 @@
-import {DireccionEntregaSchema} from "../Schema/DireccionEntregaSchema.js";
+import {DireccionEntregaSchema} from "../Schema/zod/DireccionEntregaSchema.js";
 import {DireccionInvalida} from "../Excepciones/DireccionExpections.js";
 import {DireccionREST} from "../dtos/DireccionREST.js";
 import {UsuarioInexistente} from "../Excepciones/UsuarioExceptions.js";

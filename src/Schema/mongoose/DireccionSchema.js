@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import {DireccionEntrega} from "../Domain/DireccionEntrega.js";
+import {DireccionEntrega} from "../../Domain/DireccionEntrega.js";
 
 export const DireccionSchema = new mongoose.Schema({
   calle: {
