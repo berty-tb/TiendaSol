@@ -13,18 +13,19 @@ export class ListadoProductosFiltro {
                     sort = 'price_asc',
                     activo = true,
                 }) {
-        // Vendedor obligatorio
+    
         if (!vendedorId) throw new Error('vendedorId es requerido');
+        if (!this._esIdValido(vendedorId)) throw new Error('vendedorId debe ser un ObjectId valido');
 
-        // Normalizaciones
+       
         this.vendedorId = vendedorId;
         this.titulo       = titulo?.toString().trim() || null;
         this.descripcion  = descripcion?.toString().trim() || null;
         this.categoria = categoria?.toString().trim() || null;
 
-        // Se validan que los precios sean numéricos
-        this.minPrice = (minPrice != null) ? Number(minPrice) : null;
-        this.maxPrice = (maxPrice != null) ? Number(maxPrice) : null;
+        this.minPrice = (minPrice != null && minPrice !== '') ? this._parsePrice(minPrice, 'minPrice') : null;
+        this.maxPrice = (maxPrice != null && maxPrice !== '') ? this._parsePrice(maxPrice, 'maxPrice') : null;
+        
         this.page = this._parsePage(page);
         this.size = this._parseSize(size);
         this.sort = this._parseSort(sort);
@@ -68,5 +69,9 @@ export class ListadoProductosFiltro {
         if (value === 'true') return true;
         if (value === 'false') return false;
         return true;
+    }
+
+    _esIdValido(id) {
+        return /^[0-9a-fA-F]{24}$/.test(id);
     }
 }
