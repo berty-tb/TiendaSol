@@ -1,25 +1,22 @@
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import mongoose from 'mongoose';
+import { MongoMemoryReplSet } from 'mongodb-memory-server';
 
-let mongoServer;
+let replSet;
 
 process.env.JWT_SECRET = 'testsecret';
 
 export async function setupTestDB() {
-    mongoServer = await MongoMemoryServer.create(); //creo db en memoria
-    const uri = mongoServer.getUri();
-
-    await mongoose.connect(uri); //le conecto mongoose
-
+    replSet = await MongoMemoryReplSet.create();
+    const uri = replSet.getUri();
+    await mongoose.connect(uri, { useNewUrlParser: true, useUnifiedTopology: true });
     console.log('Test DB conectado en memoria');
 }
 
 //limpia db despues de los test
 export async function teardownTestDB() {
-    await mongoose.connection.dropDatabase();
-    await mongoose.connection.close();
-    await mongoServer.stop();
-    
+    await mongoose.disconnect();
+    await replSet.stop();
     console.log('Test DB limpiado');
 }
 
