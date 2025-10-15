@@ -15,8 +15,8 @@ export const configureRoutes = (app, {
 }) => {
   app.use("/pedidos", configurePedidosRouter(pedidoController));
   app.use("/usuarios", configureUserRouter(userController, pedidoController, notificationController));
-  app.use("/direcciones", configureDireccionRouter(direccionController));
+  app.use("/direcciones", configureDireccionRouter(direccionController)); //TODO: asociar al usuario
   app.use("/productos", configureProductoRouter(productoController));
-  app.use("/notificaciones", configureNotificacionesRouter(notificationController));
-  app.use("/carritos", configureCarritoRouter(carritoController));
+  app.use("/notificaciones", configureNotificacionesRouter(notificationController)); //TODO: asociar al usuario
+  app.use("/carritos", configureCarritoRouter(carritoController));  //TODO: asociar al usuario
 };

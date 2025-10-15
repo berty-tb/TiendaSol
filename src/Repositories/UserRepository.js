@@ -2,6 +2,8 @@ import {UsuarioInexistente} from "../Excepciones/UsuarioExceptions.js";
 import {UsuarioModel} from "../Schema/mongoose/UsuarioSchema.js";
 
 export class UserRepository {
+
+  //TODO: implementar/investigar exists()
   constructor() {
     this.model = UsuarioModel;
   }

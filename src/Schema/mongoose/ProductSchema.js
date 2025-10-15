@@ -55,7 +55,7 @@ export const ProductoSchema = new Schema({
     fechaCreacion: {
         type: Date,
         default: Date.now
-    }
+    }//usar TIMESTAMPS
 });
 
 // =========================

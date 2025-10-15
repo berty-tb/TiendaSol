@@ -6,6 +6,8 @@ import {StockInsuficienteError} from "../Excepciones/StockExceptions.js";
 import {UsuarioInexistente} from "../Excepciones/UsuarioExceptions.js";
 
 export class PedidosController {
+  //TODO: usar alguna constante mas expresiva para los codigos de error
+  //ej: status(CODIGO_ERROR.badRequest())
 
   constructor(pedidoService) {
     this.pedidoService = pedidoService;

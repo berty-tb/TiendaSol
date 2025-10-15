@@ -24,6 +24,7 @@ export class PedidoService {
     session.startTransaction();
 
     try {
+      //TODO: mejorar expresividad
       await this.userRepository.getById(pedidoData.comprador);
       await this.direccionRepository.findById(pedidoData.direccionEntrega);
 

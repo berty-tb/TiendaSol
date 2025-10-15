@@ -13,18 +13,12 @@ export class NotificationService {
     const pedidoDoc = await this.pedidoRepository.findByIdWithPopulate(pedido._id);
 
     const pedidoMapped = PedidoMapper.toDomain(pedidoDoc);
-
-    console.log(pedidoMapped);
-
     pedidoMapped.actualizarEstado(pedido.estado, pedidoMapped.items[0].producto.vendedor, motivo);
 
     const notificaciones = FactoryNotificacion.crearSegunPedido(pedidoMapped);
     if (!notificaciones || notificaciones.length === 0) return;
 
     await this.notificacionRepository.saveMany(notificaciones);
-
-    console.log(`✅ Se envio una notificacion para el pedido ${pedidoDoc._id}`);
-    console.log(notificaciones);
   }
 
   async listNotifications(id, estado) {

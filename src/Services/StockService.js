@@ -36,6 +36,7 @@ export class StockService {
 
   async actualizarStock(product, diferencia, session) {
     const productoActualizado = await this.productRepository.findOneAndUpdate(
+        //TODO: reificar esto para que el service no conozca tanto la implementacion de la db
         {_id: product, stock: {$gte: diferencia}},
         {$inc: {stock: -diferencia}},
         {new: true, session}
