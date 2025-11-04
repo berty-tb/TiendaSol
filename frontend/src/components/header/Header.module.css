@@ -1,0 +1,131 @@
+@import '../../styles/variables.css';
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: var(--color-primary);
+    border-bottom: 1px solid var(--color-border);
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    backdrop-filter: blur(6px);
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    transition: all 0.3s ease;
+}
+
+.logo {
+    flex-shrink: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.logoText {
+    font-size: var(--font-size-h2);
+    font-weight: 500;
+    color: var(--color-secondary);
+    letter-spacing: -0.03em;
+    transition: color 0.2s ease;
+}
+
+.logoText:hover {
+    color: var(--color-secondary);
+}
+
+.searchContainer {
+    flex: 1;
+    max-width: 600px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    background-color: #f8f8f8;
+    border: 1px solid var(--color-border);
+    border-radius: 2rem;
+    padding: 0.5rem 1rem;
+    transition: all 0.25s ease;
+}
+
+.searchContainer:focus-within {
+    background-color: #fff;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.searchIcon {
+    color: var(--color-secondary);
+    margin-right: 0.5rem;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+
+.searchInput {
+    flex: 1;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 0.95rem;
+    color: var(--color-secondary);
+}
+
+.searchInput::placeholder {
+    color: #999;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.actions button {
+    transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.actions button:hover {
+    transform: scale(1.1);
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* 🔹 Responsive */
+@media (max-width: 768px) {
+    .container {
+        padding: 0.75rem 1rem;
+        gap: 1rem;
+    }
+
+    .logoText {
+        font-size: 1.3rem;
+    }
+
+    .searchContainer {
+        max-width: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .container {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .searchContainer {
+        order: 3;
+        width: 100%;
+        margin-top: 0.5rem;
+    }
+
+    .actions {
+        order: 2;
+    }
+}
