@@ -1,0 +1,89 @@
+@import "../styles/variables.css";
+
+/* --- Sección general --- */
+.featured {
+    padding: 5rem 1.5rem;
+    background-color: var(--color-primary);
+    text-align: center;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* --- Títulos --- */
+.title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    color: var(--color-accent);
+    margin-bottom: 3rem;
+    font-size: 1.1rem;
+}
+
+/* --- Carrusel con botones laterales --- */
+.carouselWrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* Botones de scroll */
+.scrollBtn {
+    background: rgba(255, 255, 255, 0.7);
+    border: none;
+    cursor: pointer;
+    font-size: 2rem;
+    padding: 0.3em 0.5em;
+    border-radius: 50%;
+    transition: background 0.3s;
+    z-index: 2;
+}
+
+.scrollBtn:hover {
+    background: rgba(255, 255, 255, 0.9);
+}
+
+/* Contenedor horizontal con scroll */
+.grid {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    padding: 1rem;
+    margin: 0 1rem;
+}
+
+.grid::-webkit-scrollbar {
+    height: 8px;
+}
+
+
+.grid > * {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    width: 250px;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .scrollBtn {
+        display: none; /* en mobile se scrollea con el dedo */
+    }
+
+    .grid {
+        gap: 1rem;
+        padding: 0.5rem;
+    }
+
+    .grid > * {
+        width: 220px;
+    }
+}
+

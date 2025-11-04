@@ -1,21 +1,13 @@
-import './App.css';
-import Header from './components/header/Header';
-import Footer from "./components/footer/Footer";
+import './App.css'
+
+import Home from './features/Home';
 
 function App() {
   return (
       <div className="app">
-        <Header/>
-
-        <main className="main-content">
-          {/* Acá va el contenido principal */}
-          <h1>Bienvenido a TiendaSol</h1>
-          <p>Explorá nuestros productos más populares.</p>
-        </main>
-
-        <Footer/>
+        <Home/>
       </div>
   )
 }
 
-export default App;
+export default App
