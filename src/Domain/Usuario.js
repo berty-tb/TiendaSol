@@ -7,7 +7,6 @@ export class Usuario {
     this.email = email;
     this.telefono = telefono;
     this.tipo = tipo;
-    this.fechaAlta = new Date();
   }
 
   static validarParametros(nombre, email, telefono, tipo) {
