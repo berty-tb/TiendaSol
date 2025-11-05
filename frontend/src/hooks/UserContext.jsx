@@ -1,6 +1,5 @@
 import {createContext, useEffect, useState} from "react";
-import api from "../api/axios";
-
+import UserService from "../services/UserService"
 
 export const UserContext = createContext();
 
@@ -18,10 +17,9 @@ export const UserProvider = ({children}) => {
     }
   }, []);
 
-  const login = async (email, password) => {
+  const login = async (userData) => {
     try {
-
-      const {data} = await api.post("/usuarios/login", {email, password});
+      const data = await UserService.login(userData);
       setUser(data.user);
       setToken(data.token);
       localStorage.setItem("user", JSON.stringify(data.user));

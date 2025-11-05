@@ -4,6 +4,8 @@ import {BrowserRouter as Router, Route, Routes} from "react-router-dom";
 import {UserProvider} from "./hooks/UserContext";
 import Home from "./features/home/Home";
 import Login from "./features/login/Login";
+import Register from "./features/register/Register"
+import Products from './features/products/Products';
 
 function App() {
   return (
@@ -12,6 +14,8 @@ function App() {
           <Routes>
             <Route path="/" element={<Home/>}/>
             <Route path="/login" element={<Login/>}/>
+            <Route path="/register" element={<Register/>}/>
+            <Route path="/productos" element={<Products/>}/>
           </Routes>
         </Router>
       </UserProvider>
