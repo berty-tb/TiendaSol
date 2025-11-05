@@ -1,13 +1,21 @@
 import './App.css'
 
-import Home from './features/Home';
+import {BrowserRouter as Router, Route, Routes} from "react-router-dom";
+import {UserProvider} from "./hooks/UserContext";
+import Home from "./features/home/Home";
+import Login from "./features/login/Login";
 
 function App() {
   return (
-      <div className="app">
-        <Home/>
-      </div>
-  )
+      <UserProvider>
+        <Router>
+          <Routes>
+            <Route path="/" element={<Home/>}/>
+            <Route path="/login" element={<Login/>}/>
+          </Routes>
+        </Router>
+      </UserProvider>
+  );
 }
 
-export default App
+export default App;

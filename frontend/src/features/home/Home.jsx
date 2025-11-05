@@ -1,9 +1,9 @@
-import Header from "../components/header/Header";
-import Hero from "../components/hero/Hero";
-import ProductCard from "../components/ProductCard/ProductCard";
-import Footer from "../components/footer/Footer";
+import Header from "../../components/header/Header";
+import Hero from "../../components/hero/Hero";
+import ProductCard from "../../components/ProductCard/ProductCard";
+import Footer from "../../components/footer/Footer";
 import {useEffect, useRef, useState} from "react";
-import HomeSkeleton from "../components/HomeSkeleton/HomeSkeleton";
+import HomeSkeleton from "../../components/HomeSkeleton/HomeSkeleton";
 import styles from "./Home.module.css";
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew';
