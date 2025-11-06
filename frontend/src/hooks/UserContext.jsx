@@ -1,5 +1,6 @@
-import {createContext, useEffect, useState} from "react";
+import {createContext, useContext, useEffect, useState} from "react";
 import UserService from "../services/UserService"
+import socket from "../services/Socket";
 
 export const UserContext = createContext();
 
@@ -8,12 +9,15 @@ export const UserProvider = ({children}) => {
   const [token, setToken] = useState(null);
 
   useEffect(() => {
-    const saveUser = localStorage.getItem("user");
-    const saveToken = localStorage.getItem("token");
+    const savedUser = localStorage.getItem("user");
+    const savedToken = localStorage.getItem("token");
 
-    if (saveUser && saveToken) {
-      setUser(JSON.parse(saveUser));
-      setToken(saveToken);
+    if (savedUser && savedToken) {
+      const parsedUser = JSON.parse(savedUser);
+      setUser(parsedUser);
+      setToken(savedToken);
+
+      socket.emit("registrar_usuario", parsedUser._id);
     }
   }, []);
 
@@ -22,23 +26,29 @@ export const UserProvider = ({children}) => {
       const data = await UserService.login(userData);
       setUser(data.user);
       setToken(data.token);
+
       localStorage.setItem("user", JSON.stringify(data.user));
       localStorage.setItem("token", data.token);
+      socket.emit("registrar_usuario", data.user.id);
     } catch (err) {
       throw err.response?.data?.message || "Login failed";
     }
-  }
+  };
 
   const logout = () => {
     setUser(null);
     setToken(null);
     localStorage.removeItem("user");
     localStorage.removeItem("token");
-  }
+
+    socket.emit("logout_usuario");
+  };
 
   return (
       <UserContext.Provider value={{user, token, login, logout}}>
         {children}
       </UserContext.Provider>
   );
-}
+};
+
+export const useUser = () => useContext(UserContext);

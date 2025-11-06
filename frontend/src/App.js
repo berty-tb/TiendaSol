@@ -6,18 +6,21 @@ import Home from "./features/home/Home";
 import Login from "./features/login/Login";
 import Register from "./features/register/Register"
 import Products from './features/products/Products';
+import {NotificationProvider} from "./hooks/NotificationsContext";
 
 function App() {
   return (
       <UserProvider>
-        <Router>
-          <Routes>
-            <Route path="/" element={<Home/>}/>
-            <Route path="/login" element={<Login/>}/>
-            <Route path="/register" element={<Register/>}/>
-            <Route path="/productos" element={<Products/>}/>
-          </Routes>
-        </Router>
+        <NotificationProvider>
+          <Router>
+            <Routes>
+              <Route path="/" element={<Home/>}/>
+              <Route path="/login" element={<Login/>}/>
+              <Route path="/register" element={<Register/>}/>
+              <Route path="/productos" element={<Products/>}/>
+            </Routes>
+          </Router>
+        </NotificationProvider>
       </UserProvider>
   );
 }

@@ -3,10 +3,16 @@ import {PedidoMapper} from "../mappers/PedidoMapper.js";
 import {NotificacionLeida} from "../Excepciones/NotificacionException.js";
 
 export class NotificationService {
+
   constructor(notificacionRepository, userRepository, pedidoRepository) {
     this.notificacionRepository = notificacionRepository;
     this.userRepository = userRepository;
     this.pedidoRepository = pedidoRepository;
+    this.io = null;
+  }
+
+  setSocket(io) {
+    this.io = io;
   }
 
   async notificar(pedido, motivo) {
@@ -19,6 +25,11 @@ export class NotificationService {
     if (!notificaciones || notificaciones.length === 0) return;
 
     await this.notificacionRepository.saveMany(notificaciones);
+
+    if (this.io) {
+      console.log("Enviando notificación por socket a usuario:", pedido.comprador._id);
+      this.io.to(pedido.comprador._id.toString()).emit("nueva_notificacion", notificaciones);
+    }
   }
 
   async listNotifications(id, estado) {

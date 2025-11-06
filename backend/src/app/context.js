@@ -48,5 +48,7 @@ export const buildAppContext = () => {
     productoController,
     notificationController,
     carritoController,
+    notificationService,
+    io: null,
   };
 };
