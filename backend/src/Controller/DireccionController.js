@@ -11,7 +11,12 @@ export class DireccionController {
   async crearDireccion(req, res) {
     try {
       const body = req.body;
-      const direccionParsed = DireccionEntregaSchema.safeParse(body);
+
+      const userId = req.params.id;
+
+      const direccionCompleta = { ...body, usuario: userId };
+
+      const direccionParsed = DireccionEntregaSchema.safeParse(direccionCompleta);
 
       if (direccionParsed.error) {
         return res.status(400).json(direccionParsed.error.issues);

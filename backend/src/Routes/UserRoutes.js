@@ -1,6 +1,6 @@
 import {Router} from 'express';
 
-export const configureUserRouter = (userController, pedidoController, notificationController) => {
+export const configureUserRouter = (userController, pedidoController, notificationController, direccionController) => {
   const router = Router();
 
   router.post('/register', userController.crearUsuario.bind(userController));
@@ -8,6 +8,7 @@ export const configureUserRouter = (userController, pedidoController, notificati
   router.get('/', userController.listarUsuarios.bind(userController));
   router.get('/:id/pedidos', pedidoController.listarPedidosDeUnUsuario.bind(pedidoController));
   router.get("/:id/notificaciones", notificationController.listarNotificaciones.bind(notificationController));
+  router.post('/:id/direcciones', direccionController.crearDireccion.bind(direccionController));
 
   return router;
 }
