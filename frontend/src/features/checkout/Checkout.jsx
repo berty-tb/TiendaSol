@@ -17,12 +17,7 @@ const SHIPPING_ADDRESS = {
 const Checkout = () => {
   const navigate = useNavigate();
   const { cart, updateQuantity, removeItem, subtotal, clear } = useCart();
-  let userContext;
-  try {
-    userContext = useUser();
-  } catch (e) {
-    userContext = null;
-  }
+  const userContext = useUser();
   const currentUserId = userContext?.user?._id || userContext?.user?.id || undefined;
 
   const [loading, setLoading] = useState(false);
