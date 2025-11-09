@@ -38,16 +38,10 @@ function normalizeConfirmResponse(respData) {
 }
 
 export async function getCart() {
-  if (USE_API) {
-    return getCartLocal();
-  }
   return getCartLocal();
 }
 
 export async function saveCart(cart) {
-  if (USE_API) {
-    return saveCartLocal(cart);
-  }
   return saveCartLocal(cart);
 }
 
@@ -81,13 +75,27 @@ export async function clearCart() {
   return [];
 }
 
-export async function confirmCart({ comprador, direccion, paymentMethod = "card", items = [] } = {}) {
+export async function confirmCart({ comprador, direccion, items = [] } = {}) {
   if (USE_API) {
+    let direccionId = undefined;
+
+    if (typeof direccion === "string" && direccion.trim()) {
+      direccionId = direccion;
+    } else if (direccion && typeof direccion === "object") {
+      const direccionPayload = { ...direccion };
+      if (!direccionPayload.usuario && comprador) {
+        direccionPayload.usuario = comprador;
+      }
+      const respDir = await axios.post(`${API_BASE}/direcciones`, direccionPayload);
+      direccionId = respDir.data?._id || respDir.data?.id || respDir.data;
+    } else {
+      throw new Error("Se requiere direccionEntrega (id o objeto) para confirmar el carrito");
+    }
+
     const payload = {
       comprador: comprador || "buyer-guest",
       moneda: "ARS",
-      direccionEntrega: direccion,
-      paymentMethod,
+      direccionEntrega: direccionId,
       items: mapFrontendItemsToApi(items),
     };
 
@@ -119,7 +127,6 @@ export async function confirmCart({ comprador, direccion, paymentMethod = "card"
       })),
       moneda: "ARS",
       direccionEntrega: direccion,
-      paymentMethod,
       total,
       estado: "PENDIENTE",
     };

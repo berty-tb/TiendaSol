@@ -3,6 +3,7 @@ import styles from "./Checkout.module.css";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "../../hooks/CartContext";
 import * as cartService from "../../services/cartService";
+import { useUser } from "../../hooks/UserContext";
 
 const SHIPPING_ADDRESS = {
   name: "Juan Pérez",
@@ -16,6 +17,13 @@ const SHIPPING_ADDRESS = {
 const Checkout = () => {
   const navigate = useNavigate();
   const { cart, updateQuantity, removeItem, subtotal, clear } = useCart();
+  let userContext;
+  try {
+    userContext = useUser();
+  } catch (e) {
+    userContext = null;
+  }
+  const currentUserId = userContext?.user?._id || userContext?.user?.id || undefined;
 
   const [loading, setLoading] = useState(false);
   const [placingError, setPlacingError] = useState(null);
@@ -52,9 +60,8 @@ const Checkout = () => {
 
     try {
       const resp = await cartService.confirmCart({
-        comprador: undefined,
+        comprador: currentUserId,
         direccion: SHIPPING_ADDRESS,
-        paymentMethod,
         items: itemsPayload,
       });
 
