@@ -8,6 +8,7 @@ export const configureUserRouter = (userController, pedidoController, notificati
   router.get('/', userController.listarUsuarios.bind(userController));
   router.get('/:id/pedidos', pedidoController.listarPedidosDeUnUsuario.bind(pedidoController));
   router.get("/:id/notificaciones", notificationController.listarNotificaciones.bind(notificationController));
+  router.get('/:id/direcciones', direccionController.listarDireccionesDeUnUsuario.bind(direccionController));
   router.post('/:id/direcciones', direccionController.crearDireccion.bind(direccionController));
 
   return router;

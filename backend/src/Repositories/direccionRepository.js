@@ -22,4 +22,8 @@ export class DireccionRepository {
     }
     return direccion;
   }
+
+  async findByUserId(userId) {
+    return await this.model.find({usuario: userId}).exec();
+  }
 }

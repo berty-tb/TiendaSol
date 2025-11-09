@@ -43,4 +43,19 @@ export class DireccionController {
       return res.status(500).json({error: err.message});
     }
   }
+
+  async listarDireccionesDeUnUsuario(req, res) {
+    try {
+      const user = req.params.id;
+      const direcciones = await this.direccionService.listDireccionesDeUnUsuario(user);
+      const direccionesREST = direcciones.map(DireccionREST);
+      return res.status(200).json(direccionesREST);
+    }
+    catch (err) {
+      if (err instanceof DireccionInvalida){
+        return res.status(400).json({error: err.message});
+      }
+      return res.status(500).json({error: err.message});
+    }
+  }
 }
