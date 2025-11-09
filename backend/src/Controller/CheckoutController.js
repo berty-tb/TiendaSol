@@ -26,7 +26,7 @@ export class CheckoutController {
         return res.status(400).json({ error: "direccionEntrega debe ser el id de una dirección existente" });
       }
 
-      const pedidos = await this.checkoutService.createOrdersFromCart({
+      const pedidos = await this.checkoutService.separarCarritoEnPedidosPorVendedor({
         comprador,
         direccionEntrega,
         items,
