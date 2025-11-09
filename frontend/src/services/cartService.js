@@ -75,32 +75,36 @@ export async function clearCart() {
   return [];
 }
 
-export async function confirmCart({ comprador, direccion, items = [] } = {}) {
-  if (USE_API) {
-    let direccionId = undefined;
+export async function confirmCart({ comprador, direccion, items = [], options = {} } = {}) {
+  if (!Array.isArray(items) || items.length === 0) {
+    throw new Error("El carrito está vacío.");
+  }
 
-    if (typeof direccion === "string" && direccion.trim()) {
-      direccionId = direccion;
-    } else if (direccion && typeof direccion === "object") {
-      const direccionPayload = { ...direccion };
-      if (!direccionPayload.usuario && comprador) {
-        direccionPayload.usuario = comprador;
-      }
-      const respDir = await axios.post(`${API_BASE}/direcciones`, direccionPayload);
-      direccionId = respDir.data?._id || respDir.data?.id || respDir.data;
-    } else {
-      throw new Error("Se requiere direccionEntrega (id o objeto) para confirmar el carrito");
+  for (const it of items) {
+    if (!it.id) throw new Error("Cada item debe tener un id de producto.");
+    if (!Number.isFinite(it.quantity) || it.quantity <= 0) {
+      throw new Error(`Cantidad inválida para el producto ${it.id}`);
     }
+  }
+
+  if (USE_API) {
+    if (typeof direccion !== "string" || direccion.trim().length === 0) {
+      throw new Error("Cuando USE_API = true, 'direccion' debe ser el id (string) de la dirección en el backend.");
+    }
+
+    const headers = {};
+    const token = options.token || (typeof window !== "undefined" ? localStorage.getItem("token") : null);
+    if (token) headers.Authorization = `Bearer ${token}`;
 
     const payload = {
       comprador: comprador || "buyer-guest",
       moneda: "ARS",
-      direccionEntrega: direccionId,
+      direccionEntrega: direccion,
       items: mapFrontendItemsToApi(items),
     };
 
     try {
-      const resp = await axios.post(`${API_BASE}/checkout`, payload);
+      const resp = await axios.post(`${API_BASE}/checkout`, payload, { headers });
       return normalizeConfirmResponse(resp.data);
     } catch (err) {
       console.error("cartService.confirmCart error:", err.response?.data ?? err.message);
@@ -120,7 +124,6 @@ export async function confirmCart({ comprador, direccion, items = [] } = {}) {
       id: `MOCK-${Date.now()}-${idx}`,
       vendedor,
       items: itemsDelVendedor.map((it) => ({
-        producto: it.title,
         cantidad: it.quantity,
         precioUnitario: it.price,
         subtotal: (it.price || 0) * (it.quantity || 0),
@@ -128,7 +131,7 @@ export async function confirmCart({ comprador, direccion, items = [] } = {}) {
       moneda: "ARS",
       direccionEntrega: direccion,
       total,
-      estado: "PENDIENTE",
+      estado: "Pendiente",
     };
   });
 
