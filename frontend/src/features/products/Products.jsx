@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import Header from "../../components/header/Header";
 import ProductService from "../../services/ProductService";
 import { CircularProgress, Box, Typography } from "@mui/material";
-import ProductCard from "../../components/productCard/ProductCard";
+import ProductCard from "../../components/ProductCard/ProductCard";
 import styles from "./Products.module.css"
 
 const Products = () => {
