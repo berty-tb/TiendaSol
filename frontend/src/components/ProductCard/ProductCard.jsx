@@ -1,10 +1,8 @@
+import {useNavigate} from 'react-router-dom';
 import styles from './ProductCard.module.css'
 
 const ProductCard = ({product}) => {
-  // Debug: ver qué datos tenemos
-  console.log('Producto completo:', product);
-  console.log('Vendedor:', product.vendedor);
-  console.log('Fotos:', product.fotos);
+  const navigate = useNavigate();
   
   // Función para obtener URL de imagen
   const getImageUrl = () => {
@@ -42,9 +40,17 @@ const ProductCard = ({product}) => {
     : 'Vendedor no disponible';
     
   const titulo = product.titulo;
+  const productId = product.id || product._id;
+
+  const handleViewProduct = () => {
+    if (!productId) {
+      return;
+    }
+    navigate(`/productos/${productId}`, {state: {product}});
+  };
 
   return (
-      <div key={product._id} className={styles.card}>
+      <div key={productId} className={styles.card}>
         <div className={styles.imageWrapper}>
           <img 
             src={imageSrc} 
@@ -63,7 +69,9 @@ const ProductCard = ({product}) => {
           <p className={styles.price}>{precioFormateado}</p>
         </div>
         
-        <button className={styles.button}>Ver producto</button>
+        <button className={styles.button} onClick={handleViewProduct}>
+          Ver producto
+        </button>
       </div>
   )
 }

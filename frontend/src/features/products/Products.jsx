@@ -6,6 +6,7 @@ import ProductFilters from "../../components/ProductFilters/ProductFilters";
 import { CircularProgress, Box, Typography } from "@mui/material";
 import ProductCard from "../../components/ProductCard/ProductCard";
 import styles from "./Products.module.css";
+import Footer from "../../components/footer/Footer";
 
 const Products = () => {
   const [productos, setProductos] = useState([]);
@@ -104,12 +105,13 @@ const Products = () => {
         <div className={styles.productsWrapper}>
           <div className={styles.productsContainer}>
             {productos.map((p) => (
-              <ProductCard key={p._id} product={p} />
+              <ProductCard key={p.id || p._id} product={p} />
             ))}
           </div>
         </div>
       )}
       </div>
+      <Footer/>
     </>
   );
 };

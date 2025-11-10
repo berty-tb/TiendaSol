@@ -31,6 +31,7 @@ export const ProductoREST = (producto) => {
         stock: producto.stock,
         activo: producto.activo,
         soldCount: producto.soldCount,
+        fotos: Array.isArray(producto.fotos) ? producto.fotos : [],
     };
 };
 

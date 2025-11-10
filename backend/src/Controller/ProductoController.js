@@ -1,4 +1,4 @@
-import {ProductoInvalido} from "../Excepciones/ProductoExceptions.js";
+import {ProductoInvalido, ProductoInexistente} from "../Excepciones/ProductoExceptions.js";
 import {ProductoSchema} from "../Schema/zod/ProductoSchema.js";
 import {ProductoREST, ProductosPageREST} from "../dtos/ProductoREST.js";
 import {ListadoProductosFiltro} from "../queries/ListadoProductosFiltro.js";
@@ -42,6 +42,27 @@ export class ProductoController {
       if (err instanceof ProductoInvalido) {
         return res.status(400).json({error: err.message});
       }
+      return res.status(500).json({error: err.message});
+    }
+  }
+
+  async obtenerProductoPorId(req, res) {
+    try {
+      const producto = await this.productoService.obtenerProductoPorId(req.params.id);
+      return res.status(200).json(ProductoREST(producto));
+    } catch (err) {
+      if (err instanceof ProductoInvalido) {
+        return res.status(400).json({error: err.message});
+      }
+
+      if (err instanceof ProductoInexistente) {
+        return res.status(404).json({error: err.message});
+      }
+
+      if (err.name === 'CastError') {
+        return res.status(400).json({error: 'Identificador inválido'});
+      }
+
       return res.status(500).json({error: err.message});
     }
   }

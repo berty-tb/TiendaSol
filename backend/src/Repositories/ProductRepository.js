@@ -18,7 +18,7 @@ export class ProductRepository {
     }
 
     async findById(id) {
-        const producto = await this.model.findById(id).exec()
+        const producto = await this.model
             .findById(id)
             .populate({path: 'vendedor', select: 'nombre email telefono tipo _id'})
             .lean()
@@ -27,6 +27,7 @@ export class ProductRepository {
         if (!producto) {
             throw new ProductoInexistente(id);
         }
+
         return producto;
     }
 
