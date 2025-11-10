@@ -50,9 +50,9 @@ export function CartProvider({ children, persist = true }) {
 
     const setQuantity = (productId, quantity) => {
         setItems(prevItems => {
-            // Si la cantidad es 0 o menor, eliminamos el producto
-            if (quantity <= 0) {
-                return prevItems.filter(i => i.productId !== productId);
+            // No permitir cantidades menores a 1
+            if (quantity < 1) {
+                return prevItems; // No hace nada si intentan poner cantidad menor a 1
             }
 
             // Actualizamos la cantidad
