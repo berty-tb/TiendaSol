@@ -91,6 +91,12 @@
     letter-spacing: -0.01em;
 }
 
+.buttonGroup {
+    display: flex;
+    gap: var(--spacing-xs);
+    margin-top: auto;
+}
+
 .button {
     background: linear-gradient(135deg, var(--color-gradient-start), var(--color-gradient-end));
     color: #fff;
@@ -101,13 +107,32 @@
     font-weight: var(--font-weight-medium);
     cursor: pointer;
     transition: all var(--transition-base);
-    width: 100%;
-    margin-top: auto;
+    flex: 1;
     box-shadow: var(--shadow-sm);
     position: relative;
     overflow: hidden;
 }
 
+.cartButton {
+    background: var(--color-accent);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-full);
+    padding: var(--spacing-sm);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    box-shadow: var(--shadow-sm);
+}
+
+.cartButton:hover {
+    background: var(--color-gradient-end);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
 .button::before {
     content: "";
     position: absolute;
@@ -131,7 +156,8 @@
     box-shadow: var(--shadow-md), 0 4px 15px rgba(255, 107, 53, 0.25);
 }
 
-.button:active {
+.button:active,
+.cartButton:active {
     transform: translateY(0);
 }
 

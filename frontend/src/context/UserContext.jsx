@@ -51,4 +51,11 @@ export const UserProvider = ({children}) => {
   );
 };
 
-export const useUser = () => useContext(UserContext);
+//HOOK DE USO DEL CONTEXTO DE USUARIO
+export const useUser = () => {
+    const context = useContext(UserContext);
+    if (!context) {
+        throw new Error('useUser debe usarse dentro de un UserProvider');
+    }
+    return context;
+};

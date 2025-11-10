@@ -2,7 +2,7 @@ import {createContext, useContext, useEffect, useState} from "react";
 import socket from "../services/Socket";
 import {useUser} from "./UserContext";
 
-const NotificationContext = createContext();
+export const NotificationContext = createContext();
 
 export const NotificationProvider = ({children}) => {
   const [count, setCount] = useState(0);
@@ -32,4 +32,11 @@ export const NotificationProvider = ({children}) => {
   );
 };
 
-export const useNotifications = () => useContext(NotificationContext);
+//HOOK DE USO DE NOTIFICACIONES
+export const useNotifications = () => {
+    const context = useContext(NotificationContext);
+    if (!context) {
+        throw new Error('useNotifications debe usarse dentro de un NotificationProvider');
+    }
+    return context;
+};

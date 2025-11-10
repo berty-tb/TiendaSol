@@ -1,25 +1,28 @@
 import './App.css'
 
 import {BrowserRouter as Router, Route, Routes} from "react-router-dom";
-import {UserProvider} from "./hooks/UserContext";
+import {UserProvider} from "./context/UserContext";
 import Home from "./features/home/Home";
 import Login from "./features/login/Login";
 import Register from "./features/register/Register"
 import Products from './features/products/Products';
-import {NotificationProvider} from "./hooks/NotificationsContext";
+import {NotificationProvider} from "./context/NotificationsContext";
+import {CartProvider} from "./context/CartContext";
 
 function App() {
   return (
       <UserProvider>
         <NotificationProvider>
-          <Router>
+          <CartProvider>
+            <Router>
               <Routes>
                 <Route path="/" element={<Home/>}/>
                 <Route path="/login" element={<Login/>}/>
                 <Route path="/register" element={<Register/>}/>
                 <Route path="/productos" element={<Products/>}/>
               </Routes>
-          </Router>
+            </Router>
+          </CartProvider>
         </NotificationProvider>
       </UserProvider>
   );
