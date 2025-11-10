@@ -8,6 +8,7 @@ import Register from "./features/register/Register"
 import Products from './features/products/Products';
 import {NotificationProvider} from "./context/NotificationsContext";
 import {CartProvider} from "./context/CartContext";
+import SelectAddress from './features/selectAddress/SelectAddress';
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
                 <Route path="/login" element={<Login/>}/>
                 <Route path="/register" element={<Register/>}/>
                 <Route path="/productos" element={<Products/>}/>
+                <Route path="/checkout/direcciones" element={<SelectAddress/>}/>
               </Routes>
             </Router>
           </CartProvider>
