@@ -6,21 +6,27 @@ const CartContext = createContext(null);
 
 export function CartProvider({ children, persist = true }) {
     const [items, setItems] = useState([]);
+    const [isInitialized, setIsInitialized] = useState(false);
 
     // Rehidratar desde localStorage al iniciar
     useEffect(() => {
-        if (!persist) return;
+        if (!persist) {
+            setIsInitialized(true);
+            return;
+        }
+
         const data = loadCart();
-        if (data?.items) {
+        if (data?.items && data.items.length > 0) {
             setItems(data.items);
         }
+        setIsInitialized(true);
     }, [persist]);
 
-    // Sincronizar con localStorage cada vez que cambian los items
+    // Sincronizar con localStorage cada vez que cambian los items (solo después de inicializar)
     useEffect(() => {
-        if (!persist) return;
+        if (!persist || !isInitialized) return;
         saveCart(items);
-    }, [items, persist]);
+    }, [items, persist, isInitialized]);
 
     const addToCart = (product, quantity = 1) => {
         setItems(prevItems => {
