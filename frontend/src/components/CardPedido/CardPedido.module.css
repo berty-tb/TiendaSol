@@ -1,0 +1,159 @@
+@import '../../styles/variables.css';
+
+.card {
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e5e7eb;
+  overflow: hidden;
+  transition: box-shadow 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.cardBody {
+  padding: 1.5rem;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.cardTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 0.25rem;
+}
+
+.cardFecha {
+  color: #4b5563;
+  font-size: 0.875rem;
+}
+
+.estadoBadge {
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 2px solid;
+  text-transform: capitalize;
+}
+
+.pendiente {
+  background: #D3D3D3;
+  color: #374151;
+  border-color: #d1d5db;
+}
+
+.confirmado {
+  background: #D3D3D3;
+  color: #0369a1;
+  border-color: #7dd3fc;
+}
+
+.enPreparacion {
+  background: #D3D3D3;
+  color: #854d0e;
+  border-color: #fde68a;
+}
+
+.enviado {
+  background: #D3D3D3;
+  color: #1e3a8a;
+  border-color: #93c5fd;
+}
+
+.entregado {
+  background: #D3D3D3;
+  color: #166534;
+  border-color: #86efac;
+}
+
+.cancelado {
+  background: #D3D3D3;
+  color: #991b1b;
+  border-color: #fca5a5;
+}
+
+.estadoDefault {
+  background: #d3d3d3;
+  color: #1f2937;
+  border-color: #d1d5db;
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.itemInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #374151;
+}
+
+.itemLabel {
+  font-size: 0.75rem;
+  color: #6b7280;
+  margin: 0;
+}
+
+.itemValue {
+  font-weight: 500;
+  margin: 0;
+}
+
+.motivoCancelacion {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  color: #991b1b;
+  font-size: 0.875rem;
+}
+
+.cardFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #e5e7eb;
+  padding-top: 1rem;
+}
+
+.totalLabel {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.totalValue {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #4f46e5;
+}
+
+.btnDetalle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #4f46e5;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.btnDetalle:hover {
+  background: #4338ca;
+}
