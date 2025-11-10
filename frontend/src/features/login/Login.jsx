@@ -1,5 +1,5 @@
-import { useContext, useState, useEffect } from "react";
-import { UserContext } from "../../hooks/UserContext";
+import { useState, useEffect } from "react";
+import { useUser } from "../../hooks/useUser";
 import { useNavigate } from "react-router-dom";
 import styles from "./Login.module.css";
 import { CircularProgress } from "@mui/material";
@@ -11,7 +11,7 @@ import {validateEmail, validatePassword} from "../validators"
 
 const Login = () => {
   const navigate = useNavigate();
-  const { login } = useContext(UserContext);
+  const { login } = useUser();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");

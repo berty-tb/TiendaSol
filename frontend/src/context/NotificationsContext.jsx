@@ -1,8 +1,8 @@
-import {createContext, useContext, useEffect, useState} from "react";
+import {createContext, useEffect, useState} from "react";
 import socket from "../services/Socket";
-import {useUser} from "./UserContext";
+import {useUser} from "../hooks/useUser";
 
-const NotificationContext = createContext();
+export const NotificationContext = createContext();
 
 export const NotificationProvider = ({children}) => {
   const [count, setCount] = useState(0);
@@ -32,4 +32,4 @@ export const NotificationProvider = ({children}) => {
   );
 };
 
-export const useNotifications = () => useContext(NotificationContext);
+

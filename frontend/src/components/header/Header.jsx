@@ -1,13 +1,14 @@
 import styles from './Header.module.css'
-import {Person, Search, ShoppingCart} from "@mui/icons-material";
+import {Person, Search} from "@mui/icons-material";
 import {Badge, IconButton, Menu, MenuItem} from "@mui/material";
 import NotificationsIcon from '@mui/icons-material/Notifications';
-import {useContext, useState} from "react";
-import {UserContext} from "../../hooks/UserContext";
-import {useNotifications} from "../../hooks/NotificationsContext";
+import {useState} from "react";
+import {useUser} from "../../hooks/useUser";
+import {useNotifications} from "../../hooks/useNotifications";
+import CartIconButton from "../../features/cart/CartIconButton";
 
 const Header = () => {
-  const {user, logout} = useContext(UserContext);
+  const {user, logout} = useUser();
   const {count} = useNotifications();
 
   const [anchor, setAnchor] = useState(null);
@@ -42,28 +43,10 @@ const Header = () => {
             />
           </div>
           <div className={styles.actions}>
+            <CartIconButton className={styles.actionButton} />
             {user ? (
                 <>
                   <div className={styles.actionsGroup}>
-                    <IconButton
-                        aria-label="carrito de compras"
-                        className={styles.actionButton}
-                    >
-                      <Badge
-                          badgeContent={3}
-                          color="primary"
-                          sx={{
-                            '& .MuiBadge-badge': {
-                              backgroundColor: 'var(--color-accent)',
-                              color: 'white',
-                              fontWeight: 'bold',
-                              fontSize: '0.7rem',
-                            }
-                          }}
-                      >
-                        <ShoppingCart/>
-                      </Badge>
-                    </IconButton>
                     <IconButton
                         aria-label="Notificaciones de usuario"
                         className={styles.actionButton}

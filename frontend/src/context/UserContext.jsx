@@ -1,4 +1,4 @@
-import {createContext, useContext, useEffect, useState} from "react";
+import {createContext, useEffect, useState} from "react";
 import UserService from "../services/UserService"
 import socket from "../services/Socket";
 
@@ -51,4 +51,3 @@ export const UserProvider = ({children}) => {
   );
 };
 
-export const useUser = () => useContext(UserContext);
