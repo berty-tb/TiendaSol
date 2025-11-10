@@ -3,8 +3,8 @@ import {Person, Search} from "@mui/icons-material";
 import {Badge, IconButton, Menu, MenuItem} from "@mui/material";
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import {useState} from "react";
-import {useUser} from "../../hooks/useUser";
-import {useNotifications} from "../../hooks/useNotifications";
+import {useUser} from "../../context/UserContext";
+import {useNotifications} from "../../context/NotificationsContext";
 import CartIconButton from "../../features/cart/CartIconButton";
 
 const Header = () => {

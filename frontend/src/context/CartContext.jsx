@@ -78,8 +78,9 @@ export function CartProvider({ children, persist = true }) {
     return <CartContext.Provider value={cartAPI}>{children}</CartContext.Provider>;
 }
 
-export const useCartContext = () => {
+//HOOK DE USO DEL CARRITO
+export const useCart = () => {
     const ctx = useContext(CartContext);
-    if (!ctx) throw new Error('useCartContext must be used within <CartProvider>');
+    if (!ctx) throw new Error('useCart must be used within <CartProvider>');
     return ctx;
 };

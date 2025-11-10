@@ -1,7 +1,7 @@
 import styles from './ProductCard.module.css'
-import { useCart } from '../../hooks/useCart';
+import { useCart } from '../../context/CartContext';
 import { useState } from 'react';
-import { useUser } from '../../hooks/useUser';
+import { useUser } from '../../context/UserContext';
 import { ShoppingCart } from '@mui/icons-material';
 import AuthPromptModal from '../../features/cart/AuthPromptModal';
 import { mapProductToCartItem } from '../../features/cart/cartMapper';

@@ -1,4 +1,4 @@
-import {createContext, useEffect, useState} from "react";
+import {createContext, useContext, useEffect, useState} from "react";
 import UserService from "../services/UserService"
 import socket from "../services/Socket";
 
@@ -51,3 +51,11 @@ export const UserProvider = ({children}) => {
   );
 };
 
+//HOOK DE USO DEL CONTEXTO DE USUARIO
+export const useUser = () => {
+    const context = useContext(UserContext);
+    if (!context) {
+        throw new Error('useUser debe usarse dentro de un UserProvider');
+    }
+    return context;
+};

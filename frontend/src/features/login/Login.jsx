@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useUser } from "../../hooks/useUser";
+import { useUser } from "../../context/UserContext";
 import { useNavigate } from "react-router-dom";
 import styles from "./Login.module.css";
 import { CircularProgress } from "@mui/material";
