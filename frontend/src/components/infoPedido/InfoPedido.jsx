@@ -1,5 +1,4 @@
-import styles from "./ItemProducto.module.css";
-
+import styles from "./InfoPedido.module.css";
 import Inventory2Icon from '@mui/icons-material/Inventory2';
 
 const ItemProducto = ({ item }) => {

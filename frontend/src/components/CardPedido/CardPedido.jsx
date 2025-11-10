@@ -83,7 +83,7 @@ const CardPedido = ({ pedido, onVerDetalle }) => {
           <div>
             <p className={styles.totalLabel}>Total</p>
             <p className={styles.totalValue}>
-              ${pedido.calcularTotal.toLocaleString("es-AR", { minimumFractionDigits: 2 })}
+              ${pedido.calcularTotal().toLocaleString("es-AR", { minimumFractionDigits: 2 })}
             </p>
           </div>
           <button

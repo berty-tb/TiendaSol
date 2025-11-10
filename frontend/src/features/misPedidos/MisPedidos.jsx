@@ -6,7 +6,7 @@ import{CircularProgress, Container, Box, Typography} from '@mui/material';
 import DetallePedido from "./DetallePedido.jsx";
 import ListaPedidos from "./ListaPedidos.jsx";
 
-const Mispedidos = () => {
+const MisPedidos = () => {
   const [vistaActual, setVistaActual] = useState('lista');
   const [pedidoSeleccionado, setPedidoSeleccionado] = useState(null);
   const [pedidos, setPedidos] = useState([]);
@@ -44,34 +44,35 @@ const Mispedidos = () => {
     <>
     <Header />
     {loading ? (
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            height: "60vh",
-          }}
-        >
+        <Box sx={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          height: "60vh",
+        }}>
           <CircularProgress />
           <Typography variant="body1" sx={{ mt: 2 }}>
             Cargando Pedidos...
           </Typography>
         </Box>
+      ) : error ? (
+        <Box sx={{ textAlign: 'center', mt: 4 }}>
+          <Typography color="error">{error}</Typography>
+        </Box>
       ) : (
-        <div className="bodyPedidos">
+        <div className={styles.bodyPedidos}>
           <Container maxWidth="lg">
-            <div className="marginContainer">
+            <div className={styles.marginContainer}>
               {vistaActual === 'lista' ? (
-                  <ListaPedidos pedidos={pedidos} onVerDetalle={verDetalle} />
-                ) : (
-                  <DetallePedido pedido={pedidoSeleccionado} onVolver={volverALista} />
-                )}
+                <ListaPedidos pedidos={pedidos} onVerDetalle={verDetalle} />
+              ) : (
+                <DetallePedido pedido={pedidoSeleccionado} onVolver={volverALista} />
+              )}
             </div>
           </Container>
         </div>
-      )
-    }
+      )}
     <Footer2/>
     </>
   );
