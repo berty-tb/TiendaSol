@@ -1,4 +1,5 @@
 import { useCart } from '../../context/CartContext';
+import { useState } from 'react';
 import {
     Dialog,
     DialogTitle,
@@ -13,12 +14,17 @@ import {
     ListItem,
     ListItemAvatar,
     Avatar,
-    Chip
+    Chip,
+    Snackbar,
+    Alert,
+    Collapse
 } from '@mui/material';
 import { Close, Add, Remove, Delete, ShoppingBag, Store, DeleteSweep } from '@mui/icons-material';
 
 export default function CartModal({ open, onClose, onCheckout }) {
     const { items, totalPrice, totalQuantity, setQuantity, removeFromCart, clearCart } = useCart();
+    const [snackbar, setSnackbar] = useState({ open: false, message: '', severity: 'success' });
+    const [deletingItemId, setDeletingItemId] = useState(null);
 
     const groupedBySeller = items.reduce((acc, item) => {
         const sellerId = item.sellerId || 'unknown';
@@ -34,6 +40,37 @@ export default function CartModal({ open, onClose, onCheckout }) {
         acc[sellerId].items.push(item);
         return acc;
     }, {});
+
+    const handleClearCart = () => {
+        if (window.confirm('¿Estás seguro de que deseas vaciar todo el carrito?')) {
+            clearCart();
+            setSnackbar({
+                open: true,
+                message: 'Carrito vaciado correctamente',
+                severity: 'info'
+            });
+        }
+    };
+
+    const handleRemoveItem = (productId, itemTitle) => {
+        if (window.confirm(`¿Eliminar "${itemTitle}" del carrito?`)) {
+            setDeletingItemId(productId);
+
+            setTimeout(() => {
+                removeFromCart(productId);
+                setDeletingItemId(null);
+                setSnackbar({
+                    open: true,
+                    message: 'Producto eliminado del carrito',
+                    severity: 'success'
+                });
+            }, 300);
+        }
+    };
+
+    const handleCloseSnackbar = () => {
+        setSnackbar({ ...snackbar, open: false });
+    };
 
     return (
         <Dialog
@@ -103,75 +140,81 @@ export default function CartModal({ open, onClose, onCheckout }) {
                                 {/* Lista de productos del vendedor */}
                                 <List sx={{ p: 0 }}>
                                     {sellerItems.map((item, index) => (
-                                        <Box key={item.productId}>
-                                            <ListItem
-                                                sx={{
-                                                    px: 0,
-                                                    py: 2,
-                                                    display: 'flex',
-                                                    gap: 2
-                                                }}
-                                            >
-                                                <ListItemAvatar>
-                                                    <Avatar
-                                                        src={item.thumbnail}
-                                                        alt={item.title}
-                                                        variant="rounded"
-                                                        sx={{ width: 80, height: 80 }}
-                                                    />
-                                                </ListItemAvatar>
+                                        <Collapse
+                                            key={item.productId}
+                                            in={deletingItemId !== item.productId}
+                                            timeout={300}
+                                        >
+                                            <Box>
+                                                <ListItem
+                                                    sx={{
+                                                        px: 0,
+                                                        py: 2,
+                                                        display: 'flex',
+                                                        gap: 2
+                                                    }}
+                                                >
+                                                    <ListItemAvatar>
+                                                        <Avatar
+                                                            src={item.thumbnail}
+                                                            alt={item.title}
+                                                            variant="rounded"
+                                                            sx={{ width: 80, height: 80 }}
+                                                        />
+                                                    </ListItemAvatar>
 
-                                                <Box sx={{ flex: 1 }}>
-                                                    <Typography variant="subtitle2" sx={{ fontWeight: 'bold', mb: 0.5 }}>
-                                                        {item.title}
-                                                    </Typography>
-                                                    <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
-                                                        ${item.price.toFixed(2)}
-                                                    </Typography>
-
-                                                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                                                        <Box sx={{
-                                                            display: 'flex',
-                                                            alignItems: 'center',
-                                                            border: '1px solid',
-                                                            borderColor: 'divider',
-                                                            borderRadius: 1
-                                                        }}>
-                                                            <IconButton
-                                                                size="small"
-                                                                onClick={() => setQuantity(item.productId, item.quantity - 1)}
-                                                                sx={{ borderRadius: 0 }}
-                                                            >
-                                                                <Remove fontSize="small" />
-                                                            </IconButton>
-                                                            <Typography sx={{ px: 2, minWidth: 30, textAlign: 'center' }}>
-                                                                {item.quantity}
-                                                            </Typography>
-                                                            <IconButton
-                                                                size="small"
-                                                                onClick={() => setQuantity(item.productId, item.quantity + 1)}
-                                                                sx={{ borderRadius: 0 }}
-                                                            >
-                                                                <Add fontSize="small" />
-                                                            </IconButton>
-                                                        </Box>
-
-                                                        <Typography variant="body2" sx={{ fontWeight: 'bold', flex: 1 }}>
-                                                            Subtotal: ${(item.price * item.quantity).toFixed(2)}
+                                                    <Box sx={{ flex: 1 }}>
+                                                        <Typography variant="subtitle2" sx={{ fontWeight: 'bold', mb: 0.5 }}>
+                                                            {item.title}
+                                                        </Typography>
+                                                        <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+                                                            ${item.price.toFixed(2)}
                                                         </Typography>
 
-                                                        <IconButton
-                                                            size="small"
-                                                            color="error"
-                                                            onClick={() => removeFromCart(item.productId)}
-                                                        >
-                                                            <Delete fontSize="small" />
-                                                        </IconButton>
+                                                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                                                            <Box sx={{
+                                                                display: 'flex',
+                                                                alignItems: 'center',
+                                                                border: '1px solid',
+                                                                borderColor: 'divider',
+                                                                borderRadius: 1
+                                                            }}>
+                                                                <IconButton
+                                                                    size="small"
+                                                                    onClick={() => setQuantity(item.productId, item.quantity - 1)}
+                                                                    sx={{ borderRadius: 0 }}
+                                                                >
+                                                                    <Remove fontSize="small" />
+                                                                </IconButton>
+                                                                <Typography sx={{ px: 2, minWidth: 30, textAlign: 'center' }}>
+                                                                    {item.quantity}
+                                                                </Typography>
+                                                                <IconButton
+                                                                    size="small"
+                                                                    onClick={() => setQuantity(item.productId, item.quantity + 1)}
+                                                                    sx={{ borderRadius: 0 }}
+                                                                >
+                                                                    <Add fontSize="small" />
+                                                                </IconButton>
+                                                            </Box>
+
+                                                            <Typography variant="body2" sx={{ fontWeight: 'bold', flex: 1 }}>
+                                                                Subtotal: ${(item.price * item.quantity).toFixed(2)}
+                                                            </Typography>
+
+                                                            <IconButton
+                                                                size="small"
+                                                                color="error"
+                                                                onClick={() => handleRemoveItem(item.productId, item.title)}
+                                                            >
+                                                                <Delete fontSize="small" />
+                                                            </IconButton>
+                                                        </Box>
                                                     </Box>
-                                                </Box>
-                                            </ListItem>
-                                            {index < sellerItems.length - 1 && <Divider />}
-                                        </Box>
+                                                </ListItem>
+                                                {index < sellerItems.length - 1 && <Divider />}
+                                            </Box>
+                                        </Collapse>
                                     ))}
                                 </List>
 
@@ -194,7 +237,7 @@ export default function CartModal({ open, onClose, onCheckout }) {
                 }}>
                     {/* Botón Vaciar Carrito */}
                     <Button
-                        onClick={clearCart}
+                        onClick={handleClearCart}
                         variant="outlined"
                         color="error"
                         startIcon={<DeleteSweep />}
@@ -248,6 +291,22 @@ export default function CartModal({ open, onClose, onCheckout }) {
                     </Box>
                 </DialogActions>
             )}
+
+            {/* Snackbar para feedback visual */}
+            <Snackbar
+                open={snackbar.open}
+                autoHideDuration={3000}
+                onClose={handleCloseSnackbar}
+                anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+            >
+                <Alert
+                    onClose={handleCloseSnackbar}
+                    severity={snackbar.severity}
+                    sx={{ width: '100%' }}
+                >
+                    {snackbar.message}
+                </Alert>
+            </Snackbar>
         </Dialog>
     );
 }
