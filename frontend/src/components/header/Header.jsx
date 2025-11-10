@@ -2,15 +2,19 @@ import styles from './Header.module.css'
 import {Person, Search, ShoppingCart} from "@mui/icons-material";
 import {Badge, IconButton, Menu, MenuItem} from "@mui/material";
 import NotificationsIcon from '@mui/icons-material/Notifications';
-import {useContext, useState} from "react";
+import {useContext, useEffect, useState} from "react";
 import {UserContext} from "../../hooks/UserContext";
 import {useNotifications} from "../../hooks/NotificationsContext";
+import {useLocation, useNavigate} from "react-router-dom";
 
 const Header = () => {
   const {user, logout} = useContext(UserContext);
   const {count} = useNotifications();
+  const navigate = useNavigate();
+  const location = useLocation();
 
   const [anchor, setAnchor] = useState(null);
+  const [searchTerm, setSearchTerm] = useState("");
 
   const handleClick = (event) => {
     setAnchor(event.currentTarget)
@@ -26,6 +30,23 @@ const Header = () => {
     }
   };
 
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    setSearchTerm(params.get('titulo') || '');
+  }, [location.search]);
+
+  const handleSearchSubmit = (event) => {
+    event.preventDefault();
+    const trimmed = searchTerm.trim();
+
+    if (trimmed) {
+      navigate(`/productos?titulo=${encodeURIComponent(trimmed)}`);
+    } else {
+      navigate('/productos');
+    }
+  };
+
+
   return (
       <header className={styles.header}>
         <div className={styles.container}>
@@ -33,14 +54,18 @@ const Header = () => {
             <span className={styles.logoText}>Tienda<b>Sol</b></span>
           </div>
 
-          <div className={styles.searchContainer}>
-            <Search className={styles.searchIcon}/>
+          <form className={styles.searchContainer} onSubmit={handleSearchSubmit} role="search">
+            <button type="submit" className={styles.searchButton} aria-label="Buscar productos">
+              <Search className={styles.searchIcon}/>
+            </button>
             <input
                 type="text"
                 className={styles.searchInput}
                 placeholder="Buscar productos..."
+                value={searchTerm}
+                onChange={(event) => setSearchTerm(event.target.value)}
             />
-          </div>
+          </form>
           <div className={styles.actions}>
             {user ? (
                 <>

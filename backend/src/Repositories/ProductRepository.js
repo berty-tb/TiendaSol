@@ -49,6 +49,7 @@ export class ProductRepository {
 
         const items = await this.model
             .find(filter, projection)
+            .populate({path: 'vendedor', select: 'nombre email _id'})
             .sort(sort)
             .skip(pagination.skip)
             .limit(pagination.limit)
