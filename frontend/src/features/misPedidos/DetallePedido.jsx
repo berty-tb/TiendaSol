@@ -80,7 +80,7 @@ const DetallePedido = ({ pedido, onVolver }) => {
           <div className={styles.totalWrapper}>
             <span className={styles.totalLabel}>Total del Pedido:</span>
             <span className={styles.totalValor}>
-              ${pedido.total.toLocaleString("es-AR", { minimumFractionDigits: 2 })}
+              ${pedido.calcularTotal().toLocaleString("es-AR", { minimumFractionDigits: 2 })}
             </span>
           </div>
         </div>

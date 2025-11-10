@@ -5,6 +5,7 @@ import {useState, useEffect} from 'react';
 import{CircularProgress, Container, Box, Typography} from '@mui/material';
 import DetallePedido from "./DetallePedido.jsx";
 import ListaPedidos from "./ListaPedidos.jsx";
+import PedidoService from "../../services/PedidoService.js";
 
 const MisPedidos = () => {
   const [vistaActual, setVistaActual] = useState('lista');
