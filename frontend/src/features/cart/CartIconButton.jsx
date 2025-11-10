@@ -39,7 +39,6 @@ export default function CartIconButton({ className }) {
             >
                 <Badge
                     badgeContent={totalQuantity}
-                    color="primary"
                     sx={{
                         '& .MuiBadge-badge': {
                             backgroundColor: 'var(--color-accent)',

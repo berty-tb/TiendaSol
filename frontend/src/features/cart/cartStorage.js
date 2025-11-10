@@ -41,3 +41,13 @@ export const loadCart = () => {
         return { items: [] };
     }
 };
+
+export const clearCartStorage = () => {
+    try {
+        localStorage.removeItem(KEY);
+        console.log('Carrito eliminado del localStorage');
+    } catch (error) {
+        console.error('❌ Error limpiando carrito:', error);
+    }
+};
+

@@ -1,6 +1,7 @@
 import {createContext, useContext, useEffect, useState} from "react";
 import UserService from "../services/UserService"
 import socket from "../services/Socket";
+import { clearCartStorage } from "../features/cart/cartStorage";
 
 export const UserContext = createContext();
 
@@ -40,6 +41,8 @@ export const UserProvider = ({children}) => {
     setToken(null);
     localStorage.removeItem("user");
     localStorage.removeItem("token");
+
+    clearCartStorage();
 
     socket.emit("logout_usuario");
   };
