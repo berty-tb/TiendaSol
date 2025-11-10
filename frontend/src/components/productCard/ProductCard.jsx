@@ -1,15 +1,52 @@
 import styles from './ProductCard.module.css'
+import { useCart } from '../../hooks/useCart';
+import { useState } from 'react';
+import { useUser } from '../../hooks/useUser';
+import { ShoppingCart } from '@mui/icons-material';
+import AuthPromptModal from '../../features/cart/AuthPromptModal';
+import { mapProductToCartItem } from '../../features/cart/cartMapper';
 
 const ProductCard = ({product}) => {
+  const { addToCart } = useCart();
+  const { user } = useUser();
+  const [openAuth, setOpenAuth] = useState(false);
+
+  const handleAddToCart = () => {
+    // Si no está logueado, mostrar modal de autenticación
+    if (!user) {
+      setOpenAuth(true);
+      return;
+    }
+
+    // Usar el mapper para convertir el producto al formato del carrito
+    const cartItem = mapProductToCartItem(product);
+    addToCart(cartItem, 1);
+  };
+
   return (
-      <div key={product.id} className={styles.card}>
-        <div className={styles.imageWrapper}>
-          <img src={product.image} alt={product.titulo} className={styles.image}/>
+      <>
+        <div key={product.id} className={styles.card}>
+          <div className={styles.imageWrapper}>
+            <img src={product.image} alt={product.titulo} className={styles.image}/>
+          </div>
+          <h3 className={styles.name}>{product.titulo}</h3>
+          <p className={styles.price}>{product.precio}</p>
+          <div className={styles.buttonGroup}>
+            <button className={styles.button}>Ver producto</button>
+            <button
+              className={styles.cartButton}
+              onClick={handleAddToCart}
+              title="Agregar al carrito"
+            >
+              <ShoppingCart />
+            </button>
+          </div>
         </div>
-        <h3 className={styles.name}>{product.titulo}</h3>
-        <p className={styles.price}>{product.precio}</p>
-        <button className={styles.button}>Ver producto</button>
-      </div>
+        <AuthPromptModal
+          open={openAuth}
+          onClose={() => setOpenAuth(false)}
+        />
+      </>
   )
 }
 
