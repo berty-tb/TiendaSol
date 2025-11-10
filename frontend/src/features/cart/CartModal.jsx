@@ -182,7 +182,13 @@ export default function CartModal({ open, onClose, onCheckout }) {
                                                                 <IconButton
                                                                     size="small"
                                                                     onClick={() => setQuantity(item.productId, item.quantity - 1)}
-                                                                    sx={{ borderRadius: 0 }}
+                                                                    disabled={item.quantity <= 1}
+                                                                    sx={{
+                                                                        borderRadius: 0,
+                                                                        '&.Mui-disabled': {
+                                                                            opacity: 0.3
+                                                                        }
+                                                                    }}
                                                                 >
                                                                     <Remove fontSize="small" />
                                                                 </IconButton>
