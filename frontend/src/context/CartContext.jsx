@@ -1,12 +1,22 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { totalQuantity, totalPrice } from '../features/cart/cartSelectors';
 import { saveCart, loadCart } from '../features/cart/cartStorage';
+import { useUser } from './UserContext';
 
 const CartContext = createContext(null);
 
 export function CartProvider({ children, persist = true }) {
     const [items, setItems] = useState([]);
     const [isInitialized, setIsInitialized] = useState(false);
+    const { user } = useUser();
+
+    // Limpiar carrito cuando el usuario cierre sesión
+    useEffect(() => {
+        if (!user && isInitialized && items.length > 0) {
+            console.log('Usuario cerró sesión, limpiando carrito...');
+            setItems([]);
+        }
+    }, [user, isInitialized, items.length]);
 
     // Rehidratar desde localStorage al iniciar
     useEffect(() => {

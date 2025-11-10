@@ -20,11 +20,19 @@ import {
     Collapse
 } from '@mui/material';
 import { Close, Add, Remove, Delete, ShoppingBag, Store, DeleteSweep } from '@mui/icons-material';
+import ConfirmDialog from '../../components/confirmDialog/ConfirmDialog';
+import { shouldShowConfirmation, setDontAskAgain } from '../../utils/confirmPreferences';
 
 export default function CartModal({ open, onClose, onCheckout }) {
     const { items, totalPrice, totalQuantity, setQuantity, removeFromCart, clearCart } = useCart();
     const [snackbar, setSnackbar] = useState({ open: false, message: '', severity: 'success' });
     const [deletingItemId, setDeletingItemId] = useState(null);
+    const [confirmDialog, setConfirmDialog] = useState({
+        open: false,
+        type: null,
+        productId: null,
+        productTitle: ''
+    });
 
     const groupedBySeller = items.reduce((acc, item) => {
         const sellerId = item.sellerId || 'unknown';
@@ -42,20 +50,29 @@ export default function CartModal({ open, onClose, onCheckout }) {
     }, {});
 
     const handleClearCart = () => {
-        if (window.confirm('¿Estás seguro de que deseas vaciar todo el carrito?')) {
+        if (!shouldShowConfirmation('clear')) {
+            // Ejecutar directamente sin confirmación
             clearCart();
             setSnackbar({
                 open: true,
-                message: 'Carrito vaciado correctamente',
+                message: '🗑Carrito vaciado correctamente',
                 severity: 'info'
             });
+            return;
         }
+
+        setConfirmDialog({
+            open: true,
+            type: 'clear',
+            productId: null,
+            productTitle: ''
+        });
     };
 
     const handleRemoveItem = (productId, itemTitle) => {
-        if (window.confirm(`¿Eliminar "${itemTitle}" del carrito?`)) {
+        if (!shouldShowConfirmation('delete')) {
+            // Ejecutar directamente sin confirmación
             setDeletingItemId(productId);
-
             setTimeout(() => {
                 removeFromCart(productId);
                 setDeletingItemId(null);
@@ -65,7 +82,42 @@ export default function CartModal({ open, onClose, onCheckout }) {
                     severity: 'success'
                 });
             }, 300);
+            return;
         }
+
+        setConfirmDialog({
+            open: true,
+            type: 'delete',
+            productId,
+            productTitle: itemTitle
+        });
+    };
+
+    const handleConfirmAction = () => {
+        if (confirmDialog.type === 'clear') {
+            clearCart();
+            setSnackbar({
+                open: true,
+                message: 'Carrito vaciado correctamente',
+                severity: 'info'
+            });
+        } else if (confirmDialog.type === 'delete') {
+            setDeletingItemId(confirmDialog.productId);
+
+            setTimeout(() => {
+                removeFromCart(confirmDialog.productId);
+                setDeletingItemId(null);
+                setSnackbar({
+                    open: true,
+                    message: 'Producto eliminado del carrito',
+                    severity: 'success'
+                });
+            }, 300);
+        }
+    };
+
+    const handleCloseConfirmDialog = () => {
+        setConfirmDialog({ open: false, type: null, productId: null, productTitle: '' });
     };
 
     const handleCloseSnackbar = () => {
@@ -123,17 +175,23 @@ export default function CartModal({ open, onClose, onCheckout }) {
                                     mb: 2,
                                     pb: 1,
                                     borderBottom: '2px solid',
-                                    borderColor: 'primary.main'
+                                    borderColor: 'var(--color-accent)'
                                 }}>
-                                    <Store sx={{ color: 'primary.main' }} />
+                                    <Store sx={{ color: 'var(--color-accent)', fontSize: 20 }} />
                                     <Typography variant="subtitle1" sx={{ fontWeight: 'bold', flex: 1 }}>
                                         {sellerName}
                                     </Typography>
                                     <Chip
                                         label={`${sellerItems.length} producto${sellerItems.length !== 1 ? 's' : ''}`}
                                         size="small"
-                                        color="primary"
                                         variant="outlined"
+                                        sx={{
+                                            borderColor: 'rgba(251, 146, 60, 0.4)',
+                                            color: 'rgba(249, 115, 22, 0.9)',
+                                            backgroundColor: 'rgba(255, 247, 237, 0.5)',
+                                            fontWeight: 500,
+                                            fontSize: '0.75rem'
+                                        }}
                                     />
                                 </Box>
 
@@ -313,6 +371,25 @@ export default function CartModal({ open, onClose, onCheckout }) {
                     {snackbar.message}
                 </Alert>
             </Snackbar>
+
+            {/* Modal de Confirmación */}
+            <ConfirmDialog
+                open={confirmDialog.open}
+                onClose={handleCloseConfirmDialog}
+                onConfirm={handleConfirmAction}
+                onDontAskAgain={setDontAskAgain}
+                title={
+                    confirmDialog.type === 'clear'
+                        ? '¿Vaciar carrito completo?'
+                        : `¿Eliminar "${confirmDialog.productTitle}"?`
+                }
+                message={
+                    confirmDialog.type === 'clear'
+                        ? `Se eliminarán ${totalQuantity} producto${totalQuantity !== 1 ? 's' : ''} del carrito.`
+                        : 'Este producto será removido de tu carrito de compras.'
+                }
+                variant={confirmDialog.type}
+            />
         </Dialog>
     );
 }
