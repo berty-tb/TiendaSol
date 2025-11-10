@@ -3,6 +3,7 @@ import { useCart } from '../../context/CartContext';
 import { useState } from 'react';
 import { useUser } from '../../context/UserContext';
 import { ShoppingCart } from '@mui/icons-material';
+import { Snackbar, Alert } from '@mui/material';
 import AuthPromptModal from '../../features/cart/AuthPromptModal';
 import { mapProductToCartItem } from '../../features/cart/cartMapper';
 
@@ -10,6 +11,7 @@ const ProductCard = ({product}) => {
   const { addToCart } = useCart();
   const { user } = useUser();
   const [openAuth, setOpenAuth] = useState(false);
+  const [showSnackbar, setShowSnackbar] = useState(false);
 
   const handleAddToCart = () => {
     // Si no está logueado, mostrar modal de autenticación
@@ -21,6 +23,13 @@ const ProductCard = ({product}) => {
     // Usar el mapper para convertir el producto al formato del carrito
     const cartItem = mapProductToCartItem(product);
     addToCart(cartItem, 1);
+
+    // Mostrar feedback visual
+    setShowSnackbar(true);
+  };
+
+  const handleCloseSnackbar = () => {
+    setShowSnackbar(false);
   };
 
   return (
@@ -46,6 +55,22 @@ const ProductCard = ({product}) => {
           open={openAuth}
           onClose={() => setOpenAuth(false)}
         />
+
+        {/* Snackbar para feedback al agregar */}
+        <Snackbar
+          open={showSnackbar}
+          autoHideDuration={2000}
+          onClose={handleCloseSnackbar}
+          anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+        >
+          <Alert
+            onClose={handleCloseSnackbar}
+            severity="success"
+            sx={{ width: '100%' }}
+          >
+            {product.titulo} agregado al carrito
+          </Alert>
+        </Snackbar>
       </>
   )
 }
