@@ -1,0 +1,105 @@
+@import '../../styles/variables.css';
+
+.sidebarFilters {
+    background: var(--color-primary);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--color-border);
+    border-left: none;
+    position: sticky;
+    top: 90px;
+    min-height: calc(100vh - 110px);
+    height: fit-content;
+    display: flex;
+    flex-direction: column;
+    margin-left: calc(-1 * var(--spacing-md));
+}
+
+.filtersTitle {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 2px solid var(--color-border);
+    background: linear-gradient(135deg, var(--color-gradient-start), var(--color-gradient-end));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.filterGroup {
+    margin-bottom: var(--spacing-lg);
+}
+
+.filterSubtitle {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.filterInput {
+    width: 100%;
+}
+
+.priceRange {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.priceInput {
+    flex: 1;
+}
+
+.priceSeparator {
+    color: var(--color-text-muted);
+    font-weight: var(--font-weight-bold);
+}
+
+.filterActions {
+    margin-top: var(--spacing-xl);
+    padding-top: var(--spacing-lg);
+    border-top: 1px solid var(--color-border);
+}
+
+.applyButton,
+.clearButton {
+    border-radius: var(--radius-md) !important;
+    text-transform: none !important;
+    font-size: var(--font-size-md) !important;
+}
+
+@media (max-width: 1024px) {
+    .sidebarFilters {
+        position: static;
+        margin-bottom: var(--spacing-lg);
+        margin-left: 0;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--color-border);
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebarFilters {
+        padding: var(--spacing-lg);
+    }
+
+    .filtersTitle {
+        font-size: var(--font-size-lg);
+    }
+
+    .priceRange {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .priceSeparator {
+        display: none;
+    }
+}
+

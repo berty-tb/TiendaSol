@@ -58,8 +58,16 @@ const ProductCard = ({product}) => {
         navigate(`/productos/${productId}`, {state: {product}});
     };
 
-    const handleAddToCart = (e) => {
+    const handleViewVendedor = (e) => {
         e.stopPropagation(); // Evitar que se active el click de la card
+        const vendedorId = product.vendedor || product._vendedor;
+        if (vendedorId) {
+            navigate(`/vendedor/${vendedorId}`);
+        }
+    };
+
+    const handleAddToCart = (e) => {
+        e.stopPropagation();
         if (!user) {
             setOpenAuth(true);
             return;
@@ -91,7 +99,9 @@ const ProductCard = ({product}) => {
                 </div>
 
                 <div className={styles.content}>
-                    <p className={styles.vendor}>{nombreVendedor}</p>
+                    <p className={styles.vendor} onClick={handleViewVendedor}>
+                        {nombreVendedor}
+                    </p>
                     <h2 className={styles.name}>{titulo}</h2>
                     <p className={styles.price}>{precioFormateado}</p>
                 </div>
