@@ -1,7 +1,7 @@
 @import '../../styles/variables.css';
 
 /* ===============================
-   PAGE CONTAINER
+   PAGE CONTAINER (SelectAddress)
    =============================== */
 .page {
     min-height: 100vh;
@@ -71,7 +71,7 @@
 }
 
 /* ===============================
-   HEADER
+   HEADER (SelectAddress)
    =============================== */
 .header {
     margin-bottom: var(--spacing-xl);
@@ -119,12 +119,12 @@
 }
 
 /* ===============================
-   ALERT
+   ALERT (SelectAddress)
    =============================== */
 .alert {
-    background: linear-gradient(135deg, 
-        rgba(234, 88, 12, 0.1), 
-        rgba(234, 88, 12, 0.05));
+    background: linear-gradient(135deg,
+    rgba(234, 88, 12, 0.1),
+    rgba(234, 88, 12, 0.05));
     color: var(--color-danger);
     padding: var(--spacing-md);
     border-radius: var(--radius-md);
@@ -155,7 +155,7 @@
 }
 
 /* ===============================
-   GRID LAYOUT
+   GRID LAYOUT (SelectAddress)
    =============================== */
 .grid {
     display: flex;
@@ -179,7 +179,7 @@
 }
 
 /* ===============================
-   SECTIONS
+   SECTIONS (SelectAddress)
    =============================== */
 .section {
     background: var(--color-overlay);
@@ -219,7 +219,7 @@
 }
 
 /* ===============================
-   LOADING & EMPTY STATES
+   LOADING & EMPTY STATES (SelectAddress)
    =============================== */
 .loadingContainer {
     display: flex;
@@ -266,7 +266,7 @@
 }
 
 /* ===============================
-   ADDRESS LIST
+   ADDRESS LIST (SelectAddress)
    =============================== */
 .itemList {
     list-style: none;
@@ -411,7 +411,7 @@
 }
 
 /* ===============================
-   FORM
+   FORM (SelectAddress)
    =============================== */
 .form {
     display: flex;
@@ -463,7 +463,7 @@
 }
 
 /* ===============================
-   BUTTONS
+   BUTTONS (SelectAddress)
    =============================== */
 .btn {
     appearance: none;
@@ -491,10 +491,10 @@
     left: -100%;
     width: 100%;
     height: 100%;
-    background: linear-gradient(90deg, 
-        transparent, 
-        rgba(255, 255, 255, 0.2), 
-        transparent);
+    background: linear-gradient(90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent);
     transition: left 0.5s ease;
 }
 
@@ -562,7 +562,7 @@
 }
 
 /* ===============================
-   MAP SECTION
+   MAP SECTION (SelectAddress)
    =============================== */
 .mapSection {
     margin-top: var(--spacing-lg);
@@ -650,7 +650,7 @@
 }
 
 /* ===============================
-   SUMMARY BOX
+   SUMMARY BOX (SelectAddress aside)
    =============================== */
 .summaryBox {
     background: var(--color-overlay);
@@ -710,10 +710,10 @@
 
 .summaryDivider {
     height: 1px;
-    background: linear-gradient(90deg, 
-        transparent, 
-        var(--color-border), 
-        transparent);
+    background: linear-gradient(90deg,
+    transparent,
+    var(--color-border),
+    transparent);
     margin: var(--spacing-sm) 0;
 }
 
@@ -740,7 +740,7 @@
 }
 
 /* ===============================
-   FOOTER ACTIONS
+   FOOTER ACTIONS (SelectAddress)
    =============================== */
 .footerActions {
     position: fixed;
@@ -764,262 +764,27 @@
 }
 
 /* ===============================
-   CONFIRMATION PAGE
-   =============================== */
-.confirmationContainer {
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.confirmation {
-    background: var(--color-overlay);
-    backdrop-filter: blur(20px);
-    border-radius: var(--radius-xl);
-    padding: var(--spacing-2xl);
-    box-shadow: var(--shadow-xl);
-    border: 1px solid rgba(255, 255, 255, 0.8);
-}
-
-.confirmationHeader {
-    text-align: center;
-    margin-bottom: var(--spacing-2xl);
-    padding-bottom: var(--spacing-xl);
-    border-bottom: 2px solid var(--color-border);
-}
-
-.successIconWrapper {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 80px;
-    height: 80px;
-    border-radius: var(--radius-full);
-    background: linear-gradient(135deg, var(--color-success), #16a34a);
-    margin-bottom: var(--spacing-lg);
-    animation: scaleIn 0.5s ease-out;
-    box-shadow: var(--shadow-colored);
-}
-
-.successIcon {
-    font-size: 48px !important;
-    color: white;
-}
-
-.confirmationTitle {
-    margin: 0 0 var(--spacing-md) 0;
-    font-size: clamp(1.75rem, 4vw, 2.5rem);
-    font-weight: var(--font-weight-bold);
-    color: var(--color-text-primary);
-    letter-spacing: -0.02em;
-}
-
-.confirmationSubtitle {
-    margin: 0;
-    color: var(--color-text-secondary);
-    font-size: 1.1rem;
-    line-height: var(--line-height-normal);
-}
-
-.ordersGrid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-    gap: var(--spacing-lg);
-    margin-bottom: var(--spacing-xl);
-}
-
-.orderCard {
-    background: var(--color-primary);
-    border-radius: var(--radius-lg);
-    padding: var(--spacing-xl);
-    box-shadow: var(--shadow-md);
-    border: 1px solid var(--color-border);
-    transition: all var(--transition-base);
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-md);
-}
-
-.orderCard:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-lg);
-    border-color: var(--color-accent);
-}
-
-.orderCardHeader {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-sm);
-    padding-bottom: var(--spacing-md);
-    border-bottom: 2px solid var(--color-border);
-    min-width: 0;
-}
-
-.orderIcon {
-    font-size: 28px !important;
-    color: var(--color-accent);
-}
-
-.orderCardTitle {
-    margin: 0;
-    font-size: 1.25rem;
-    font-weight: var(--font-weight-semibold);
-    color: var(--color-text-primary);
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-    flex: 1;
-    min-width: 0;
-}
-
-.orderCardSection {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-xs);
-}
-
-.orderCardLabel {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-xs);
-    font-size: var(--font-size-small);
-    font-weight: var(--font-weight-semibold);
-    color: var(--color-text-secondary);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin: 0;
-}
-
-.orderCardValue {
-    color: var(--color-text-primary);
-    font-size: var(--font-size-body);
-    margin: 0;
-}
-
-.orderAddress {
-    font-style: normal;
-    color: var(--color-text-primary);
-    line-height: var(--line-height-normal);
-    margin: 0;
-}
-
-.orderItemsList {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-sm);
-}
-
-.orderItem {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-sm);
-    padding: var(--spacing-sm);
-    background: var(--color-bg-light);
-    border-radius: var(--radius-sm);
-}
-
-.orderItemQuantity {
-    font-weight: var(--font-weight-semibold);
-    color: var(--color-accent);
-    min-width: 32px;
-}
-
-.orderItemName {
-    flex: 1;
-    color: var(--color-text-primary);
-}
-
-.orderItemPrice {
-    font-weight: var(--font-weight-medium);
-    color: var(--color-text-primary);
-}
-
-.orderCardSummary {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-xs);
-    padding: var(--spacing-md) 0;
-    margin-top: var(--spacing-sm);
-    border-top: 1px solid var(--color-border);
-}
-
-.orderSummaryRow {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: var(--spacing-xs) 0;
-}
-
-.orderSummaryLabel {
-    font-size: var(--font-size-small);
-    color: var(--color-text-secondary);
-    font-weight: var(--font-weight-medium);
-}
-
-.orderSummaryValue {
-    font-size: var(--font-size-small);
-    color: var(--color-text-primary);
-    font-weight: var(--font-weight-medium);
-}
-
-.orderCardTotal {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: var(--spacing-md) 0;
-    margin-top: var(--spacing-sm);
-    border-top: 2px solid var(--color-border);
-}
-
-.orderTotalLabel {
-    font-size: 1rem;
-    font-weight: var(--font-weight-semibold);
-    color: var(--color-text-primary);
-}
-
-.orderTotalValue {
-    font-size: 1.5rem;
-    font-weight: var(--font-weight-bold);
-    color: var(--color-accent);
-    letter-spacing: -0.02em;
-}
-
-.confirmationActions {
-    display: flex;
-    justify-content: center;
-    margin-top: var(--spacing-xl);
-    padding-top: var(--spacing-xl);
-    border-top: 2px solid var(--color-border);
-}
-
-.confirmationActions .btn {
-    min-width: 200px;
-}
-
-/* ===============================
-   RESPONSIVE
+   RESPONSIVE (SelectAddress)
    =============================== */
 @media (max-width: 900px) {
     .grid {
         flex-direction: column;
     }
-    
+
     .aside {
         width: 100%;
         order: 2;
         position: static;
     }
-    
+
     .left {
         order: 1;
     }
-    
+
     .formRow {
         grid-template-columns: 1fr;
     }
-    
+
     .ordersGrid {
         grid-template-columns: 1fr;
     }
@@ -1029,19 +794,19 @@
     .page {
         padding: var(--spacing-md);
     }
-    
+
     .header {
         padding: var(--spacing-lg);
     }
-    
+
     .section {
         padding: var(--spacing-lg);
     }
-    
+
     .summaryBox {
         padding: var(--spacing-lg);
     }
-    
+
     .footerActions {
         left: var(--spacing-md);
         right: var(--spacing-md);
@@ -1049,29 +814,29 @@
         flex-direction: column;
         width: auto;
     }
-    
+
     .footerActions .btn {
         width: 100%;
         min-width: auto;
     }
-    
+
     .confirmation {
         padding: var(--spacing-lg);
     }
-    
+
     .ordersGrid {
         grid-template-columns: 1fr;
     }
-    
+
     .mapSection {
         margin-top: var(--spacing-md);
         padding-top: var(--spacing-md);
     }
-    
+
     .mapWrapper {
         border-radius: var(--radius-md);
     }
-    
+
     .mapCoordinates {
         flex-direction: column;
         align-items: flex-start;
@@ -1080,7 +845,7 @@
 }
 
 /* ===============================
-   ACCESSIBILITY
+   ACCESSIBILITY (SelectAddress)
    =============================== */
 .btn:focus-visible {
     outline: 2px solid var(--color-accent);
@@ -1093,7 +858,7 @@
 }
 
 /* ===============================
-   REDUCED MOTION
+   REDUCED MOTION (SelectAddress)
    =============================== */
 @media (prefers-reduced-motion: reduce) {
     .page::before,
@@ -1106,7 +871,7 @@
     .btn::before {
         animation: none;
     }
-    
+
     .btn:hover:not(:disabled),
     .item:hover,
     .orderCard:hover {
