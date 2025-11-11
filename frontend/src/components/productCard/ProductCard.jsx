@@ -17,10 +17,7 @@ const ProductCard = ({product}) => {
 
     const getImageUrl = () => {
         if (!product.fotos || product.fotos.length === 0) {
-            return (
-                product.image ||
-                'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80'
-            );
+            return 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80';
         }
 
         let url = product.fotos[0];
