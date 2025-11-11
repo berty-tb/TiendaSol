@@ -1,15 +1,121 @@
+.pageContainer {
+  padding-top: 90px;
+}
+
+.productsWrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
 .productsContainer {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-items: center;
+}
+
+.filterButton {
+  position: fixed !important;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 999;
+  background-color: #ff6b35 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+}
+
+.filterButton:hover {
+  transform: scale(1.1);
+  transition: transform 0.2s;
+}
+
+/* Overlay oscuro de fondo */
+.filtersOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 998;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Panel de filtros */
+.filtersContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 2rem;
+  background-color: white;
+  border-radius: 16px;
+  max-width: 500px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  animation: slideUp 1s;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.filtersTitle {
+  margin: 0 0 1rem 0;
+  font-size: 1.5rem;
+  color: #333;
+  text-align: center;
+}
+
+.filterInput, .priceInput, .sortSelect {
+  width: 100%;
+}
+
+.buttons {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.buttons button {
+  flex: 1;
+}
+
+@media (max-width: 768px) {
+  .filtersContainer {
+    max-width: 95%;
+    padding: 1.5rem;
+  }
+  
+  .productsContainer {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     gap: 1.5rem;
-    padding: 2rem;
-    justify-items: center;
-    align-items: start;
-    margin-top: 90px
   }
   
   .productsWrapper {
-    max-width: 1200px;
-    margin: 0 auto;
+    padding: 1rem;
   }
-  
+}
+
+@media (max-width: 480px) {
+  .productsContainer {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}

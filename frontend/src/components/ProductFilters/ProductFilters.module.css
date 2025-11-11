@@ -1,0 +1,144 @@
+@import '../../styles/variables.css';
+
+/* Botón flotante */
+.filterButton {
+  position: fixed !important;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 999;
+  background-color: #ff6b35 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+}
+
+.filterButton:hover {
+  transform: scale(1.1);
+  transition: transform 0.2s;
+}
+
+/* Overlay oscuro de fondo */
+.filtersOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 998;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/*panel filtros modal*/
+.filtersContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 2rem;
+  background-color: white;
+  border-radius: 16px;
+  max-width: 500px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  animation: slideUp 0.3s;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.filtersTitle {
+  margin: 0 0 1rem 0;
+  font-size: 1.5rem;
+  color: #333;
+  text-align: center;
+}
+
+.filterInput,
+.priceInput,
+.sortSelect {
+  width: 100%;
+}
+
+.filterInput :global(.MuiOutlinedInput-root),
+.priceInput  :global(.MuiOutlinedInput-root),
+.sortSelect  :global(.MuiOutlinedInput-root) {
+  background: var(--color-primary);
+  transition: all var(--transition-base);
+}
+
+.filterInput :global(.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline),
+.priceInput  :global(.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline),
+.sortSelect  :global(.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline) {
+  border-color: var(--color-border-hover);
+}
+
+.filterInput :global(.Mui-focused .MuiOutlinedInput-notchedOutline),
+.priceInput  :global(.Mui-focused .MuiOutlinedInput-notchedOutline),
+.sortSelect  :global(.Mui-focused .MuiOutlinedInput-notchedOutline) {
+  border-color: var(--color-accent);
+  border-width: 2px;
+  transition: all var(--transition-base);
+}
+
+
+.filterInput :global(.MuiInputLabel-root),
+.priceInput  :global(.MuiInputLabel-root),
+.sortSelect  :global(.MuiInputLabel-root) {
+  color: var(--color-text-muted);
+}
+
+.filterInput :global(.Mui-focused .MuiInputLabel-root),
+.priceInput  :global(.Mui-focused .MuiInputLabel-root),
+.sortSelect  :global(.Mui-focused .MuiInputLabel-root) {
+  color: var(--color-accent);
+}
+
+
+.buttons {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.buttons button {
+  flex: 1;
+}
+
+.buttons :global(.MuiButton-contained) {
+  background: linear-gradient(135deg, var(--color-gradient-start), var(--color-gradient-end));
+  box-shadow: var(--shadow-sm);
+  text-transform: none;
+}
+
+.buttons :global(.MuiButton-contained:hover) {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.buttons :global(.MuiButton-outlined) {
+  border-color: var(--color-border);
+  text-transform: none;
+}
+
+@media (max-width: 768px) {
+  .filtersContainer {
+    max-width: 95%;
+    padding: 1.5rem;
+  }
+}
