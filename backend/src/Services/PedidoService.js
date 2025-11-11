@@ -145,9 +145,6 @@ export class PedidoService {
     return pedidoUpdated;
   }
 
-  async listPedidos() {
-    return await this.pedidoRepository.findAllWithPopulate();
-  }
 }
 
 function validarEstadoPedido(estado, idPedido) {

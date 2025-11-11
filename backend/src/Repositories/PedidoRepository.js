@@ -28,6 +28,7 @@ export class PedidoRepository {
         .populate('items.producto');
   }
 
+
   async update(id, cambios) {
     return PedidoModel.findByIdAndUpdate(
         id,

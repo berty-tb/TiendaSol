@@ -35,9 +35,10 @@ export class PedidosController {
     }
   }
 
-  async listarPedidos(req, res) {
+  async getPedidosUsuario(req, res) {
     try {
-      const pedidos = await this.pedidoService.listPedidos();
+      const userId = req.user.id;
+      const pedidos = await this.pedidoService.listarPedidosDeUnUsuario(userId);
       const pedidosDTO = pedidos.map(PedidoREST);
       return res.status(200).json(pedidosDTO);
     } catch (err) {
