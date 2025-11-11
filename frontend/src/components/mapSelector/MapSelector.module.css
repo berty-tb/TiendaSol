@@ -1,0 +1,56 @@
+.container {
+    position: relative;
+    width: 100%;
+    font-family: var(--font-family-base, 'Poppins', system-ui, sans-serif);
+    --map-control-gap: 8px;
+  }
+  
+  .controls {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--map-control-gap);
+    z-index: 1100;
+    pointer-events: none;
+  }
+  
+  .controls > button {
+    pointer-events: auto;
+    border: 0;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    transition: transform 120ms ease, background 120ms ease;
+  }
+  
+  .geoBtn {
+    background: linear-gradient(90deg, var(--color-gradient-start, #f97316), var(--color-gradient-end, #fb923c));
+    color: white;
+    min-width: 140px;
+  }
+  
+  .geoBtn:hover:not([disabled]) {
+    transform: translateY(-2px);
+  }
+  
+  .clearBtn {
+    background: white;
+    color: var(--color-text-primary, #1c1917);
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+  
+  @media (max-width: 640px) {
+    .controls {
+      top: 8px;
+      right: 8px;
+      gap: 6px;
+    }
+    .geoBtn {
+      min-width: 120px;
+      padding: 8px 10px;
+    }
+  }
