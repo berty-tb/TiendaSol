@@ -1,79 +1,134 @@
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import Header from "../../components/header/Header";
-import ProductFilters from "../../components/ProductFilters/ProductFilters";
-import {Box, CircularProgress, Typography} from "@mui/material";
+import {Box, Typography} from "@mui/material";
 import ProductCard from '../../components/productCard/ProductCard';
+import VendedorFilters from '../../components/vendedorFilters/VendedorFilters';
+import Pagination from '../../components/pagination/Pagination';
+import ProductService from '../../services/ProductService';
 import styles from "./Products.module.css";
 import Footer from "../../components/footer/Footer";
-import {useProducts} from "../../hooks/useProducts";
 
 const Products = () => {
-  const [showFilters, setShowFilters] = useState(false);
+  const [productos, setProductos] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [currentFilters, setCurrentFilters] = useState({sort: 'price_asc'});
 
-  const {productos, loading, error, setSearchParams} = useProducts();
+  // Estados de paginado
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const [pageSize] = useState(12); // 12 productos por página
+
+  useEffect(() => {
+    const fetchProductos = async () => {
+      setLoading(true);
+      try {
+        const filters = {
+          page: currentPage,
+          size: pageSize,
+          ...currentFilters
+        };
+
+        const data = await ProductService.getAllWithFilters(filters);
+        const productosArray = Array.isArray(data) ? data : data.items || [];
+
+        setProductos(productosArray);
+
+        // Actualizar info de paginado si viene del backend
+        if (data.totalPages) {
+          setTotalPages(data.totalPages);
+        } else if (!Array.isArray(data)) {
+          setTotalPages(1);
+        }
+
+        setError('');
+      } catch (err) {
+        console.error('Error al cargar productos:', err);
+        setError('Error al cargar los productos');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProductos();
+  }, [currentFilters, currentPage, pageSize]);
 
   const handleFilterChange = (filters) => {
-    const params = new URLSearchParams();
-
-    if (filters.titulo) params.set('titulo', filters.titulo);
-    if (filters.descripcion) params.set('descripcion', filters.descripcion);
-    if (filters.categoria) params.set('categoria', filters.categoria);
-    if (filters.minPrice) params.set('minPrice', filters.minPrice);
-    if (filters.maxPrice) params.set('maxPrice', filters.maxPrice);
-    if (filters.sort) params.set('sort', filters.sort);
-
-    setSearchParams(params);
-    setShowFilters(false);
+    setCurrentFilters(filters);
+    setCurrentPage(1); // Resetear a la primera página cuando cambian los filtros
   };
 
-  return (
+  const handlePageChange = (page) => {
+    setCurrentPage(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' }); // Scroll suave al top
+  };
+
+  if (loading) {
+    return (
       <>
-        <Header/>
+        <Header />
+        <div className={styles.container}>
+          <p className={styles.loading}>Cargando productos...</p>
+        </div>
+        <Footer />
+      </>
+    );
+  }
 
-        <div className={styles.pageContainer}>
-          <ProductFilters
-              onFilterChange={handleFilterChange}
-              isOpen={showFilters}
-              onToggle={() => setShowFilters(!showFilters)}
-          />
+  if (error) {
+    return (
+      <>
+        <Header />
+        <div className={styles.container}>
+          <Box sx={{textAlign: 'center', mt: 4}}>
+            <Typography color="error">{error}</Typography>
+          </Box>
+        </div>
+        <Footer />
+      </>
+    );
+  }
 
-          {loading ? (
-              <Box
-                  sx={{
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    height: "60vh",
-                  }}
-              >
-                <CircularProgress/>
-                <Typography variant="body1" sx={{mt: 2}}>
-                  Cargando productos...
-                </Typography>
-              </Box>
-          ) : error ? (
-              <Box sx={{textAlign: "center", mt: 4}}>
-                <Typography color="error">{error}</Typography>
-              </Box>
-          ) : productos.length === 0 ? (
-              <Box sx={{textAlign: "center", mt: 70}}>
+  return (
+    <>
+      <Header />
+
+      <div className={styles.container}>
+        <div className={styles.contentGrid}>
+          {/* Columna 1: Filtros (Izquierda) */}
+          <div className={styles.filtersColumn}>
+            <VendedorFilters onFilterChange={handleFilterChange} />
+          </div>
+
+          {/* Columna 2: Productos (Centro) */}
+          <div className={styles.productsColumn}>
+            {productos.length === 0 ? (
+              <Box sx={{textAlign: 'center', mt: 4}}>
                 <Typography variant="h6" color="text.secondary">
                   No se encontraron productos con los filtros aplicados
                 </Typography>
               </Box>
-          ) : (
-              <div className={styles.productsWrapper}>
-                <div className={styles.productsContainer}>
-                  {productos.map((p) => (
-                      <ProductCard key={p.id || p._id} product={p}/>
-                  ))}
-                </div>
+            ) : (
+              <div className={styles.productosGrid}>
+                {productos.map((producto) => (
+                  <ProductCard key={producto.id || producto._id} product={producto} />
+                ))}
               </div>
-          )}
+            )}
+          </div>
         </div>
-        <Footer/>
-      </>
+
+        {/* Paginación - Abajo de todo */}
+        {productos.length > 0 && (
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={handlePageChange}
+          />
+        )}
+      </div>
+      <Footer />
+    </>
   );
 };
 

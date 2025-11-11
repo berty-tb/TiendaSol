@@ -126,26 +126,22 @@
 .actionsGroup {
     display: flex;
     align-items: center;
-    gap: var(--spacing-xs);
-    padding: var(--spacing-xs);
-    background: var(--color-bg-light);
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--color-border);
+    gap: var(--spacing-md);
 }
 
 .actionsGroup button {
     transition: all var(--transition-base);
     position: relative;
+    background: transparent;
 }
 
 .actionsGroup button:hover {
-    transform: translateY(-2px);
-    background-color: var(--color-accent-light) !important;
+    transform: scale(1.1);
     color: var(--color-accent) !important;
 }
 
 .actionsGroup button:active {
-    transform: translateY(0);
+    transform: scale(0.95);
 }
 
 .actions a {
@@ -215,20 +211,16 @@
 .userMenu {
     display: flex;
     align-items: center;
-    gap: var(--spacing-sm);
-    padding: var(--spacing-xs);
-    background: var(--color-bg-light);
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--color-border);
+    gap: var(--spacing-md);
 }
 
 .userMenu button {
     transition: all var(--transition-base);
+    background: transparent !important;
 }
 
 .userMenu button:hover {
-    transform: translateY(-2px);
-    background-color: var(--color-accent-light) !important;
+    transform: scale(1.1);
     color: var(--color-accent) !important;
 }
 

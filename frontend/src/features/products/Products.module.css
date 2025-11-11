@@ -1,121 +1,77 @@
-.pageContainer {
-  padding-top: 90px;
+@import '../../styles/variables.css';
+
+.container {
+    min-height: 80vh;
+    padding-top: 90px;
 }
 
-.productsWrapper {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 1rem;
+.loading {
+    text-align: center;
+    padding: var(--spacing-2xl);
+    color: var(--color-text-secondary);
+    font-size: 1rem;
+    margin-top: 90px;
 }
 
-.productsContainer {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-  justify-items: center;
+/* Grid de 2 columnas: Filtros | Productos */
+.contentGrid {
+    max-width: 100%;
+    margin: 0;
+    padding: var(--spacing-xl) var(--spacing-md);
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: var(--spacing-xl);
+    align-items: start;
 }
 
-.filterButton {
-  position: fixed !important;
-  bottom: 2rem;
-  right: 2rem;
-  z-index: 999;
-  background-color: #ff6b35 !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+.filtersColumn {
+    /* Columna izquierda: Filtros */
 }
 
-.filterButton:hover {
-  transform: scale(1.1);
-  transition: transform 0.2s;
+.productsColumn {
+    /* Columna centro: Productos */
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
 }
 
-/* Overlay oscuro de fondo */
-.filtersOverlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.5);
-  z-index: 998;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  animation: fadeIn 0.3s;
+.productosGrid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: flex-start;
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+@media (max-width: 1200px) {
+    .contentGrid {
+        grid-template-columns: 280px 1fr;
+        gap: var(--spacing-lg);
+    }
 }
 
-/* Panel de filtros */
-.filtersContainer {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  padding: 2rem;
-  background-color: white;
-  border-radius: 16px;
-  max-width: 500px;
-  width: 90%;
-  max-height: 80vh;
-  overflow-y: auto;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-  animation: slideUp 1s;
-}
+@media (max-width: 1024px) {
+    .contentGrid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-lg);
+    }
 
-@keyframes slideUp {
-  from {
-    transform: translateY(50px);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-.filtersTitle {
-  margin: 0 0 1rem 0;
-  font-size: 1.5rem;
-  color: #333;
-  text-align: center;
-}
-
-.filterInput, .priceInput, .sortSelect {
-  width: 100%;
-}
-
-.buttons {
-  display: flex;
-  gap: 0.5rem;
-  margin-top: 1rem;
-}
-
-.buttons button {
-  flex: 1;
+    .productsColumn {
+        max-width: 100%;
+    }
 }
 
 @media (max-width: 768px) {
-  .filtersContainer {
-    max-width: 95%;
-    padding: 1.5rem;
-  }
-  
-  .productsContainer {
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 1.5rem;
-  }
-  
-  .productsWrapper {
-    padding: 1rem;
-  }
+    .contentGrid {
+        padding: var(--spacing-md);
+    }
+
+    .productosGrid {
+        gap: 1rem;
+    }
 }
 
 @media (max-width: 480px) {
-  .productsContainer {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
+    .productosGrid {
+        justify-content: flex-start;
+    }
 }
