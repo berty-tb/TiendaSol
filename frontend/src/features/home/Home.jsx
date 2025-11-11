@@ -1,6 +1,6 @@
 import Header from "../../components/header/Header";
 import Hero from "../../components/hero/Hero";
-import ProductCard from "../../components/productCard/ProductCard";
+import ProductCard from '../../components/productCard/ProductCard';
 import Footer from "../../components/footer/Footer";
 import Categories from "../../components/categories/Categories";
 import Benefits from "../../components/benefits/Benefits";
