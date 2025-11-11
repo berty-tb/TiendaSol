@@ -20,10 +20,18 @@ export class PedidoService {
   }
 
   async createPedido(pedidoData) {
-    const session = await mongoose.startSession();
-    session.startTransaction();
+    const externalSession = pedidoData?.session;
+    let session = externalSession;
+    let startedHere = false;
+    let committed = false;
 
     try {
+      if (!session) {
+        session = await mongoose.startSession();
+        session.startTransaction();
+        startedHere = true;
+      }
+
       await this.userRepository.getById(pedidoData.comprador);
       await this.direccionRepository.findById(pedidoData.direccionEntrega);
 
@@ -41,16 +49,48 @@ export class PedidoService {
 
       const pedidoGuardado = await this.pedidoRepository.save(pedido, {session});
 
-      await session.commitTransaction();
-      await session.endSession();
+      if (startedHere) {
+        await session.commitTransaction();
+        committed = true;
+        await session.endSession();
+      }
 
-      await this.notificationService.notificar(pedidoGuardado, "Nuevo pedido creado")
+      let pedidoPopulado = null;
+      try {
+        if (externalSession) {
+          pedidoPopulado = await this.pedidoRepository.findByIdWithPopulate(pedidoGuardado._id ?? pedidoGuardado.id, {session: externalSession});
+        } else {
+          pedidoPopulado = await this.pedidoRepository.findByIdWithPopulate(pedidoGuardado._id ?? pedidoGuardado.id);
+        }
+      } catch (popErr) {
+        console.error("No fue posible popular el pedido tras guardarlo:", popErr);
+        pedidoPopulado = pedidoGuardado;
+      }
 
-      return pedidoGuardado;
+      try {
+        await this.notificationService.notificar(pedidoPopulado, "Nuevo pedido creado");
+      } catch (notifErr) {
+        console.error("Notification failed after creating pedido:", notifErr);
+      }
+
+      return pedidoPopulado;
 
     } catch (err) {
-      await session.abortTransaction();
-      await session.endSession();
+      if (startedHere && !committed) {
+        try {
+          await session.abortTransaction();
+        } catch (abortErr) {
+          console.error("Failed to abort transaction:", abortErr);
+        }
+      }
+
+      if (startedHere) {
+        try {
+          await session.endSession();
+        } catch (endErr) {
+        }
+      }
+
       throw err;
     }
   }

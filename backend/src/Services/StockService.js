@@ -10,9 +10,7 @@ export class StockService {
     const itemsPedido = [];
 
     for (const i of items) {
-      const producto = await this.productRepository.findOneAndUpdate(
-          await this.actualizarStock(i.producto, i.cantidad, session)
-      );
+      const producto = await this.actualizarStock(i.producto, i.cantidad, session);
 
       if (!producto) {
         throw new StockInsuficienteError(i.producto);
@@ -44,5 +42,6 @@ export class StockService {
     if (!productoActualizado) {
       throw new StockInsuficienteError(product);
     }
+    return productoActualizado;
   }
 }

@@ -29,4 +29,9 @@ export class DireccionService {
   async listDirecciones() {
     return await this.direccionRepository.findAll()
   }
+
+  async listDireccionesDeUnUsuario(userId) {
+    await this.userRepository.getById(userId);
+    return await this.direccionRepository.findByUserId(userId);
+  }
 }

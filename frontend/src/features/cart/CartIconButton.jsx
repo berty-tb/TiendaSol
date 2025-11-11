@@ -5,12 +5,14 @@ import { useCart } from '../../context/CartContext';
 import { useUser } from '../../context/UserContext';
 import CartModal from './CartModal';
 import AuthPromptModal from './AuthPromptModal';
+import {useNavigate} from "react-router-dom";
 
 export default function CartIconButton({ className }) {
     const { totalQuantity } = useCart();
     const { user } = useUser();
     const [openCart, setOpenCart] = useState(false);
     const [openAuth, setOpenAuth] = useState(false);
+    const navigate = useNavigate();
 
     const handleOpen = () => {
         // Si no está logueado, mostrar modal de autenticación
@@ -25,9 +27,8 @@ export default function CartIconButton({ className }) {
     const handleCloseAuth = () => setOpenAuth(false);
 
     const handleCheckout = () => {
-        // TODO: Implementar lógica de checkout
-        console.log('Ir a checkout');
-        handleCloseCart();
+      setOpenCart(false);
+      navigate('/checkout/direcciones');
     };
 
     return (
