@@ -16,6 +16,8 @@ import HomeIcon from "@mui/icons-material/Home";
 import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
 import LocalShippingIcon from "@mui/icons-material/LocalShipping";
 import ReceiptIcon from "@mui/icons-material/Receipt";
+import PlaceIcon from "@mui/icons-material/Place";
+import MapSelector from "../../components/mapSelector/MapSelector";
 
 /**
  * SelectAddress
@@ -27,6 +29,7 @@ export default function SelectAddress() {
   const navigate = useNavigate();
   const { user } = useUser();
   const userId = user?._id || user?.id;
+  const DEFAULT_COORDINATES = [-34.6037, -58.3816];
 
   const { items: cartItems, totalPrice, clearCart } = useCart();
 
@@ -47,9 +50,12 @@ export default function SelectAddress() {
     ciudad: "",
     provincia: "",
     pais: "",
-    lat: null,
-    lon: null,
+    lat: DEFAULT_COORDINATES[0],
+    lon: DEFAULT_COORDINATES[1],
   });
+  
+  const [mapPosition, setMapPosition] = useState(null);
+  const [mapKey, setMapKey] = useState(0);
 
   useEffect(() => {
     if (!userId) {
@@ -81,6 +87,16 @@ export default function SelectAddress() {
     setForm((s) => ({ ...s, [name]: value }));
   }
 
+  function handleMapChange(coordinates) {
+    if (coordinates) {
+      setForm((s) => ({ ...s, lat: coordinates.lat, lon: coordinates.lng }));
+      setMapPosition([coordinates.lat, coordinates.lng]);
+    } else {
+      setForm((s) => ({ ...s, lat: null, lon: null }));
+      setMapPosition(null);
+    }
+  }
+
   async function handleCreateAddress(e) {
     e.preventDefault();
     setError(null);
@@ -103,6 +119,8 @@ export default function SelectAddress() {
         lat: null,
         lon: null,
       });
+      setMapPosition(null);
+      setMapKey((prev) => prev + 1);
     } catch (err) {
       console.error("SelectAddress.handleCreateAddress:", err);
       const msg = err?.response?.data?.error || err?.response?.data?.mensaje || "Error creando dirección";
@@ -420,6 +438,34 @@ export default function SelectAddress() {
                         className={styles.input}
                       />
                     </div>
+                  </div>
+
+                  <div className={styles.mapSection}>
+                    <div className={styles.mapSectionHeader}>
+                      <PlaceIcon className={styles.mapSectionIcon} />
+                      <label className={styles.mapSectionLabel}>
+                        Seleccionar ubicación en el mapa
+                      </label>
+                    </div>
+                    <p className={styles.mapSectionDescription}>
+                      Hacé clic en el mapa o usá tu ubicación para marcar dónde se encuentra esta dirección.
+                    </p>
+                    <div className={styles.mapWrapper}>
+                      <MapSelector
+                        key={mapKey}
+                        initialPosition={mapPosition}
+                        onChange={handleMapChange}
+                        className={styles.mapSelector}
+                      />
+                    </div>
+                    {form.lat && form.lon && (
+                      <div className={styles.mapCoordinates}>
+                        <span className={styles.coordinatesLabel}>Coordenadas:</span>
+                        <span className={styles.coordinatesValue}>
+                          Lat: {form.lat.toFixed(6)}, Lon: {form.lon.toFixed(6)}
+                        </span>
+                      </div>
+                    )}
                   </div>
 
                   <div className={styles.actionsRow}>

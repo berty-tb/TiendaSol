@@ -563,6 +563,94 @@
 }
 
 /* ===============================
+   MAP SECTION
+   =============================== */
+.mapSection {
+    margin-top: var(--spacing-lg);
+    padding-top: var(--spacing-lg);
+    border-top: 2px solid var(--color-border);
+}
+
+.mapSectionHeader {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-sm);
+}
+
+.mapSectionIcon {
+    font-size: 24px !important;
+    color: var(--color-accent);
+}
+
+.mapSectionLabel {
+    font-size: 1rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    cursor: default;
+}
+
+.mapSectionOptional {
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-regular);
+    color: var(--color-text-muted);
+    font-style: italic;
+}
+
+.mapSectionDescription {
+    margin: 0 0 var(--spacing-md) 0;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-normal);
+}
+
+.mapWrapper {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    border: 2px solid var(--color-border);
+    transition: all var(--transition-base);
+    margin-bottom: var(--spacing-md);
+}
+
+.mapWrapper:hover {
+    border-color: var(--color-border-hover);
+    box-shadow: var(--shadow-lg);
+}
+
+.mapSelector {
+    width: 100%;
+}
+
+.mapCoordinates {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--color-accent-light);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-accent);
+    animation: slideDown 0.3s ease-out;
+}
+
+.coordinatesLabel {
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-secondary);
+}
+
+.coordinatesValue {
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-accent);
+    font-family: 'Courier New', monospace;
+}
+
+/* ===============================
    SUMMARY BOX
    =============================== */
 .summaryBox {
@@ -940,6 +1028,21 @@
     
     .ordersGrid {
         grid-template-columns: 1fr;
+    }
+    
+    .mapSection {
+        margin-top: var(--spacing-md);
+        padding-top: var(--spacing-md);
+    }
+    
+    .mapWrapper {
+        border-radius: var(--radius-md);
+    }
+    
+    .mapCoordinates {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-xs);
     }
 }
 
