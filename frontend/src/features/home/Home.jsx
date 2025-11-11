@@ -5,106 +5,57 @@ import Footer from "../../components/footer/Footer";
 import Categories from "../../components/categories/Categories";
 import Benefits from "../../components/benefits/Benefits";
 import Newsletter from "../../components/newsletter/Newsletter";
-import {useEffect, useRef, useState} from "react";
+import {useCallback, useEffect, useRef, useState} from "react";
 import HomeSkeleton from "../../components/homeSkeleton/HomeSkeleton";
 import styles from "./Home.module.css";
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew';
 import {motion} from "framer-motion";
-
-const products = [
-  {
-    id: 1,
-    titulo: "Auriculares inalámbricos",
-    precio: "$39.990",
-    fotos: ["https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&fit=crop&w=600&q=80"],
-    vendedor: "vendor_1",
-    nombreVendedor: "TechStore"
-  },
-  {
-    id: 2,
-    titulo: "Reloj Smart",
-    precio: "$54.990",
-    fotos: ["https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&fit=crop&w=600&q=80"],
-    vendedor: "vendor_1",
-    nombreVendedor: "TechStore"
-  },
-  {
-    id: 3,
-    titulo: "Zapatillas Urban",
-    precio: "$47.500",
-    fotos: ["https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=600&q=80"],
-    vendedor: "vendor_2",
-    nombreVendedor: "SportZone"
-  },
-  {
-    id: 4,
-    titulo: "Mochila Casual",
-    precio: "$29.900",
-    fotos: ["https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=600&q=80"],
-    vendedor: "vendor_3",
-    nombreVendedor: "UrbanStyle"
-  },
-  {
-    id: 5,
-    titulo: "Auriculares inalámbricos",
-    precio: "$39.990",
-    fotos: ["https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&fit=crop&w=600&q=80"],
-    vendedor: "vendor_1",
-    nombreVendedor: "TechStore"
-  },
-  {
-    id: 6,
-    titulo: "Reloj Smart",
-    precio: "$54.990",
-    fotos: ["https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&fit=crop&w=600&q=80"],
-    vendedor: "vendor_2",
-    nombreVendedor: "SportZone"
-  },
-  {
-    id: 7,
-    titulo: "Zapatillas Urban",
-    precio: "$47.500",
-    fotos: ["https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=600&q=80"],
-    vendedor: "vendor_2",
-    nombreVendedor: "SportZone"
-  },
-  {
-    id: 8,
-    titulo: "Mochila Casual",
-    precio: "$29.900",
-    fotos: ["https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=600&q=80"],
-    vendedor: "vendor_3",
-    nombreVendedor: "UrbanStyle"
-  }
-]
+import {products} from "../../constants/ProductosMock";
 
 const Home = () => {
+  const [heroLoaded, setHeroLoaded] = useState(false);
+  const [productsLoaded, setProductsLoaded] = useState(false); // boolean, no array
   const [loading, setLoading] = useState(true);
   const scrollRef = useRef(null);
-  const cardWidth = 250;
+  const cardWidth = 300;
   const itemsPerScroll = 5;
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 1000);
-
-    return () => clearTimeout(timer);
+  const handleHeroImageLoad = useCallback(() => {
+    setHeroLoaded(true);
   }, []);
 
-  if (loading) {
-    return <HomeSkeleton/>;
-  }
+  useEffect(() => {
+    const imagePromises = products.flatMap(p =>
+        p.fotos.map(
+            (src) =>
+                new Promise((resolve) => {
+                  const img = new Image();
+                  img.src = src;
+                  img.onload = resolve;
+                  img.onerror = resolve;
+                })
+        )
+    );
+
+    Promise.all(imagePromises).then(() => {
+      setProductsLoaded(true);
+    });
+  }, []);
+
+  useEffect(() => {
+    if (productsLoaded && heroLoaded) {
+      setLoading(false);
+    }
+  }, [productsLoaded, heroLoaded]);
 
   const scroll = (direction) => {
     const {current} = scrollRef;
-
     if (current) {
       const scrollAmount = cardWidth * itemsPerScroll;
       current.scrollBy({
         left: direction === "left" ? -scrollAmount : scrollAmount,
-        behavior: "smooth"
+        behavior: "smooth",
       });
     }
   };
@@ -112,7 +63,9 @@ const Home = () => {
   return (
       <>
         <Header/>
-        <Hero/>
+        <Hero onHeroImageLoad={handleHeroImageLoad}/>
+
+        {loading && <HomeSkeleton/>}
 
         <Categories/>
 

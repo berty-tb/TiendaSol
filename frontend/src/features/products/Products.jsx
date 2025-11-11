@@ -1,55 +1,16 @@
-import {useEffect, useState} from "react";
-import {useSearchParams} from "react-router-dom";
+import {useState} from "react";
 import Header from "../../components/header/Header";
-import ProductService from "../../services/ProductService";
 import ProductFilters from "../../components/ProductFilters/ProductFilters";
 import {Box, CircularProgress, Typography} from "@mui/material";
 import ProductCard from '../../components/productCard/ProductCard';
 import styles from "./Products.module.css";
 import Footer from "../../components/footer/Footer";
+import {useProducts} from "../../hooks/useProducts";
 
 const Products = () => {
-  const [productos, setProductos] = useState([]);
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(true);
   const [showFilters, setShowFilters] = useState(false);
-  const [searchParams, setSearchParams] = useSearchParams();
 
-  useEffect(() => {
-    const fetchProductos = async () => {
-      setLoading(true);
-      try {
-        const filters = {
-          titulo: searchParams.get('titulo') || '',
-          descripcion: searchParams.get('descripcion') || '',
-          categoria: searchParams.get('categoria') || '',
-          minPrice: searchParams.get('minPrice') || '',
-          maxPrice: searchParams.get('maxPrice') || '',
-          sort: searchParams.get('sort') || 'price_asc'
-        };
-
-        const data = await ProductService.getAllWithFilters(filters);
-
-        console.log('Respuesta del backend:', data); // DEBUG
-
-        const productosArray = Array.isArray(data) ? data : data.items || [];
-
-        console.log('Array de productos:', productosArray); // DEBUG
-
-        setProductos(productosArray);
-        setError("");
-      } catch (err) {
-        setError(
-            err.response?.data?.message ||
-            "Error al intentar obtener los productos"
-        );
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchProductos();
-  }, [searchParams]);
+  const {productos, loading, error, setSearchParams} = useProducts();
 
   const handleFilterChange = (filters) => {
     const params = new URLSearchParams();
@@ -62,7 +23,7 @@ const Products = () => {
     if (filters.sort) params.set('sort', filters.sort);
 
     setSearchParams(params);
-    setShowFilters(false); // Cerrar filtros al aplicar
+    setShowFilters(false);
   };
 
   return (

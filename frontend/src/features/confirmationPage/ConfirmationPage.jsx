@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { useLocation, useSearchParams, useNavigate } from "react-router-dom";
+import React, {useEffect, useState} from "react";
+import {useLocation, useNavigate, useSearchParams} from "react-router-dom";
 import api from "../../services/axios";
 import OrderConfirmation from "../../components/orderConfirmation/OrderConfirmation";
 import styles from "./ConfirmationPage.module.css";
@@ -8,6 +8,7 @@ export default function ConfirmationPage() {
   const location = useLocation();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
+
 
   const statePedidos = location?.state?.pedidos ?? null;
   const [orders, setOrders] = useState(statePedidos);
@@ -43,11 +44,10 @@ export default function ConfirmationPage() {
       }
     })();
   }, [orders, searchParams]);
-
   if (loading) {
     return (
         <main className={styles.page}>
-          <div style={{ padding: 32, textAlign: "center" }}>Cargando confirmación…</div>
+          <div style={{padding: 32, textAlign: "center"}}>Cargando confirmación…</div>
         </main>
     );
   }
@@ -55,7 +55,7 @@ export default function ConfirmationPage() {
   if (error) {
     return (
         <main className={styles.page}>
-          <div style={{ padding: 32, textAlign: "center" }}>
+          <div style={{padding: 32, textAlign: "center"}}>
             <p>{error}</p>
             <button className={`${styles.btn} ${styles.btnPrimary}`} onClick={() => navigate("/")}>
               Volver al inicio
@@ -68,7 +68,7 @@ export default function ConfirmationPage() {
   if (!orders || orders.length === 0) {
     return (
         <main className={styles.page}>
-          <div style={{ padding: 32, textAlign: "center" }}>
+          <div style={{padding: 32, textAlign: "center"}}>
             <p>No se encontraron pedidos.</p>
             <button className={`${styles.btn} ${styles.btnPrimary}`} onClick={() => navigate("/")}>
               Volver al inicio
@@ -78,5 +78,5 @@ export default function ConfirmationPage() {
     );
   }
 
-  return <OrderConfirmation orders={orders} onDone={() => navigate("/")} />;
+  return <OrderConfirmation orders={orders} onDone={() => navigate("/")}/>;
 }

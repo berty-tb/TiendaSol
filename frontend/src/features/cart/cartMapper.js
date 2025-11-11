@@ -3,8 +3,8 @@ function parsePrice(price) {
   if (!price) return 0;
 
   const cleaned = String(price)
-    .replace(/[$\s]/g, '')  // Elimina $ y espacios
-    .replace(/\./g, '');     // Elimina puntos (separadores de miles)
+      .replace(/[$\s]/g, '')  // Elimina $ y espacios
+      .replace(/\./g, '');     // Elimina puntos (separadores de miles)
 
   return parseFloat(cleaned) || 0;
 }

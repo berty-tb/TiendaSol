@@ -7,140 +7,146 @@ import {Alert, Snackbar} from '@mui/material';
 import AuthPromptModal from '../../features/cart/AuthPromptModal';
 import {mapProductToCartItem} from '../../features/cart/cartMapper';
 import {useNavigate} from 'react-router-dom';
+import NoPhotographyIcon from '@mui/icons-material/NoPhotography';
 
 const ProductCard = ({product}) => {
-    const {addToCart} = useCart();
-    const {user} = useUser();
-    const [openAuth, setOpenAuth] = useState(false);
-    const [showSnackbar, setShowSnackbar] = useState(false);
-    const navigate = useNavigate();
+  const {addToCart} = useCart();
+  const {user} = useUser();
+  const [openAuth, setOpenAuth] = useState(false);
+  const [showSnackbar, setShowSnackbar] = useState(false);
+  const navigate = useNavigate();
+  const [error, setError] = useState(false);
 
-    const getImageUrl = () => {
-        if (!product.fotos || product.fotos.length === 0) {
-            return 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80';
+  const getImageUrl = () => {
+    if (!product?.fotos || product.fotos.length === 0) {
+      return null;
+    }
+
+    let url = product.fotos[0];
+    if (url.includes('unsplash.com')) {
+      try {
+        const urlParts = url.split('/');
+        const lastPart = urlParts[urlParts.length - 1].split('?')[0];
+        if (lastPart.startsWith('photo-')) {
+          return `https://images.unsplash.com/${lastPart}?w=400&q=80`;
         }
-
-        let url = product.fotos[0];
-        if (url.includes('unsplash.com')) {
-            try {
-                const urlParts = url.split('/');
-                const photoId = urlParts[urlParts.length - 1].split('?')[0];
-                return `https://images.unsplash.com/photo-${photoId}?w=400&q=80`;
-            } catch (error) {
-                console.error('Error procesando URL de Unsplash:', error);
-                return url;
-            }
-        }
-
+        return `https://images.unsplash.com/photo-${lastPart}?w=400&q=80`;
+      } catch (error) {
+        console.error('Error procesando URL de Unsplash:', error);
         return url;
-    };
+      }
+    }
 
-    const imageSrc = getImageUrl();
+    return url;
+  };
 
-    const precioFormateado = `${product.moneda || 'Peso'} ${
-        product.precio?.toLocaleString('es-AR') || '0'
-    }`;
+  const imageSrc = getImageUrl();
 
-    const nombreVendedorRaw =
-        product?.vendedorNombre ??
-        product?.nombreVendedor ??
-        (typeof product?.vendedor === 'object' ? product.vendedor?.nombre : null);
+  const precioFormateado = `${product.moneda || 'Peso'} ${
+      product.precio?.toLocaleString('es-AR') || '0'
+  }`;
 
-    const nombreVendedor = nombreVendedorRaw
-        ? String(nombreVendedorRaw)
-        : 'Vendedor no disponible';
+  const nombreVendedorRaw =
+      product?.vendedorNombre ??
+      product?.nombreVendedor ??
+      (typeof product?.vendedor === 'object' ? product.vendedor?.nombre : null);
 
-    const titulo = product.titulo;
-    const productId = product.id || product._id;
+  const nombreVendedor = nombreVendedorRaw
+      ? String(nombreVendedorRaw)
+      : 'Vendedor no disponible';
 
-    const handleViewProduct = () => {
-        if (!productId) return;
-        navigate(`/productos/${productId}`, {state: {product}});
-    };
+  const titulo = product.titulo;
+  const productId = product.id || product._id;
 
-    const handleViewVendedor = (e) => {
-        e.stopPropagation(); // Evitar que se active el click de la card
-        const vendedorId = product.vendedor || product._vendedor;
-        if (vendedorId) {
-            navigate(`/vendedor/${vendedorId}`);
-        }
-    };
+  const handleViewProduct = () => {
+    if (!productId) return;
+    navigate(`/productos/${productId}`, {state: {product}});
+  };
 
-    const handleAddToCart = (e) => {
-        e.stopPropagation();
-        if (!user) {
-            setOpenAuth(true);
-            return;
-        }
+  const handleViewVendedor = (e) => {
+    e.stopPropagation();
+    const vendedorId = product.vendedor || product._vendedor;
+    if (vendedorId) {
+      navigate(`/vendedor/${vendedorId}`);
+    }
+  };
 
-        const cartItem = mapProductToCartItem(product);
-        addToCart(cartItem, 1);
-        setShowSnackbar(true);
-    };
+  const handleAddToCart = (e) => {
+    e.stopPropagation();
+    if (!user) {
+      setOpenAuth(true);
+      return;
+    }
 
-    const handleCloseSnackbar = () => {
-        setShowSnackbar(false);
-    };
+    const cartItem = mapProductToCartItem(product);
+    addToCart(cartItem, 1);
+    setShowSnackbar(true);
+  };
 
-    return (
-        <>
-            <div key={productId} className={styles.card} onClick={handleViewProduct}>
-                <div className={styles.imageWrapper}>
-                    <img
-                        src={imageSrc}
-                        alt={product.titulo}
-                        className={styles.image}
-                        onError={(e) => {
-                            console.log('Error cargando imagen:', imageSrc);
-                            e.target.src =
-                                'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400';
-                        }}
-                    />
-                </div>
+  const handleCloseSnackbar = () => {
+    setShowSnackbar(false);
+  };
 
-                <div className={styles.content}>
-                    <p className={styles.vendor} onClick={handleViewVendedor}>
-                        {nombreVendedor}
-                    </p>
-                    <h2 className={styles.name}>{titulo}</h2>
-                    <p className={styles.price}>{precioFormateado}</p>
-                </div>
+  return (
+      <>
+        <div key={productId} className={styles.card} onClick={handleViewProduct}>
+          <div className={styles.imageWrapper}>
+            {!error && imageSrc ? (
+                <img
+                    src={imageSrc}
+                    alt={product.titulo}
+                    className={styles.image}
+                    onError={() => setError(true)}
+                />
+            ) : (
+                <NoPhotographyIcon class={styles.noImageIcon}/>
+            )
+            }
+          </div>
 
-                <div className={styles.buttonGroup}>
-                    <button className={styles.button}>
-                        Ver producto
-                    </button>
+          <div className={styles.content}>
+            <p className={styles.vendor} onClick={handleViewVendedor}>
+              {nombreVendedor}
+            </p>
+            <h2 className={styles.name}>{titulo}</h2>
+            <p className={styles.price}>{precioFormateado}</p>
+          </div>
 
-                    <button
-                        className={styles.cartButton}
-                        onClick={handleAddToCart}
-                        title="Agregar al carrito"
-                    >
-                        <ShoppingCart/>
-                    </button>
-                </div>
-            </div>
+          <div className={styles.buttonGroup}>
+            <button className={styles.button}>
+              Ver producto
+            </button>
 
-            {/* Modal de autenticación */}
-            <AuthPromptModal open={openAuth} onClose={() => setOpenAuth(false)}/>
-
-            {/* Snackbar para feedback */}
-            <Snackbar
-                open={showSnackbar}
-                autoHideDuration={2000}
-                onClose={handleCloseSnackbar}
-                anchorOrigin={{vertical: 'bottom', horizontal: 'right'}}
+            <button
+                className={styles.cartButton}
+                onClick={handleAddToCart}
+                title="Agregar al carrito"
             >
-                <Alert
-                    onClose={handleCloseSnackbar}
-                    severity="success"
-                    sx={{width: '100%'}}
-                >
-                    {product.titulo} agregado al carrito
-                </Alert>
-            </Snackbar>
-        </>
-    );
+              <ShoppingCart/>
+            </button>
+          </div>
+        </div>
+
+        {/* Modal de autenticación */}
+        <AuthPromptModal open={openAuth} onClose={() => setOpenAuth(false)}/>
+
+        {/* Snackbar para feedback */}
+        <Snackbar
+            open={showSnackbar}
+            autoHideDuration={2000}
+            onClose={handleCloseSnackbar}
+            anchorOrigin={{vertical: 'bottom', horizontal: 'right'}}
+        >
+          <Alert
+              onClose={handleCloseSnackbar}
+              severity="success"
+              sx={{width: '100%'}}
+          >
+            {product.titulo} agregado al carrito
+          </Alert>
+        </Snackbar>
+      </>
+  );
 };
 
 export default ProductCard;
