@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useLocation, useSearchParams, useNavigate } from "react-router-dom";
 import api from "../../services/axios";
-import OrderConfirmation from "../orderConfirmation/OrderConfirmation";
+import OrderConfirmation from "../../components/orderConfirmation/OrderConfirmation";
 import styles from "../selectAddress/SelectAddress.module.css";
 
 export default function ConfirmationPage() {
