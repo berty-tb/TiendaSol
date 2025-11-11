@@ -7,6 +7,7 @@ import {useUser} from '../../context/UserContext';
 import {mapProductToCartItem} from '../cart/cartMapper';
 import AuthPromptModal from '../cart/AuthPromptModal';
 import {Alert, Snackbar} from '@mui/material';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import styles from './ProductDetail.module.css';
 import Footer from '../../components/footer/Footer';
 
@@ -22,6 +23,10 @@ const ProductDetail = () => {
   const [error, setError] = useState('');
   const [openAuth, setOpenAuth] = useState(false);
   const [showSnackbar, setShowSnackbar] = useState(false);
+
+  const handleGoBack = () => {
+    navigate('/productos');
+  };
 
   useEffect(() => {
     const productFromState = location.state?.product;
@@ -74,8 +79,17 @@ const ProductDetail = () => {
         <>
           <div className={styles.center}>
             <p>{error || 'Producto no encontrado.'}</p>
+            <div className={styles.backRow}>
+              <button
+                  type="button"
+                  className={styles.backButton}
+                  onClick={handleGoBack}
+                  aria-label="Volver al listado de productos"
+              >
+                <ArrowBackIcon/>
+              </button>
+            </div>
           </div>
-          <button onClick={() => navigate('/productos')}> Volver</button>
         </>
     );
   }
@@ -94,6 +108,16 @@ const ProductDetail = () => {
           </section>
 
           <section className={styles.info}>
+            <div className={styles.backRow}>
+              <button
+                  type="button"
+                  className={styles.backButton}
+                  onClick={handleGoBack}
+                  aria-label="Volver al listado de productos"
+              >
+                <ArrowBackIcon/>
+              </button>
+            </div>
             <p className={styles.vendor}>{product.vendedorNombre ?? 'Vendedor sin nombre'}</p>
             <h1 className={styles.title}>{product.titulo}</h1>
             <p className={styles.price}>
