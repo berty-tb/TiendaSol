@@ -17,14 +17,7 @@ export const usePedidos = () => {
           ...pedido,
           fecha: pedido.fechaCreacion ? new Date(pedido.fechaCreacion) : new Date(),
           calcularTotal: () => pedido.total || 0,
-          comprador:
-              typeof pedido.comprador === 'object'
-                  ? pedido.comprador.nombre || pedido.comprador.email || 'Usuario'
-                  : pedido.comprador,
-          direccionDeEntrega:
-              typeof pedido.direccionEntrega === 'object'
-                  ? `${pedido.direccionEntrega.calle} ${pedido.direccionEntrega.altura}, ${pedido.direccionEntrega.ciudad}`
-                  : pedido.direccionEntrega || 'No especificada',
+
           items: pedido.items?.map(item => ({
             ...item,
             producto:
@@ -37,9 +30,19 @@ export const usePedidos = () => {
         setPedidos(pedidosMapeados);
         setError(null);
       } catch (err) {
-        setError(err.response?.data?.message || 'Error al obtener los pedidos');
+        console.error('❌ ERROR al cargar pedidos:', err);
+        console.error('❌ Error completo:', {
+          message: err.message,
+          response: err.response,
+          status: err.response?.status,
+          data: err.response?.data
+        });
+
+        setError(err.response?.data?.error || err.response?.data?.message || err.message || 'Error al obtener los pedidos');
+        setPedidos([]);
       } finally {
         setLoading(false);
+        console.log('✅ Carga de pedidos finalizada');
       }
     };
 

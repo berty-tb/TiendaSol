@@ -53,6 +53,7 @@ export class PedidoRepository {
 
   async findByUser(userId) {
     return this.model.find({comprador: userId})
+        .populate('comprador')
         .populate('direccionEntrega')
         .populate({ path: 'items.producto', populate: { path: 'vendedor', select: 'nombre _id' } });
   }

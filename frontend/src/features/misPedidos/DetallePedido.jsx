@@ -56,7 +56,7 @@ const DetallePedido = ({pedido, onVolver}) => {
           <div className={styles.header}>
             <div>
               <h2 className={styles.title}>Pedido #{pedido.id}</h2>
-              <p className={styles.fecha}>{formatearFecha(pedido.fecha)}</p>
+              <p className={styles.fecha}>{formatearFecha(pedido.fechaCreacion)}</p>
             </div>
             <span className={`${styles.estadoBadge} ${getEstadoClase(pedido.estado)}`}>
             {pedido.estado}
@@ -67,8 +67,9 @@ const DetallePedido = ({pedido, onVolver}) => {
             <div>
               <h3 className={styles.subtitulo}>Información del comprador</h3>
               <div className={styles.infoText}>
-                <p><strong>Nombre:</strong> {pedido.comprador.nombre || 'No especificado'}</p>
-                <p><strong>Moneda:</strong> {pedido.moneda || 'No especificada'}</p>
+                <p><strong>Nombre:</strong> {pedido.comprador.nombre}</p>
+                <p><strong>Email:</strong> {pedido.comprador.email}</p>
+                <p><strong>Moneda:</strong> {pedido.moneda}</p>
               </div>
             </div>
 
@@ -76,7 +77,10 @@ const DetallePedido = ({pedido, onVolver}) => {
               <h3 className={styles.subtitulo}>Información de entrega</h3>
               <div className={styles.infoText}>
                 <p>
-                  <strong>Dirección:</strong> {pedido.direccionDeEntrega || pedido.direccionEntrega || 'No especificada'}
+                  <strong>Dirección:</strong>{' '}
+                  {pedido.direccionEntrega.calle} {pedido.direccionEntrega.altura}
+                  {pedido.direccionEntrega.piso && `, Piso ${pedido.direccionEntrega.piso}`}
+                  {pedido.direccionEntrega.departamento && `, Dto. ${pedido.direccionEntrega.departamento}`}
                 </p>
                 {pedido.motivoCancelacion && (
                     <p className={styles.motivoCancelacion}>

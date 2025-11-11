@@ -11,7 +11,12 @@ export const PedidoREST = (pedido) => {
 
   return {
     id: (pedido._id ?? pedido.id).toString(),
-    comprador: pedido.comprador,
+    comprador: {
+      id: pedido.comprador._id.toString(),
+      nombre: pedido.comprador.nombre,
+      email: pedido.comprador.email,
+      telefono: pedido.comprador.telefono
+    },
     vendedor,
     items: pedido.items.map(i => ({
       producto: i.producto?.titulo || i.producto?.title || i.producto?.nombre || (i.producto && i.producto._id) || i.producto,

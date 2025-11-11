@@ -1,23 +1,27 @@
 @import '../../styles/variables.css';
 
-.box-loading{
+.box-loading {
   margin: 10%;
 }
 
-.text-loading{
-  font-size: x-large;
-  color: black;
+.text-loading {
+  font-size: 1.25rem;
+  color: #1f2937;
+  font-weight: 600;
 }
 
 .bodyPedidos {
   min-height: 100vh;
-  background: #FFDBB8;
-  padding: 2rem 1.5rem;
-  padding-top: calc(80px + 2rem);
+  background: linear-gradient(135deg,
+    rgba(255, 107, 53, 0.03) 0%,
+    rgba(255, 140, 0, 0.02) 50%,
+    rgba(255, 174, 93, 0.03) 100%);
+  padding: var(--spacing-xl) var(--spacing-lg);
+  padding-top: calc(80px + var(--spacing-xl));
 }
 
 .marginContainer {
-  max-width: 72rem;
+  max-width: 1400px;
   margin-left: auto;
   margin-right: auto;
   animation: fadeIn 0.5s ease-in;
@@ -36,7 +40,11 @@
 
 @media (max-width: 768px) {
   .bodyPedidos {
-    padding: 1rem;
-    padding-top: calc(80px + 1rem);
+    padding: var(--spacing-md);
+    padding-top: calc(80px + var(--spacing-md));
+  }
+
+  .marginContainer {
+    max-width: 100%;
   }
 }

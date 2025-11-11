@@ -38,7 +38,7 @@ const CardPedido = ({ pedido, onVerDetalle }) => {
           <div>
             <h3 className={styles.cardTitle}>Pedido #{pedido.id}</h3>
             <div className={styles.cardFecha}>
-              {formatearFecha(pedido.fecha)}
+              {formatearFecha(pedido.fechaCreacion)}
             </div>
           </div>
           <span className={`${styles.estadoBadge} ${getEstadoClase(pedido.estado)}`}>
@@ -51,7 +51,11 @@ const CardPedido = ({ pedido, onVerDetalle }) => {
             <Person sx={{ color: "#FFAE5D", fontSize: 40 }} />
             <div>
               <p className={styles.itemLabel}>Comprador</p>
-              <p className={styles.itemValue}>{pedido.comprador}</p>
+              <p className={styles.itemValue}>
+                {typeof pedido.comprador === 'object' && pedido.comprador?.nombre
+                  ? pedido.comprador.nombre
+                  : pedido.comprador}
+              </p>
             </div>
           </div>
 
@@ -59,7 +63,11 @@ const CardPedido = ({ pedido, onVerDetalle }) => {
             <LocalShipping sx={{ color: "#FFAE5D", fontSize: 40 }} />
             <div>
               <p className={styles.itemLabel}>Dirección de Entrega</p>
-              <p className={styles.itemValue}>{pedido.direccionDeEntrega}</p>
+              <p className={styles.itemValue}>
+                {typeof pedido.direccionEntrega === 'object' && pedido.direccionEntrega?.calle
+                  ? `${pedido.direccionEntrega.calle} ${pedido.direccionEntrega.altura}`
+                  :  pedido.direccionEntrega}
+              </p>
             </div>
           </div>
 
