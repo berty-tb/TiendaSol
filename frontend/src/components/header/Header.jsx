@@ -2,8 +2,8 @@ import styles from './Header.module.css'
 import {Person, Search} from "@mui/icons-material";
 import {Badge, IconButton, Menu, MenuItem} from "@mui/material";
 import NotificationsIcon from '@mui/icons-material/Notifications';
-import {useContext, useEffect, useState} from "react";
-import {UserContext} from "../../context/UserContext";
+import {useEffect, useState} from "react";
+import {UserContext, useUser} from "../../context/UserContext";
 import {useNotifications} from "../../context/NotificationsContext";
 import {useLocation, useNavigate} from "react-router-dom";
 import CartIconButton from "../../features/cart/CartIconButton";
@@ -68,7 +68,7 @@ const Header = () => {
             />
           </form>
           <div className={styles.actions}>
-            <CartIconButton className={styles.actionButton} />
+            <CartIconButton className={styles.actionButton}/>
             {user ? (
                 <>
                   <div className={styles.actionsGroup}>

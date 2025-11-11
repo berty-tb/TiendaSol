@@ -7,7 +7,6 @@ import Login from "./features/login/Login";
 import Register from "./features/register/Register"
 import Products from './features/products/Products';
 import ProductDetail from './features/productDetail/ProductDetail';
-import {NotificationProvider} from "./hooks/NotificationsContext";
 import {NotificationProvider} from "./context/NotificationsContext";
 import {CartProvider} from "./context/CartContext";
 
@@ -22,7 +21,7 @@ function App() {
                 <Route path="/login" element={<Login/>}/>
                 <Route path="/register" element={<Register/>}/>
                 <Route path="/productos" element={<Products/>}/>
-                <Route path="/productos/:id" element={<ProductDetail />} />
+                <Route path="/productos/:id" element={<ProductDetail/>}/>
               </Routes>
             </Router>
           </CartProvider>
