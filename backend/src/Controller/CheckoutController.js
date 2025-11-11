@@ -1,4 +1,3 @@
-// https://github.com/ddso-utn/2025-2c-tp-2025-2c-ma-tn-grupo-01/blob/main/backend/src/Controller/CheckoutController.js
 import {PedidoREST} from "../dtos/PedidoREST.js";
 import {ProductoInexistente} from "../Excepciones/ProductoExceptions.js";
 import {UsuarioInexistente} from "../Excepciones/UsuarioExceptions.js";
