@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import api from "../../services/axios";
 import { useUser } from "../../context/UserContext";
 import { useCart } from "../../context/CartContext";
-import styles from "./SelectAddress.module.css";
+import styles from "../selectAddress/SelectAddress.module.css";
 import { CircularProgress } from "@mui/material";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import AddLocationIcon from "@mui/icons-material/AddLocation";
@@ -12,10 +12,6 @@ import ErrorOutlineIcon from "@mui/icons-material/ErrorOutline";
 import ShoppingCartCheckoutIcon from "@mui/icons-material/ShoppingCartCheckout";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import RefreshIcon from "@mui/icons-material/Refresh";
-import HomeIcon from "@mui/icons-material/Home";
-import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
-import LocalShippingIcon from "@mui/icons-material/LocalShipping";
-import ReceiptIcon from "@mui/icons-material/Receipt";
 import PlaceIcon from "@mui/icons-material/Place";
 import MapSelector from "../../components/mapSelector/MapSelector";
 
@@ -33,7 +29,6 @@ export default function SelectAddress() {
   const [creating, setCreating] = useState(false);
   const [placing, setPlacing] = useState(false);
   const [error, setError] = useState(null);
-  const [ordersResult, setOrdersResult] = useState(null);
 
   const [form, setForm] = useState({
     calle: "",
@@ -47,7 +42,7 @@ export default function SelectAddress() {
     lat: DEFAULT_COORDINATES[0],
     lon: DEFAULT_COORDINATES[1],
   });
-  
+
   const [mapPosition, setMapPosition] = useState(null);
   const [mapKey, setMapKey] = useState(0);
 
@@ -151,9 +146,10 @@ export default function SelectAddress() {
 
       const resp = await api.post("/checkout", payload);
       const pedidos = resp.data?.pedidos || resp.data || [];
-      setOrdersResult(pedidos);
 
       clearCart();
+
+      navigate("/checkout/confirmacion", { state: { pedidos } });
     } catch (err) {
       console.error("SelectAddress.handlePlaceOrder:", err);
       const status = err?.response?.status;
@@ -168,126 +164,6 @@ export default function SelectAddress() {
 
   function handleBack() {
     navigate("/");
-  }
-
-  if (ordersResult) {
-    return (
-        <main className={styles.page}>
-          <div className={styles.confirmationContainer}>
-            <section className={styles.confirmation}>
-              <div className={styles.confirmationHeader}>
-                <div className={styles.successIconWrapper}>
-                  <CheckCircleOutlineIcon className={styles.successIcon} />
-                </div>
-                <h1 className={styles.confirmationTitle}>¡Pedidos generados exitosamente!</h1>
-                <p className={styles.confirmationSubtitle} role="status" aria-live="polite">
-                  Se generaron {ordersResult.length} pedido(s). Recibirás un email de confirmación próximamente.
-                </p>
-              </div>
-
-              <div className={styles.ordersGrid}>
-                {ordersResult.map((pedido) => {
-                  const subtotal = pedido.total ?? 0;
-                  const envio = subtotal > 0 ? 1200 : 0;
-                  const iva = Math.round(subtotal * 0.21);
-                  const totalConEnvioYIva = subtotal + envio + iva;
-
-                  return (
-                    <article key={pedido.id} className={styles.orderCard}>
-                      <div className={styles.orderCardHeader}>
-                        <ReceiptIcon className={styles.orderIcon} />
-                        <h2 className={styles.orderCardTitle} title={pedido.id}>
-                          Pedido #{pedido.id}
-                        </h2>
-                      </div>
-                      
-                      <div className={styles.orderCardSection}>
-                        <p className={styles.orderCardLabel}>Vendedor</p>
-                        <p className={styles.orderCardValue}>{pedido.vendedor?.nombre || "Desconocido"}</p>
-                      </div>
-
-                      <div className={styles.orderCardSection}>
-                        <div className={styles.orderCardLabel}>
-                          <LocalShippingIcon className={styles.sectionIcon} />
-                          Dirección de entrega
-                        </div>
-                        <address className={styles.orderAddress}>
-                          {pedido.direccionEntrega?.calle ? (
-                            <>
-                              {pedido.direccionEntrega.calle} {pedido.direccionEntrega.altura}
-                              {pedido.direccionEntrega.piso && `, Piso ${pedido.direccionEntrega.piso}`}
-                              {pedido.direccionEntrega.departamento && `, Dto. ${pedido.direccionEntrega.departamento}`}
-                            </>
-                          ) : (
-                            "Dirección registrada"
-                          )}
-                        </address>
-                      </div>
-
-                      <div className={styles.orderCardSection}>
-                        <p className={styles.orderCardLabel}>Items</p>
-                        <ul className={styles.orderItemsList}>
-                          {pedido.items.map((it, idx) => (
-                              <li key={idx} className={styles.orderItem}>
-                                <span className={styles.orderItemQuantity}>{it.cantidad}x</span>
-                                <span className={styles.orderItemName}>
-                                  {
-                                    (it.producto && (it.producto.titulo || it.producto.title || it.producto.nombre))
-                                      || it.title
-                                      || it.producto
-                                      || "Producto desconocido"
-                                  }
-                                </span>
-                                <span className={styles.orderItemPrice}>
-                                  {(it.precioUnitario ?? it.price)?.toLocaleString?.("es-AR", { style: "currency", currency: "ARS" }) ?? ""}
-                                </span>
-                              </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      <div className={styles.orderCardSummary}>
-                        <div className={styles.orderSummaryRow}>
-                          <span className={styles.orderSummaryLabel}>Subtotal</span>
-                          <span className={styles.orderSummaryValue}>
-                            {subtotal.toLocaleString("es-AR", { style: "currency", currency: "ARS" })}
-                          </span>
-                        </div>
-                        <div className={styles.orderSummaryRow}>
-                          <span className={styles.orderSummaryLabel}>Envío</span>
-                          <span className={styles.orderSummaryValue}>
-                            {envio.toLocaleString("es-AR", { style: "currency", currency: "ARS" })}
-                          </span>
-                        </div>
-                        <div className={styles.orderSummaryRow}>
-                          <span className={styles.orderSummaryLabel}>IVA (21%)</span>
-                          <span className={styles.orderSummaryValue}>
-                            {iva.toLocaleString("es-AR", { style: "currency", currency: "ARS" })}
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className={styles.orderCardTotal}>
-                        <span className={styles.orderTotalLabel}>Total pedido</span>
-                        <strong className={styles.orderTotalValue}>
-                          {totalConEnvioYIva.toLocaleString("es-AR", { style: "currency", currency: "ARS" })}
-                        </strong>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-
-              <div className={styles.confirmationActions}>
-                <button className={`${styles.btn} ${styles.btnPrimary}`} onClick={() => navigate("/")}>
-                  <HomeIcon className={styles.btnIcon} />
-                  Volver al inicio
-                </button>
-              </div>
-            </section>
-          </div>
-        </main>
-    );
   }
 
   return (
@@ -317,7 +193,7 @@ export default function SelectAddress() {
                   <LocationOnIcon className={styles.sectionIcon} />
                   <h2 className={styles.sectionTitle}>Direcciones guardadas</h2>
                 </div>
-                
+
                 {loading ? (
                   <div className={styles.loadingContainer}>
                     <CircularProgress size={32} />
@@ -334,8 +210,8 @@ export default function SelectAddress() {
                     {addresses.map((d) => {
                       const isSelected = selectedId === (d._id || d.id);
                       return (
-                        <li 
-                          key={d._id || d.id} 
+                        <li
+                          key={d._id || d.id}
                           className={`${styles.item} ${isSelected ? styles.itemSelected : ''}`}
                           onClick={() => setSelectedId(d._id || d.id)}
                         >
@@ -382,43 +258,22 @@ export default function SelectAddress() {
                 <form onSubmit={handleCreateAddress} className={styles.form} noValidate>
                   <div className={styles.formRow}>
                     <div className={styles.formField}>
-                      <input 
-                        name="calle" 
-                        placeholder="Calle" 
-                        value={form.calle} 
-                        onChange={onChangeField} 
-                        required 
+                      <input
+                        name="calle"
+                        placeholder="Calle"
+                        value={form.calle}
+                        onChange={onChangeField}
+                        required
                         className={styles.input}
                       />
                     </div>
                     <div className={styles.formField}>
-                      <input 
-                        name="altura" 
-                        placeholder="Altura" 
-                        value={form.altura} 
-                        onChange={onChangeField} 
-                        required 
-                        className={styles.input}
-                      />
-                    </div>
-                  </div>
-
-                  <div className={styles.formRow}>
-                    <div className={styles.formField}>
-                      <input 
-                        name="piso" 
-                        placeholder="Piso (opcional)" 
-                        value={form.piso} 
-                        onChange={onChangeField} 
-                        className={styles.input}
-                      />
-                    </div>
-                    <div className={styles.formField}>
-                      <input 
-                        name="departamento" 
-                        placeholder="Departamento (opcional)" 
-                        value={form.departamento} 
-                        onChange={onChangeField} 
+                      <input
+                        name="altura"
+                        placeholder="Altura"
+                        value={form.altura}
+                        onChange={onChangeField}
+                        required
                         className={styles.input}
                       />
                     </div>
@@ -426,21 +281,20 @@ export default function SelectAddress() {
 
                   <div className={styles.formRow}>
                     <div className={styles.formField}>
-                      <input 
-                        name="codigoPostal" 
-                        placeholder="Código Postal" 
-                        value={form.codigoPostal} 
-                        onChange={onChangeField} 
+                      <input
+                        name="piso"
+                        placeholder="Piso (opcional)"
+                        value={form.piso}
+                        onChange={onChangeField}
                         className={styles.input}
                       />
                     </div>
                     <div className={styles.formField}>
-                      <input 
-                        name="ciudad" 
-                        placeholder="Ciudad" 
-                        value={form.ciudad} 
-                        onChange={onChangeField} 
-                        required 
+                      <input
+                        name="departamento"
+                        placeholder="Departamento (opcional)"
+                        value={form.departamento}
+                        onChange={onChangeField}
                         className={styles.input}
                       />
                     </div>
@@ -448,22 +302,44 @@ export default function SelectAddress() {
 
                   <div className={styles.formRow}>
                     <div className={styles.formField}>
-                      <input 
-                        name="provincia" 
-                        placeholder="Provincia" 
-                        value={form.provincia} 
-                        onChange={onChangeField} 
-                        required 
+                      <input
+                        name="codigoPostal"
+                        placeholder="Código Postal"
+                        value={form.codigoPostal}
+                        onChange={onChangeField}
                         className={styles.input}
                       />
                     </div>
                     <div className={styles.formField}>
-                      <input 
-                        name="pais" 
-                        placeholder="País" 
-                        value={form.pais} 
-                        onChange={onChangeField} 
-                        required 
+                      <input
+                        name="ciudad"
+                        placeholder="Ciudad"
+                        value={form.ciudad}
+                        onChange={onChangeField}
+                        required
+                        className={styles.input}
+                      />
+                    </div>
+                  </div>
+
+                  <div className={styles.formRow}>
+                    <div className={styles.formField}>
+                      <input
+                        name="provincia"
+                        placeholder="Provincia"
+                        value={form.provincia}
+                        onChange={onChangeField}
+                        required
+                        className={styles.input}
+                      />
+                    </div>
+                    <div className={styles.formField}>
+                      <input
+                        name="pais"
+                        placeholder="País"
+                        value={form.pais}
+                        onChange={onChangeField}
+                        required
                         className={styles.input}
                       />
                     </div>
@@ -498,9 +374,9 @@ export default function SelectAddress() {
                   </div>
 
                   <div className={styles.actionsRow}>
-                    <button 
-                      className={`${styles.btn} ${styles.btnPrimary}`} 
-                      type="submit" 
+                    <button
+                      className={`${styles.btn} ${styles.btnPrimary}`}
+                      type="submit"
                       disabled={creating}
                     >
                       {creating ? (
@@ -515,9 +391,9 @@ export default function SelectAddress() {
                         </>
                       )}
                     </button>
-                    <button 
-                      type="button" 
-                      className={`${styles.btn} ${styles.btnSecondary}`} 
+                    <button
+                      type="button"
+                      className={`${styles.btn} ${styles.btnSecondary}`}
                       onClick={fetchAddresses}
                       disabled={loading}
                     >
@@ -561,9 +437,9 @@ export default function SelectAddress() {
           </div>
 
           <div className={styles.footerActions} role="region" aria-label="Acciones de checkout">
-            <button 
-              className={`${styles.btn} ${styles.btnSecondary}`} 
-              onClick={handleBack} 
+            <button
+              className={`${styles.btn} ${styles.btnSecondary}`}
+              onClick={handleBack}
               disabled={placing}
             >
               <ArrowBackIcon className={styles.btnIcon} />

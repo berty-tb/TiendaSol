@@ -11,6 +11,7 @@ import ProductDetail from "./features/productDetail/ProductDetail";
 import {NotificationProvider} from "./context/NotificationsContext";
 import {CartProvider} from "./context/CartContext";
 import SelectAddress from './features/selectAddress/SelectAddress';
+import ConfirmationPage from "./features/confirmationPage/ConfirmationPage";
 
 function App() {
   return (
@@ -26,6 +27,7 @@ function App() {
                 <Route path="/productos/:id" element={<ProductDetail/>}/>
                 <Route path="/checkout/direcciones" element={<SelectAddress/>}/>
                 <Route path="/mis-pedidos" element={<MisPedidos/>}/>
+                <Route path="/checkout/confirmacion" element={<ConfirmationPage/>} />
               </Routes>
             </Router>
           </CartProvider>
