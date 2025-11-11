@@ -63,14 +63,12 @@ export class PedidoService {
           pedidoPopulado = await this.pedidoRepository.findByIdWithPopulate(pedidoGuardado._id ?? pedidoGuardado.id);
         }
       } catch (popErr) {
-        console.error("No fue posible popular el pedido tras guardarlo:", popErr);
         pedidoPopulado = pedidoGuardado;
       }
 
       try {
         await this.notificationService.notificar(pedidoPopulado, "Nuevo pedido creado");
       } catch (notifErr) {
-        console.error("Notification failed after creating pedido:", notifErr);
       }
 
       return pedidoPopulado;
@@ -80,7 +78,6 @@ export class PedidoService {
         try {
           await session.abortTransaction();
         } catch (abortErr) {
-          console.error("Failed to abort transaction:", abortErr);
         }
       }
 

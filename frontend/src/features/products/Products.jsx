@@ -30,11 +30,7 @@ const Products = () => {
 
         const data = await ProductService.getAllWithFilters(filters);
 
-        console.log('Respuesta del backend:', data); // DEBUG
-
         const productosArray = Array.isArray(data) ? data : data.items || [];
-
-        console.log('Array de productos:', productosArray); // DEBUG
 
         setProductos(productosArray);
         setError("");

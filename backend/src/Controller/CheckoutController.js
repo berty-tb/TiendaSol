@@ -35,8 +35,6 @@ export class CheckoutController {
       const pedidosDTO = pedidos.map(PedidoREST);
       return res.status(201).json({ mensaje: "Pedidos generados", pedidos: pedidosDTO });
     } catch (err) {
-      console.error("CheckoutController.createFromCart error:", err);
-
       if (err instanceof UsuarioInexistente || err instanceof ProductoInexistente || err instanceof DireccionInexistente) {
         return res.status(400).json({ error: err.message });
       }

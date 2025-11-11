@@ -39,7 +39,6 @@ const ProductDetail = () => {
                     setProduct(data);
                     setError('');
                 } catch (err) {
-                    console.error('Error trayendo producto', err);
                     setError('No pudimos cargar el producto');
                 } finally {
                     setLoading(false);

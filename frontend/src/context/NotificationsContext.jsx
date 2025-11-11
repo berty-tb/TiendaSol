@@ -14,7 +14,6 @@ export const NotificationProvider = ({children}) => {
     socket.emit("registrar_usuario", user._id);
 
     socket.on("nueva_notificacion", (data) => {
-      console.log("📩 Notificación recibida:", data);
       setCount((prev) => prev + 1);
     });
 

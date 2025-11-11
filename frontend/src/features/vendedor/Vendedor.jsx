@@ -56,7 +56,6 @@ const Vendedor = () => {
 
                 setError('');
             } catch (err) {
-                console.error('Error al obtener productos del vendedor:', err);
                 setError('Error al cargar los productos del vendedor');
             } finally {
                 setLoading(false);

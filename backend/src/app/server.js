@@ -17,15 +17,11 @@ export const startServer = (app, port, appContext) => {
 
 
   io.on("connection", (socket) => {
-    console.log("🟢 Cliente conectado:", socket.id);
-
     socket.on("registrar_usuario", (userId) => {
-      console.log(`📌 Usuario ${userId} asociado al socket ${socket.id}`);
       socket.join(userId);
     });
 
     socket.on("disconnect", () => {
-      console.log("🔴 Cliente desconectado:", socket.id);
     });
   });
 

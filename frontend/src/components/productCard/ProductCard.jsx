@@ -27,7 +27,6 @@ const ProductCard = ({product}) => {
                 const photoId = urlParts[urlParts.length - 1].split('?')[0];
                 return `https://images.unsplash.com/photo-${photoId}?w=400&q=80`;
             } catch (error) {
-                console.error('Error procesando URL de Unsplash:', error);
                 return url;
             }
         }
@@ -91,7 +90,6 @@ const ProductCard = ({product}) => {
                         alt={product.titulo}
                         className={styles.image}
                         onError={(e) => {
-                            console.log('Error cargando imagen:', imageSrc);
                             e.target.src =
                                 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400';
                         }}

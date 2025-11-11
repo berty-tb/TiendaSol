@@ -95,7 +95,6 @@ export default function MapaSelector({
         setLoadingGeo(false);
       },
       (err) => {
-        console.error("Geolocation error:", err);
         alert("No se pudo obtener la ubicación. Asegurate de permitir el acceso.");
         setLoadingGeo(false);
       },

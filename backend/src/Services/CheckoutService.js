@@ -72,7 +72,6 @@ export class CheckoutService {
       try {
         await session.abortTransaction();
       } catch (abortErr) {
-        console.error("Failed to abort checkout transaction:", abortErr);
       }
       try {
         await session.endSession();

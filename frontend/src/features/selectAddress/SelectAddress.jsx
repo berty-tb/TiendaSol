@@ -63,7 +63,6 @@ export default function SelectAddress() {
       setAddresses(list);
       if (list.length > 0) setSelectedId(list[0]._id || list[0].id);
     } catch (err) {
-      console.error("SelectAddress.fetchAddresses:", err);
       setError("No se pudieron cargar las direcciones.");
     } finally {
       setLoading(false);
@@ -110,7 +109,6 @@ export default function SelectAddress() {
       setMapPosition(null);
       setMapKey((prev) => prev + 1);
     } catch (err) {
-      console.error("SelectAddress.handleCreateAddress:", err);
       const msg = err?.response?.data?.error || err?.response?.data?.mensaje || "Error creando dirección";
       setError(msg);
     } finally {
@@ -151,7 +149,6 @@ export default function SelectAddress() {
 
       navigate("/checkout/confirmacion", { state: { pedidos } });
     } catch (err) {
-      console.error("SelectAddress.handlePlaceOrder:", err);
       const status = err?.response?.status;
       const body = err?.response?.data;
       if (status === 409) setError(body?.error || "Stock insuficiente para alguno de los ítems.");

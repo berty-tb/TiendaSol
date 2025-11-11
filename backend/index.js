@@ -42,7 +42,6 @@ app.use(express.json());
     const appContext = buildAppContext();
     startServer(app, PORT, appContext);
 
-    // muestra donde esta la documentacion
     console.log(`documentacion swagger: http://localhost:${PORT}/api-docs`);
     console.log(`spec json: http://localhost:${PORT}/api-docs.json`);
   } catch (err) {

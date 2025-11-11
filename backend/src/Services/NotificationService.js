@@ -17,13 +17,11 @@ export class NotificationService {
 
   async notificar(pedido, motivo) {
     if (!pedido) {
-      console.error("NotificationService.notificar: se recibió 'pedido' nulo o indefinido. Abortando notificación.");
       return;
     }
 
     const id = pedido._id ?? pedido.id;
     if (!id) {
-      console.error("NotificationService.notificar: el pedido no tiene _id/id. Abortando notificación.");
       return;
     }
 
@@ -31,12 +29,10 @@ export class NotificationService {
     try {
       pedidoDoc = await this.pedidoRepository.findByIdWithPopulate(id);
     } catch (err) {
-      console.error("Error al buscar pedido poblado para notificación:", err);
       pedidoDoc = null;
     }
 
     if (!pedidoDoc) {
-      console.warn("NotificationService.notificar: no se encontró pedido poblado, se usará el objeto proporcionado como fallback.");
       pedidoDoc = pedido;
     }
 
@@ -44,14 +40,12 @@ export class NotificationService {
     try {
       pedidoMapped = PedidoMapper.toDomain(pedido);
     } catch (err) {
-      console.error("Failed to map pedido for notification:", err);
       return;
     }
 
     try {
       pedidoMapped.actualizarEstado(pedido.estado, pedidoMapped.items[0]?.producto?.vendedor, motivo);
     } catch (err) {
-      console.error("Error al actualizar estado del pedido en el mapper para notificación:", err);
     }
 
     const notificaciones = FactoryNotificacion.crearSegunPedido(pedidoMapped);
@@ -63,13 +57,10 @@ export class NotificationService {
       try {
         const compradorId = (pedido.comprador && (pedido.comprador._id ?? pedido.comprador.id)) || (pedidoDoc.comprador && (pedidoDoc.comprador._id ?? pedidoDoc.comprador.id));
         if (compradorId) {
-          console.log("Enviando notificación por socket a usuario:", compradorId);
           this.io.to(compradorId.toString()).emit("nueva_notificacion", notificaciones);
         } else {
-          console.warn("No se pudo determinar comprador para emitir notificación por socket.");
         }
       } catch (err) {
-        console.error("Error al emitir notificación por socket:", err);
       }
     }
   }

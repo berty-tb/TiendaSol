@@ -43,7 +43,6 @@ export class ProductoService {
     try {
       return await this.productRepository.findAll();
     } catch (error) {
-      console.error("Error en ProductoService.listProductos:", error);
       throw new Error("No se pudieron obtener los productos");
     }
   }

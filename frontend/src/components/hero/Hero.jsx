@@ -24,7 +24,7 @@ function Hero() {
         img.src = data.urls.full;
         img.onload = () => setImageLoaded(true);
       })
-      .catch((err) => console.error("Error fetching Unsplash image:", err));
+        .catch(() => {});
   }, []);
 
   const handleShowProduct = () => {

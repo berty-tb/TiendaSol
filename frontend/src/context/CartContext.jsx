@@ -13,7 +13,6 @@ export function CartProvider({ children, persist = true }) {
     // Limpiar carrito cuando el usuario cierre sesión
     useEffect(() => {
         if (!user && isInitialized && items.length > 0) {
-            console.log('Usuario cerró sesión, limpiando carrito...');
             setItems([]);
         }
     }, [user, isInitialized, items.length]);
