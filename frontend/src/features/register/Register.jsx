@@ -12,7 +12,7 @@ import {
   validateName,
   validatePassword,
   validatePhone,
-} from "../validators";
+} from "../../helpers/validators";
 
 const Register = () => {
   const navigate = useNavigate();

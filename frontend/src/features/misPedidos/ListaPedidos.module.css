@@ -1,22 +1,61 @@
 @import '../../styles/variables.css';
 
-.header-lista {
-  margin-bottom: 2rem;
+.headerLista {
+    margin-bottom: 2rem;
+    text-align: center;
 }
 
-.titulo-principal {
-  font-size: 2.5rem;
-  font-weight: 700;
-  color: #000000;
-  margin-bottom: 0.5rem;
+.tituloPrincipal {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, #1f2937, #FFAE5D);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 .subtitulo {
-  font-size: 1rem;
-  color: grey;
+    font-size: 1rem;
+    color: #6b7280;
 }
 
-.grid-pedidos {
-  display: grid;
-  gap: 1.5rem;
+.gridPedidos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 1.5rem;
+}
+
+.emptyState {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+    text-align: center;
+    min-height: 400px;
+}
+
+.emptyTitle {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 0.5rem;
+}
+
+.emptyText {
+    font-size: 1rem;
+    color: #6b7280;
+    max-width: 400px;
+}
+
+@media (max-width: 768px) {
+    .gridPedidos {
+        grid-template-columns: 1fr;
+    }
+    
+    .tituloPrincipal {
+        font-size: 2rem;
+    }
 }

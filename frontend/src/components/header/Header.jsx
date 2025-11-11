@@ -2,51 +2,18 @@ import styles from './Header.module.css'
 import {Person, Search} from "@mui/icons-material";
 import {Badge, IconButton, Menu, MenuItem} from "@mui/material";
 import NotificationsIcon from '@mui/icons-material/Notifications';
-import {useEffect, useState} from "react";
-import {UserContext, useUser} from "../../context/UserContext";
+import {useUser} from "../../context/UserContext";
 import {useNotifications} from "../../context/NotificationsContext";
-import {useLocation, useNavigate} from "react-router-dom";
 import CartIconButton from "../../features/cart/CartIconButton";
+import {useProductSearch} from "../../hooks/useProductSearch";
+import {useUserMenu} from "../../hooks/useUserMenu";
 
 const Header = () => {
-  const {user, logout} = useUser();
+  const {user} = useUser();
   const {count} = useNotifications();
-  const navigate = useNavigate();
-  const location = useLocation();
 
-  const [anchor, setAnchor] = useState(null);
-  const [searchTerm, setSearchTerm] = useState("");
-
-  const handleClick = (event) => {
-    setAnchor(event.currentTarget)
-  }
-  const handleClose = () => {
-    setAnchor(null)
-  }
-
-  const handleMenuClick = (option) => {
-    handleClose();
-    if (option === 'logout') {
-      logout();
-    }
-  };
-
-  useEffect(() => {
-    const params = new URLSearchParams(location.search);
-    setSearchTerm(params.get('titulo') || '');
-  }, [location.search]);
-
-  const handleSearchSubmit = (event) => {
-    event.preventDefault();
-    const trimmed = searchTerm.trim();
-
-    if (trimmed) {
-      navigate(`/productos?titulo=${encodeURIComponent(trimmed)}`);
-    } else {
-      navigate('/productos');
-    }
-  };
-
+  const {searchTerm, setSearchTerm, handleSearchSubmit} = useProductSearch();
+  const {menuProps, handleOpen, handleMenuClick} = useUserMenu();
 
   return (
       <header className={styles.header}>
@@ -95,15 +62,13 @@ const Header = () => {
                   <div className={styles.userMenu}>
                     <IconButton
                         aria-label="Perfil de usuario"
-                        onClick={handleClick}
+                        onClick={handleOpen}
                         className={styles.actionButton}
                     >
                       <Person/>
                     </IconButton>
                     <Menu
-                        anchorEl={anchor}
-                        open={Boolean(anchor)}
-                        onClose={handleClose}
+                        {...menuProps}
                         PaperProps={{
                           sx: {
                             mt: 1.5,
@@ -150,3 +115,4 @@ const Header = () => {
   )
 }
 export default Header;
+

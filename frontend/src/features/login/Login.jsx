@@ -7,7 +7,7 @@ import SunnyIcon from "@mui/icons-material/Sunny";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import ErrorOutlineIcon from "@mui/icons-material/ErrorOutline";
 import TextFieldForm from "../../components/textFieldForm/TextFieldForm";
-import {validateEmail, validatePassword} from "../validators"
+import {validateEmail, validatePassword} from "../../helpers/validators"
 
 const Login = () => {
   const navigate = useNavigate();

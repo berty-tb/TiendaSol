@@ -6,11 +6,14 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
   border: 1px solid #e5e7eb;
   overflow: hidden;
-  transition: box-shadow 0.3s ease;
+  transition: all 0.3s ease;
+  cursor: pointer;
 }
 
 .card:hover {
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  transform: translateY(-4px);
+  border-color: #FFAE5D;
 }
 
 .cardBody {
@@ -43,6 +46,11 @@
   font-weight: 600;
   border: 2px solid;
   text-transform: capitalize;
+  transition: transform 0.2s ease;
+}
+
+.estadoBadge:hover {
+  transform: scale(1.05);
 }
 
 .pendiente {
@@ -138,22 +146,30 @@
 .totalValue {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #4f46e5;
+  color: #FFAE5D;
 }
 
 .btnDetalle {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  background: #4f46e5;
+  background: linear-gradient(135deg, #FFAE5D, #FF9C3F);
   color: white;
   padding: 0.75rem 1.5rem;
   border: none;
   border-radius: 8px;
   cursor: pointer;
   font-weight: 500;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(255, 174, 93, 0.3);
 }
 
 .btnDetalle:hover {
-  background: #4338ca;
+  background: linear-gradient(135deg, #FF9C3F, #FF8C2E);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 174, 93, 0.4);
+}
+
+.btnDetalle:active {
+  transform: translateY(0);
 }
