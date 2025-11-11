@@ -83,6 +83,10 @@ const VendedorFilters = ({onFilterChange}) => {
                         value={minPrice}
                         onChange={(e) => setMinPrice(e.target.value)}
                         className={styles.priceInput}
+                        inputProps={{
+                            step: 500,
+                            min: 0
+                        }}
                     />
                     <span className={styles.priceSeparator}>-</span>
                     <TextField
@@ -93,12 +97,16 @@ const VendedorFilters = ({onFilterChange}) => {
                         value={maxPrice}
                         onChange={(e) => setMaxPrice(e.target.value)}
                         className={styles.priceInput}
+                        inputProps={{
+                            step: 1000,
+                            min: 0
+                        }}
                     />
                 </div>
             </div>
 
             <div className={styles.filterGroup}>
-                <FormControl fullWidth size="small">
+                <FormControl fullWidth size="small" className={styles.filterInput}>
                     <InputLabel>Ordenar por</InputLabel>
                     <Select
                         value={sortBy}
@@ -119,13 +127,17 @@ const VendedorFilters = ({onFilterChange}) => {
                     onClick={handleApplyFilters}
                     className={styles.applyButton}
                     sx={{
-                        background: 'linear-gradient(135deg, var(--color-gradient-start), var(--color-gradient-end))',
+                        background: 'linear-gradient(135deg, #FF6B35, #FF8C00)',
                         color: 'white',
                         fontWeight: 'bold',
-                        mb: 1,
+                        mb: 1.5,
+                        boxShadow: '0 4px 12px rgba(255, 107, 53, 0.3)',
                         '&:hover': {
-                            opacity: 0.9,
-                        }
+                            background: 'linear-gradient(135deg, #FF8C00, #FFA500)',
+                            boxShadow: '0 6px 16px rgba(255, 107, 53, 0.4)',
+                            transform: 'translateY(-2px)',
+                        },
+                        transition: 'all 0.3s ease',
                     }}
                 >
                     Aplicar Filtros
@@ -136,12 +148,17 @@ const VendedorFilters = ({onFilterChange}) => {
                     onClick={handleClearFilters}
                     className={styles.clearButton}
                     sx={{
-                        borderColor: 'var(--color-accent)',
-                        color: 'var(--color-accent)',
+                        borderColor: '#FF6B35',
+                        color: '#FF6B35',
+                        borderWidth: '2px',
+                        fontWeight: 'bold',
                         '&:hover': {
-                            borderColor: 'var(--color-accent)',
-                            backgroundColor: 'rgba(255, 107, 53, 0.05)',
-                        }
+                            borderColor: '#FF6B35',
+                            backgroundColor: 'rgba(255, 107, 53, 0.08)',
+                            borderWidth: '2px',
+                            transform: 'translateY(-2px)',
+                        },
+                        transition: 'all 0.3s ease',
                     }}
                 >
                     Limpiar Filtros

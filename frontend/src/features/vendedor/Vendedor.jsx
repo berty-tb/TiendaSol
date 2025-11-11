@@ -5,6 +5,7 @@ import Footer from '../../components/footer/Footer';
 import ProductCard from '../../components/productCard/ProductCard';
 import ProductService from '../../services/ProductService';
 import VendedorFilters from '../../components/vendedorFilters/VendedorFilters';
+import Pagination from '../../components/pagination/Pagination';
 import {Box, Typography} from '@mui/material';
 import styles from './Vendedor.module.css';
 
@@ -16,12 +17,19 @@ const Vendedor = () => {
     const [error, setError] = useState('');
     const [currentFilters, setCurrentFilters] = useState({sort: 'price_asc'});
 
+    // Estados de paginado
+    const [currentPage, setCurrentPage] = useState(1);
+    const [totalPages, setTotalPages] = useState(1);
+    const [pageSize] = useState(12); // 12 productos por página
+
     useEffect(() => {
         const fetchProductosVendedor = async () => {
             setLoading(true);
             try {
                 const filters = {
                     vendedorId: vendedorId,
+                    page: currentPage,
+                    size: pageSize,
                     ...currentFilters
                 };
 
@@ -29,6 +37,14 @@ const Vendedor = () => {
                 const productosArray = Array.isArray(data) ? data : data.items || [];
 
                 setProductos(productosArray);
+
+                // Actualizar info de paginado si viene del backend
+                if (data.totalPages) {
+                    setTotalPages(data.totalPages);
+                } else if (!Array.isArray(data)) {
+                    // Si no hay totalPages pero tampoco es un array, calcular manualmente
+                    setTotalPages(1);
+                }
 
                 // Obtener info del vendedor del primer producto
                 if (productosArray.length > 0) {
@@ -50,10 +66,16 @@ const Vendedor = () => {
         if (vendedorId) {
             fetchProductosVendedor();
         }
-    }, [vendedorId, currentFilters]);
+    }, [vendedorId, currentFilters, currentPage, pageSize]);
 
     const handleFilterChange = (filters) => {
         setCurrentFilters(filters);
+        setCurrentPage(1); // Resetear a la primera página cuando cambian los filtros
+    };
+
+    const handlePageChange = (page) => {
+        setCurrentPage(page);
+        window.scrollTo({ top: 0, behavior: 'smooth' }); // Scroll suave al top
     };
 
     if (loading) {
@@ -129,6 +151,15 @@ const Vendedor = () => {
                         )}
                     </div>
                 </div>
+
+                {/* Paginación - Abajo de todo */}
+                {productos.length > 0 && (
+                    <Pagination
+                        currentPage={currentPage}
+                        totalPages={totalPages}
+                        onPageChange={handlePageChange}
+                    />
+                )}
             </div>
             <Footer />
         </>

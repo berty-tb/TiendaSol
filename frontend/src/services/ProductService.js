@@ -17,6 +17,10 @@ const ProductService = {
     if (filters.minPrice) params.append('minPrice', filters.minPrice);
     if (filters.maxPrice) params.append('maxPrice', filters.maxPrice);
     
+    // Paginado
+    if (filters.page) params.append('page', filters.page);
+    if (filters.size) params.append('size', filters.size);
+
     params.append('sort', filters.sort || 'price_asc');// valor x defecto asc
     
     const response = await api.get(`productos?${params.toString()}`);
