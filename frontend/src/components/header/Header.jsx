@@ -1,4 +1,4 @@
-import styles from './Header.module.css'
+import styles from "./Header.module.css"
 import {Person, Search} from "@mui/icons-material";
 import {Badge, IconButton, Menu, MenuItem} from "@mui/material";
 import NotificationsIcon from '@mui/icons-material/Notifications';

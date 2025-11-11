@@ -16,13 +16,12 @@ export const loadCart = () => {
             return { items: [] };
         }
 
-        const data = JSON.parse(raw);
+    const data = JSON.parse(raw);
 
-        // Verificar expiración (30 minutos)
-        if (data.timestamp) {
-            const saved = new Date(data.timestamp);
-            const now = new Date();
-            const minutesPassed = (now - saved) / (1000 * 60);
+    if (data.timestamp) {
+      const saved = new Date(data.timestamp);
+      const now = new Date();
+      const minutesPassed = (now - saved) / (1000 * 60);
 
             if (minutesPassed > EXPIRATION_MINUTES) {
                 localStorage.removeItem(KEY);
