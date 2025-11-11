@@ -1,50 +1,31 @@
-import styles from "./MisPedidos.module.css"
-import Footer2 from "../footer2/Footer2"
-import Header from "../../components/header/Header"
-import {useState, useEffect} from 'react';
-import{CircularProgress, Container, Box, Typography} from '@mui/material';
+import styles from "./MisPedidos.module.css";
+import Header from "../../components/header/Header.jsx";
+import Footer from "../../components/footer/Footer.jsx";
+import {useState} from "react";
+import {Box, CircularProgress, Container, Typography} from "@mui/material";
 import DetallePedido from "./DetallePedido.jsx";
 import ListaPedidos from "./ListaPedidos.jsx";
-import PedidoService from "../../services/PedidoService.js";
+import {usePedidos} from "../../hooks/usePedidos";
 
 const MisPedidos = () => {
-  const [vistaActual, setVistaActual] = useState('lista');
+  const [vistaActual, setVistaActual] = useState("lista");
   const [pedidoSeleccionado, setPedidoSeleccionado] = useState(null);
-  const [pedidos, setPedidos] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const {pedidos, loading, error} = usePedidos();
 
   const verDetalle = (pedido) => {
     setPedidoSeleccionado(pedido);
-    setVistaActual('detalle');
+    setVistaActual("detalle");
   };
 
   const volverALista = () => {
-    setVistaActual('lista');
     setPedidoSeleccionado(null);
+    setVistaActual("lista");
   };
 
-  useEffect(() => {
-    const fetchPedidos = async () => {
-      try {
-        const dataPedidos = await PedidosService.getAll();
-        setPedidos(dataPedidos);
-      } catch (err) {
-        setError(
-          err.response?.data?.message ||
-            "Error al intentar obtener los Pedidos"
-        );
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchPedidos();
-  }, []);
-
-
-  return (
-    <>
-    <Header />
-    {loading ? (
+  if (loading) {
+    return (
+      <>
+      <Header/>
         <Box sx={{
           display: "flex",
           flexDirection: "column",
@@ -52,29 +33,56 @@ const MisPedidos = () => {
           justifyContent: "center",
           height: "60vh",
         }}>
-          <CircularProgress />
-          <Typography variant="body1" sx={{ mt: 2 }}>
-            Cargando Pedidos...
+          <CircularProgress/>
+          <Typography variant="body1" sx={{mt: 2}}>
+            Cargando pedidos...
           </Typography>
         </Box>
-      ) : error ? (
-        <Box sx={{ textAlign: 'center', mt: 4 }}>
+      <Footer/>
+    </>
+    );
+  }
+
+  if (error) {
+    return (
+      <>
+      <Header/>
+        <Box sx={{
+          textAlign: "center",
+          mt: 4,
+          p: 4,
+          backgroundColor: "#fee2e2",
+          borderRadius: "12px",
+          maxWidth: "600px",
+          margin: "4rem auto",
+        }}>
+          <Typography variant="h6" color="error" sx={{mb: 1}}>
+            Error al cargar pedidos
+          </Typography>
           <Typography color="error">{error}</Typography>
         </Box>
-      ) : (
-        <div className={styles.bodyPedidos}>
-          <Container maxWidth="lg">
-            <div className={styles.marginContainer}>
-              {vistaActual === 'lista' ? (
-                <ListaPedidos pedidos={pedidos} onVerDetalle={verDetalle} />
-              ) : (
-                <DetallePedido pedido={pedidoSeleccionado} onVolver={volverALista} />
-              )}
-            </div>
-          </Container>
-        </div>
-      )}
-    <Footer2/>
+        <Footer/>
+    </>
+    );
+  }
+
+  return (
+    <>
+      <Header/>
+      <div className={styles.bodyPedidos}>
+        <Container maxWidth="lg">
+          <div className={styles.marginContainer}>
+            {vistaActual === "lista" ? (
+                <ListaPedidos pedidos={pedidos} onVerDetalle={verDetalle}/>
+            ) : (
+                <DetallePedido pedido={pedidoSeleccionado} onVolver={volverALista}/>
+            )}
+          </div>
+        </Container>
+      </div>
+      <Footer/>
     </>
   );
 };
+
+export default MisPedidos;

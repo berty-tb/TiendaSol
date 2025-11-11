@@ -11,12 +11,32 @@
 
 .bodyPedidos {
   min-height: 100vh;
-  background-image: linear-gradient(to bottom right,#FFAE5D, #d3d3d3);
-  padding: 1.5rem;
+  background: #FFDBB8;
+  padding: 2rem 1.5rem;
+  padding-top: calc(80px + 2rem);
 }
 
-.marginContainer{
+.marginContainer {
   max-width: 72rem;
-  margin-left: auto; 
+  margin-left: auto;
   margin-right: auto;
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .bodyPedidos {
+    padding: 1rem;
+    padding-top: calc(80px + 1rem);
+  }
 }

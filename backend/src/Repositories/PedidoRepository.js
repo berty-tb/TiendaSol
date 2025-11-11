@@ -32,7 +32,6 @@ export class PedidoRepository {
   }
 
   async update(id, cambios, options = {}) {
-    // Use the query so we can populate the returned document.
     const query = PedidoModel.findByIdAndUpdate(
         id,
         cambios,

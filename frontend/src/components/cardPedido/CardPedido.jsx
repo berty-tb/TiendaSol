@@ -1,7 +1,12 @@
 import styles from "./CardPedido.module.css";
 import { LocalMall, LocalShipping, Payments, Person, NavigateNext } from "@mui/icons-material";
+import { EstadosPedido } from "../../constants/EstadosPedido";
 
 const CardPedido = ({ pedido, onVerDetalle }) => {
+  if (!pedido) {
+    return null;
+  }
+
   const getEstadoClase = (estado) => {
     const clases = {
       [EstadosPedido.PENDIENTE]: styles.pendiente,
@@ -15,7 +20,11 @@ const CardPedido = ({ pedido, onVerDetalle }) => {
   };
 
   const formatearFecha = (fecha) => {
-    return fecha.toLocaleDateString("es-AR", {
+    if (!fecha) return 'Fecha no disponible';
+    const fechaObj = fecha instanceof Date ? fecha : new Date(fecha);
+    if (isNaN(fechaObj.getTime())) return 'Fecha inválida';
+    
+    return fechaObj.toLocaleDateString("es-AR", {
       day: "2-digit",
       month: "long",
       year: "numeric",
@@ -33,7 +42,7 @@ const CardPedido = ({ pedido, onVerDetalle }) => {
             </div>
           </div>
           <span className={`${styles.estadoBadge} ${getEstadoClase(pedido.estado)}`}>
-            {pedido.estado.replace("_", " ")}
+            {pedido.estado?.replace(/_/g, " ") || 'Desconocido'}
           </span>
         </div>
 
@@ -83,7 +92,7 @@ const CardPedido = ({ pedido, onVerDetalle }) => {
           <div>
             <p className={styles.totalLabel}>Total</p>
             <p className={styles.totalValue}>
-              ${pedido.calcularTotal().toLocaleString("es-AR", { minimumFractionDigits: 2 })}
+              ${(pedido.calcularTotal ? pedido.calcularTotal() : pedido.total || 0).toLocaleString("es-AR", { minimumFractionDigits: 2 })}
             </p>
           </div>
           <button
