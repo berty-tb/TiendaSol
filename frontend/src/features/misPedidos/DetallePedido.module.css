@@ -1,0 +1,145 @@
+@import '../../styles/variables.css';
+
+.detalleContainer {
+  padding: 1rem;
+}
+
+.volverBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #FFAE5D;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.volverBtn:hover {
+  color: #FF9C3F;
+}
+
+.card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+}
+
+.title {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 0.5rem;
+}
+
+.fecha {
+  color: #4b5563;
+  font-size: 0.95rem;
+}
+
+.estadoBadge {
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 2px solid;
+  text-transform: capitalize;
+}
+
+.entregado {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #86efac;
+}
+
+.enCamino {
+  background: #dbeafe;
+  color: #1e3a8a;
+  border-color: #93c5fd;
+}
+
+.cancelado {
+  background: #fee2e2;
+  color: #991b1b;
+  border-color: #fca5a5;
+}
+
+.estadoDefault {
+  background: #f3f4f6;
+  color: #1f2937;
+  border-color: #d1d5db;
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.subtitulo {
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 0.75rem;
+}
+
+.infoText {
+  color: #4b5563;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.motivoCancelacion {
+  color: #dc2626;
+}
+
+.productosTitulo {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 1rem;
+}
+
+.listaProductos {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.totalContainer {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid #e5e7eb;
+}
+
+.totalWrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.totalLabel {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.totalValor {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: #FF9C3F;
+}

@@ -11,7 +11,12 @@ function escapeRegExp(string) {
 
 export function mapToMongoCriteria(listadoProductoFiltro) {
 
-    const filter = { vendedor: listadoProductoFiltro.getVendedorId(), activo: listadoProductoFiltro.isActivo() }; //Solo filrar por productos activos
+    const filter = { activo: listadoProductoFiltro.isActivo() }; // Solo filtrar por productos activos
+
+    // Filtrar por vendedor solo si está presente
+    if (listadoProductoFiltro.getVendedorId()) {
+        filter.vendedor = listadoProductoFiltro.getVendedorId();
+    }
 
     // Filtros independientes
     if (listadoProductoFiltro.getTitulo()) {

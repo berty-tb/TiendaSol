@@ -114,7 +114,7 @@ const Home = () => {
         <Header/>
         <Hero/>
 
-        <Categories />
+        <Categories/>
 
         <section className={styles.featured}>
           <div className={styles.container}>
@@ -128,10 +128,10 @@ const Home = () => {
               <p className={styles.subtitle}>Nuestros productos más elegidos por los clientes</p>
 
               <div className={styles.carouselWrapper}>
-                <button 
-                  onClick={() => scroll("left")} 
-                  className={styles.scrollBtn}
-                  aria-label="Scroll left"
+                <button
+                    onClick={() => scroll("left")}
+                    className={styles.scrollBtn}
+                    aria-label="Scroll left"
                 >
                   <ArrowBackIosNewIcon/>
                 </button>
@@ -142,10 +142,10 @@ const Home = () => {
                   ))}
                 </div>
 
-                <button 
-                  onClick={() => scroll("right")} 
-                  className={styles.scrollBtn}
-                  aria-label="Scroll right"
+                <button
+                    onClick={() => scroll("right")}
+                    className={styles.scrollBtn}
+                    aria-label="Scroll right"
                 >
                   <ArrowForwardIosIcon/>
                 </button>
@@ -155,9 +155,9 @@ const Home = () => {
           </div>
         </section>
 
-        <Benefits />
+        <Benefits/>
 
-        <Newsletter />
+        <Newsletter/>
 
         <Footer/>
       </>

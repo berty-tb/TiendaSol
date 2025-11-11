@@ -10,6 +10,9 @@
     display: flex;
     flex-direction: column;
     height: 100%;
+    min-height: 420px; 
+    max-width: 300px; 
+    width: 100%;
     cursor: pointer;
     position: relative;
     overflow: hidden;
@@ -29,7 +32,7 @@
 }
 
 .card:hover::before {
-    transform: scaleX(1);
+    transform: scaleX(3);
 }
 
 .card:hover {
@@ -40,12 +43,13 @@
 
 .imageWrapper {
     width: 100%;
-    aspect-ratio: 1;
+    height: 200px; 
     border-radius: var(--radius-md);
     overflow: hidden;
     margin-bottom: var(--spacing-md);
     background: var(--color-bg-light);
     position: relative;
+    flex-shrink: 0; 
 }
 
 .imageWrapper::after {
@@ -70,24 +74,42 @@
     transform: scale(1.08);
 }
 
+.content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.vendor {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    font-weight: var(--font-weight-medium);
+    margin: 0;
+    letter-spacing: 0.02em;
+    text-transform: capitalize;
+}
+
 .name {
-    font-size: 1.1rem;
-    font-weight: var(--font-weight-semibold);
+    font-size: 1.25rem;
+    font-weight: var(--font-weight-bold);
     color: var(--color-text-primary);
-    margin-bottom: var(--spacing-xs);
-    line-height: var(--line-height-tight);
+    margin: var(--spacing-xs) 0;
+    line-height: 1.3;
+    line-clamp: 2;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
-    min-height: 3rem;
+    min-height: 3.2rem;
+    max-height: 3.2rem;
 }
 
 .price {
     color: var(--color-accent);
-    font-weight: var(--font-weight-bold);
-    font-size: 1.25rem;
-    margin-bottom: var(--spacing-md);
+    font-weight: var(--font-weight-medium);
+    font-size: 0.9rem;
+    margin: 0;
     letter-spacing: -0.01em;
 }
 
@@ -167,12 +189,13 @@
     }
 
     .name {
-        font-size: 1rem;
-        min-height: 2.5rem;
+        font-size: 1.1rem;
+        min-height: 2.8rem;
+        max-height: 2.8rem;
     }
 
     .price {
-        font-size: 1.15rem;
+        font-size: 0.85rem;
     }
 
     .button {

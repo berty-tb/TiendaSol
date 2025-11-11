@@ -47,4 +47,8 @@ export class ProductoService {
       throw new Error("No se pudieron obtener los productos");
     }
   }
+
+  async obtenerProductoPorId(id) {
+    return await this.productRepository.findById(id);
+  }
 }
