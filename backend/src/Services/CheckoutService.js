@@ -1,3 +1,5 @@
+import mongoose from 'mongoose';
+
 export class CheckoutService {
   constructor(productRepository, pedidoService, userRepository, direccionRepository) {
     this.productRepository = productRepository;
@@ -11,41 +13,72 @@ export class CheckoutService {
       throw new Error("El carrito debe contener al menos un item");
     }
 
-    await this.userRepository.getById(comprador);
+    await this.userRepository.getById(String(comprador));
+    await this.direccionRepository.findById(String(direccionEntrega));
 
-    await this.direccionRepository.findById(direccionEntrega);
+    const session = await mongoose.startSession();
+    try {
+      session.startTransaction();
 
-    const grupos = {};
-    for (const it of items) {
-      const prodId = it.producto;
-      const cantidad = it.cantidad;
+      const grupos = {};
+      for (const it of items) {
+        const prodId = String(it.producto);
+        const cantidad = Number(it.cantidad) || 0;
 
-      const producto = await this.productRepository.findById(prodId);
+        if (!prodId) {
+          throw new Error(`Producto inválido en el carrito: ${JSON.stringify(it)}`);
+        }
+        if (cantidad <= 0) {
+          throw new Error(`Cantidad inválida para el producto ${prodId}: ${it.cantidad}`);
+        }
 
-      const vendedorId = producto.vendedor._id.toString()
+        const producto = await this.productRepository.findById(prodId, {session});
 
-      if (!grupos[vendedorId]) grupos[vendedorId] = [];
-      grupos[vendedorId].push({ producto, cantidad });
+        if (!producto) {
+          throw new Error(`Producto no encontrado: ${prodId}`);
+        }
+
+        const vendedorId = (producto.vendedor?._id ?? producto.vendedor)?.toString?.() ?? String(producto.vendedor || 'unknown');
+
+        if (!grupos[vendedorId]) grupos[vendedorId] = [];
+        grupos[vendedorId].push({ producto, cantidad });
+      }
+
+      const pedidosCreados = [];
+
+      for (const itemsDelVendedor of Object.values(grupos)) {
+        const itemsPayload = itemsDelVendedor.map((i) => ({
+          producto: String(i.producto._id ?? i.producto),
+          cantidad: Number(i.cantidad)
+        }));
+
+        const pedidoData = {
+          comprador: String(comprador),
+          moneda: moneda,
+          direccionEntrega: String(direccionEntrega),
+          items: itemsPayload,
+          session
+        };
+
+        const pedido = await this.pedidoService.createPedido(pedidoData);
+        pedidosCreados.push(pedido);
+      }
+
+      await session.commitTransaction();
+      await session.endSession();
+
+      return pedidosCreados;
+    } catch (err) {
+      try {
+        await session.abortTransaction();
+      } catch (abortErr) {
+        console.error("Failed to abort checkout transaction:", abortErr);
+      }
+      try {
+        await session.endSession();
+      } catch (endErr) {
+      }
+      throw err;
     }
-
-    const pedidosCreados = [];
-    for (const [vendedorId, itemsDelVendedor] of Object.entries(grupos)) {
-      const itemsPayload = itemsDelVendedor.map((i) => ({
-        producto: i.producto._id ?? i.producto,
-        cantidad: i.cantidad
-      }));
-
-      const pedidoData = {
-        comprador,
-        moneda: moneda,
-        direccionEntrega,
-        items: itemsPayload
-      };
-
-      const pedido = await this.pedidoService.createPedido(pedidoData);
-      pedidosCreados.push(pedido);
-    }
-
-    return pedidosCreados;
   }
 }

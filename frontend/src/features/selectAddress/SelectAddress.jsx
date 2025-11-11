@@ -19,12 +19,6 @@ import ReceiptIcon from "@mui/icons-material/Receipt";
 import PlaceIcon from "@mui/icons-material/Place";
 import MapSelector from "../../components/mapSelector/MapSelector";
 
-/**
- * SelectAddress
- * - Lista las direcciones del usuario (GET /usuarios/:id/direcciones)
- * - Permite crear una nueva dirección (POST /usuarios/:id/direcciones)
- * - Al confirmar envía el carrito al backend (POST /checkout) usando la dirección seleccionada
- */
 export default function SelectAddress() {
   const navigate = useNavigate();
   const { user } = useUser();
@@ -63,7 +57,6 @@ export default function SelectAddress() {
       return;
     }
     fetchAddresses();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userId]);
 
   async function fetchAddresses() {
@@ -177,7 +170,6 @@ export default function SelectAddress() {
     navigate("/");
   }
 
-  // Si ya se generaron pedidos mostramos la confirmación
   if (ordersResult) {
     return (
         <main className={styles.page}>
@@ -194,16 +186,24 @@ export default function SelectAddress() {
               </div>
 
               <div className={styles.ordersGrid}>
-                {ordersResult.map((pedido) => (
+                {ordersResult.map((pedido) => {
+                  const subtotal = pedido.total ?? 0;
+                  const envio = subtotal > 0 ? 1200 : 0;
+                  const iva = Math.round(subtotal * 0.21);
+                  const totalConEnvioYIva = subtotal + envio + iva;
+
+                  return (
                     <article key={pedido.id} className={styles.orderCard}>
                       <div className={styles.orderCardHeader}>
                         <ReceiptIcon className={styles.orderIcon} />
-                        <h2 className={styles.orderCardTitle}>Pedido #{pedido.id}</h2>
+                        <h2 className={styles.orderCardTitle} title={pedido.id}>
+                          Pedido #{pedido.id}
+                        </h2>
                       </div>
                       
                       <div className={styles.orderCardSection}>
                         <p className={styles.orderCardLabel}>Vendedor</p>
-                        <p className={styles.orderCardValue}>{pedido.vendedor || pedido.vendedorId || "—"}</p>
+                        <p className={styles.orderCardValue}>{pedido.vendedor?.nombre || "Desconocido"}</p>
                       </div>
 
                       <div className={styles.orderCardSection}>
@@ -212,14 +212,15 @@ export default function SelectAddress() {
                           Dirección de entrega
                         </div>
                         <address className={styles.orderAddress}>
-                          {pedido.direccionEntrega?.calle ?? "Dirección registrada"}
-                          {pedido.direccionEntrega?.altura && ` ${pedido.direccionEntrega.altura}`}
-                          {pedido.direccionEntrega?.piso && `, Piso ${pedido.direccionEntrega.piso}`}
-                          {pedido.direccionEntrega?.departamento && `, Dto. ${pedido.direccionEntrega.departamento}`}
-                          <br />
-                          {pedido.direccionEntrega?.ciudad && `${pedido.direccionEntrega.ciudad}, `}
-                          {pedido.direccionEntrega?.provincia && `${pedido.direccionEntrega.provincia}`}
-                          {pedido.direccionEntrega?.codigoPostal && ` (${pedido.direccionEntrega.codigoPostal})`}
+                          {pedido.direccionEntrega?.calle ? (
+                            <>
+                              {pedido.direccionEntrega.calle} {pedido.direccionEntrega.altura}
+                              {pedido.direccionEntrega.piso && `, Piso ${pedido.direccionEntrega.piso}`}
+                              {pedido.direccionEntrega.departamento && `, Dto. ${pedido.direccionEntrega.departamento}`}
+                            </>
+                          ) : (
+                            "Dirección registrada"
+                          )}
                         </address>
                       </div>
 
@@ -229,7 +230,14 @@ export default function SelectAddress() {
                           {pedido.items.map((it, idx) => (
                               <li key={idx} className={styles.orderItem}>
                                 <span className={styles.orderItemQuantity}>{it.cantidad}x</span>
-                                <span className={styles.orderItemName}>{it.producto || it.title}</span>
+                                <span className={styles.orderItemName}>
+                                  {
+                                    (it.producto && (it.producto.titulo || it.producto.title || it.producto.nombre))
+                                      || it.title
+                                      || it.producto
+                                      || "Producto desconocido"
+                                  }
+                                </span>
                                 <span className={styles.orderItemPrice}>
                                   {(it.precioUnitario ?? it.price)?.toLocaleString?.("es-AR", { style: "currency", currency: "ARS" }) ?? ""}
                                 </span>
@@ -238,14 +246,36 @@ export default function SelectAddress() {
                         </ul>
                       </div>
 
+                      <div className={styles.orderCardSummary}>
+                        <div className={styles.orderSummaryRow}>
+                          <span className={styles.orderSummaryLabel}>Subtotal</span>
+                          <span className={styles.orderSummaryValue}>
+                            {subtotal.toLocaleString("es-AR", { style: "currency", currency: "ARS" })}
+                          </span>
+                        </div>
+                        <div className={styles.orderSummaryRow}>
+                          <span className={styles.orderSummaryLabel}>Envío</span>
+                          <span className={styles.orderSummaryValue}>
+                            {envio.toLocaleString("es-AR", { style: "currency", currency: "ARS" })}
+                          </span>
+                        </div>
+                        <div className={styles.orderSummaryRow}>
+                          <span className={styles.orderSummaryLabel}>IVA (21%)</span>
+                          <span className={styles.orderSummaryValue}>
+                            {iva.toLocaleString("es-AR", { style: "currency", currency: "ARS" })}
+                          </span>
+                        </div>
+                      </div>
+
                       <div className={styles.orderCardTotal}>
                         <span className={styles.orderTotalLabel}>Total pedido</span>
                         <strong className={styles.orderTotalValue}>
-                          {(pedido.total ?? 0).toLocaleString("es-AR", { style: "currency", currency: "ARS" })}
+                          {totalConEnvioYIva.toLocaleString("es-AR", { style: "currency", currency: "ARS" })}
                         </strong>
                       </div>
                     </article>
-                ))}
+                  );
+                })}
               </div>
 
               <div className={styles.confirmationActions}>
@@ -260,7 +290,6 @@ export default function SelectAddress() {
     );
   }
 
-  // UI principal: selección/creación de dirección + resumen lateral
   return (
       <main className={styles.page}>
         <div className={styles.container}>
@@ -531,7 +560,6 @@ export default function SelectAddress() {
             </aside>
           </div>
 
-          {/* Floating action area bottom-right */}
           <div className={styles.footerActions} role="region" aria-label="Acciones de checkout">
             <button 
               className={`${styles.btn} ${styles.btnSecondary}`} 

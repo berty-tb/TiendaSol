@@ -6,6 +6,19 @@ import {DireccionEntrega} from "../Domain/DireccionEntrega.js";
 
 export class PedidoMapper {
   static toDomain(pedidoDoc) {
+    if (!pedidoDoc) {
+      throw new Error("PedidoMapper.toDomain: se recibió 'pedidoDoc' nulo o indefinido");
+    }
+    if (!pedidoDoc.comprador) {
+      throw new Error("PedidoMapper.toDomain: el documento de pedido no contiene 'comprador'");
+    }
+    if (!pedidoDoc.direccionEntrega) {
+      throw new Error("PedidoMapper.toDomain: el documento de pedido no contiene 'direccionEntrega'");
+    }
+    if (!Array.isArray(pedidoDoc.items) || pedidoDoc.items.length === 0) {
+      throw new Error("PedidoMapper.toDomain: el documento de pedido no contiene 'items' válidos");
+    }
+
     const comprador = new Usuario(
         pedidoDoc.comprador._id,
         pedidoDoc.comprador.email,

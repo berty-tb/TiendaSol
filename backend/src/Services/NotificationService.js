@@ -16,10 +16,43 @@ export class NotificationService {
   }
 
   async notificar(pedido, motivo) {
-    const pedidoDoc = await this.pedidoRepository.findByIdWithPopulate(pedido._id);
+    if (!pedido) {
+      console.error("NotificationService.notificar: se recibió 'pedido' nulo o indefinido. Abortando notificación.");
+      return;
+    }
 
-    const pedidoMapped = PedidoMapper.toDomain(pedidoDoc);
-    pedidoMapped.actualizarEstado(pedido.estado, pedidoMapped.items[0].producto.vendedor, motivo);
+    const id = pedido._id ?? pedido.id;
+    if (!id) {
+      console.error("NotificationService.notificar: el pedido no tiene _id/id. Abortando notificación.");
+      return;
+    }
+
+    let pedidoDoc;
+    try {
+      pedidoDoc = await this.pedidoRepository.findByIdWithPopulate(id);
+    } catch (err) {
+      console.error("Error al buscar pedido poblado para notificación:", err);
+      pedidoDoc = null;
+    }
+
+    if (!pedidoDoc) {
+      console.warn("NotificationService.notificar: no se encontró pedido poblado, se usará el objeto proporcionado como fallback.");
+      pedidoDoc = pedido;
+    }
+
+    let pedidoMapped;
+    try {
+      pedidoMapped = PedidoMapper.toDomain(pedido);
+    } catch (err) {
+      console.error("Failed to map pedido for notification:", err);
+      return;
+    }
+
+    try {
+      pedidoMapped.actualizarEstado(pedido.estado, pedidoMapped.items[0]?.producto?.vendedor, motivo);
+    } catch (err) {
+      console.error("Error al actualizar estado del pedido en el mapper para notificación:", err);
+    }
 
     const notificaciones = FactoryNotificacion.crearSegunPedido(pedidoMapped);
     if (!notificaciones || notificaciones.length === 0) return;
@@ -27,8 +60,17 @@ export class NotificationService {
     await this.notificacionRepository.saveMany(notificaciones);
 
     if (this.io) {
-      console.log("Enviando notificación por socket a usuario:", pedido.comprador._id);
-      this.io.to(pedido.comprador._id.toString()).emit("nueva_notificacion", notificaciones);
+      try {
+        const compradorId = (pedido.comprador && (pedido.comprador._id ?? pedido.comprador.id)) || (pedidoDoc.comprador && (pedidoDoc.comprador._id ?? pedidoDoc.comprador.id));
+        if (compradorId) {
+          console.log("Enviando notificación por socket a usuario:", compradorId);
+          this.io.to(compradorId.toString()).emit("nueva_notificacion", notificaciones);
+        } else {
+          console.warn("No se pudo determinar comprador para emitir notificación por socket.");
+        }
+      } catch (err) {
+        console.error("Error al emitir notificación por socket:", err);
+      }
     }
   }
 

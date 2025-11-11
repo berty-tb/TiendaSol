@@ -55,7 +55,6 @@ export default function MapaSelector({
     (pos) => {
       if (!pos) return;
       const [lat, lng] = pos;
-      // emitir objeto con números
       onChange({ lat: Number(lat), lng: Number(lng) });
     },
     [onChange]
@@ -117,7 +116,7 @@ export default function MapaSelector({
         }}
       >
         <TileLayer
-          attribution='&copy; <a href="https://carto.com/">CARTO</a> &mdash; datos de mapa'
+          attribution='&copy; <a href="https://carto.com/">CARTO</a> &mdash;'
           url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
         />
 
