@@ -194,6 +194,24 @@
     margin-bottom: var(--spacing-sm);
 }
 
+.backButton {
+    align-self: flex-start;
+    color: var(--color-text-secondary) !important;
+    transition: all var(--transition-base) !important;
+    margin-bottom: var(--spacing-xs);
+}
+
+.backButton:hover {
+    color: var(--color-accent) !important;
+    background-color: var(--color-accent-light) !important;
+    transform: translateX(-2px);
+}
+
+.backButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
 .row {
     display: flex;
     align-items: center;

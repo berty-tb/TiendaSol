@@ -7,18 +7,24 @@ import {useNotifications} from "../../context/NotificationsContext";
 import CartIconButton from "../../features/cart/CartIconButton";
 import {useProductSearch} from "../../hooks/useProductSearch";
 import {useUserMenu} from "../../hooks/useUserMenu";
+import {useNavigate} from "react-router-dom";
 
 const Header = () => {
   const {user} = useUser();
   const {count} = useNotifications();
+  const navigate = useNavigate();
 
   const {searchTerm, setSearchTerm, handleSearchSubmit} = useProductSearch();
   const {menuProps, handleOpen, handleMenuClick} = useUserMenu();
 
+  const handleLogoClick = () => {
+    navigate('/');
+  };
+
   return (
       <header className={styles.header}>
         <div className={styles.container}>
-          <div className={styles.logo}>
+          <div className={styles.logo} onClick={handleLogoClick}>
             <span className={styles.logoText}>Tienda<b>Sol</b></span>
           </div>
 
