@@ -4,7 +4,7 @@ import Header from "../../components/header/Header";
 import ProductService from "../../services/ProductService";
 import ProductFilters from "../../components/ProductFilters/ProductFilters";
 import {Box, CircularProgress, Typography} from "@mui/material";
-import ProductCard from "../../components/productCard/ProductCard";
+import ProductCard from '../../components/productCard/ProductCard';
 import styles from "./Products.module.css";
 import Footer from "../../components/footer/Footer";
 

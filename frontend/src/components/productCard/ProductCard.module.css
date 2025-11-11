@@ -88,6 +88,13 @@
     margin: 0;
     letter-spacing: 0.02em;
     text-transform: capitalize;
+    cursor: pointer;
+    transition: all var(--transition-base);
+}
+
+.vendor:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
 }
 
 .name {

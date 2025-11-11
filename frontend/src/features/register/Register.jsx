@@ -2,10 +2,11 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import UserService from "../../services/UserService";
 import styles from "./Register.module.css";
-import { CircularProgress, TextField } from "@mui/material";
+import { CircularProgress, IconButton } from "@mui/material";
 import SunnyIcon from "@mui/icons-material/Sunny";
 import ErrorOutlineIcon from "@mui/icons-material/ErrorOutline";
 import HowToRegIcon from "@mui/icons-material/HowToReg";
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import TextFieldForm from "../../components/textFieldForm/TextFieldForm";
 import {
   validateEmail,
@@ -176,6 +177,14 @@ const Register = () => {
 
         <main className={styles.rightPanel}>
           <div className={styles.header}>
+            <IconButton
+              onClick={() => navigate("/")}
+              className={styles.backButton}
+              aria-label="Volver al inicio"
+              disabled={loading}
+            >
+              <ArrowBackIcon />
+            </IconButton>
             <div className={styles.row}>
               <h2 id="register-title" className={styles.registerTitle}>
                 Regístrate

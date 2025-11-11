@@ -12,11 +12,11 @@ function parsePrice(price) {
 export function mapProductToCartItem(product) {
   return {
     productId: product._id || product.id,
-    title: product.name || product.titulo,
-    price: parsePrice(product.price || product.precio),
-    thumbnail: product.thumbnailUrl || product.image || product.imagenes?.[0] || '',
-    sellerId: product.seller?._id || product.vendedor,
-    sellerName: product.seller?.name || product.nombreVendedor,
+    title: product.titulo,
+    price: parsePrice(product.precio),
+    thumbnail: product.fotos?.[0] || '',
+    sellerId: product.vendedor,
+    sellerName: product.vendedorNombre,
     quantity: 1,
   };
 }

@@ -1,7 +1,12 @@
-import {useEffect, useMemo, useState} from 'react';
+import {useEffect, useState} from 'react';
 import {useLocation, useNavigate, useParams} from 'react-router-dom';
 import Header from '../../components/header/Header';
 import ProductService from '../../services/ProductService';
+import {useCart} from '../../context/CartContext';
+import {useUser} from '../../context/UserContext';
+import {mapProductToCartItem} from '../cart/cartMapper';
+import AuthPromptModal from '../cart/AuthPromptModal';
+import {Alert, Snackbar} from '@mui/material';
 import styles from './ProductDetail.module.css';
 import Footer from '../../components/footer/Footer';
 
@@ -10,30 +15,63 @@ const ProductDetail = () => {
     const {id} = useParams();
     const navigate = useNavigate();
     const location = useLocation();
-    const productFromState = useMemo(() => location.state?.product ?? null, [location.state]);
-    const [product, setProduct] = useState(productFromState);
-    const [loading, setLoading] = useState(!productFromState);
+    const {addToCart} = useCart();
+    const {user} = useUser();
+    const [product, setProduct] = useState(null);
+    const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
+    const [openAuth, setOpenAuth] = useState(false);
+    const [showSnackbar, setShowSnackbar] = useState(false);
 
     useEffect(() => {
-        if (product) return;
-        const fetchProduct = async () => {
-            setLoading(true);
-            try {
-                const data = await ProductService.getById(id);
-                setProduct(data);
-                setError('');
-            } catch (err) {
-                console.error('Error trayendo producto', err);
-                setError('No pudimos cargar el producto');
-            } finally {
-                setLoading(false)
-            }
-        };
-        fetchProduct();
-    }, [id, product]);
+        // Intentar obtener producto del estado de navegación primero
+        const productFromState = location.state?.product;
 
-    if (loading) return <div className={styles.center}> Cargando...</div>;
+        if (productFromState) {
+            setProduct(productFromState);
+            setLoading(false);
+        } else {
+            // Si no hay producto en el estado, hacer fetch
+            const fetchProduct = async () => {
+                setLoading(true);
+                try {
+                    const data = await ProductService.getById(id);
+                    setProduct(data);
+                    setError('');
+                } catch (err) {
+                    console.error('Error trayendo producto', err);
+                    setError('No pudimos cargar el producto');
+                } finally {
+                    setLoading(false);
+                }
+            };
+            fetchProduct();
+        }
+    }, [id, location.state]);
+
+    const handleAddToCart = () => {
+        if (!user) {
+            setOpenAuth(true);
+            return;
+        }
+
+        const cartItem = mapProductToCartItem(product);
+        addToCart(cartItem, 1);
+        setShowSnackbar(true);
+    };
+
+    const handleCloseSnackbar = () => {
+        setShowSnackbar(false);
+    };
+
+    if (loading) return (
+        <>
+            <Header />
+            <div className={styles.center}>Cargando producto...</div>
+            <Footer />
+        </>
+    );
+
     if (error || !product) {
         return (
             <>
@@ -43,7 +81,7 @@ const ProductDetail = () => {
                 <button onClick={() => navigate('/productos')}> Volver</button>
             </>
         );
-    };
+    }
 
     return (
         <>
@@ -70,9 +108,31 @@ const ProductDetail = () => {
                         <li><strong>Stock:</strong> {product.stock}</li>
                         <li><strong>Categorías:</strong> {product.categorias?.join(', ') || 'Sin categorías'}</li>
                     </ul>
-                    <button className={styles.cta}>Agregar al carrito</button>
+                    <button className={styles.cta} onClick={handleAddToCart}>
+                        Agregar al carrito
+                    </button>
                 </section>
             </main>
+
+            {/* Modal de autenticación */}
+            <AuthPromptModal open={openAuth} onClose={() => setOpenAuth(false)} />
+
+            {/* Snackbar para feedback */}
+            <Snackbar
+                open={showSnackbar}
+                autoHideDuration={2000}
+                onClose={handleCloseSnackbar}
+                anchorOrigin={{vertical: 'bottom', horizontal: 'right'}}
+            >
+                <Alert
+                    onClose={handleCloseSnackbar}
+                    severity="success"
+                    sx={{width: '100%'}}
+                >
+                    {product.titulo} agregado al carrito
+                </Alert>
+            </Snackbar>
+
             <Footer/>
         </>
     );

@@ -2,10 +2,11 @@ import { useState, useEffect } from "react";
 import { useUser } from "../../context/UserContext";
 import { useNavigate } from "react-router-dom";
 import styles from "./Login.module.css";
-import { CircularProgress } from "@mui/material";
+import { CircularProgress, IconButton } from "@mui/material";
 import SunnyIcon from "@mui/icons-material/Sunny";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import ErrorOutlineIcon from "@mui/icons-material/ErrorOutline";
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import TextFieldForm from "../../components/textFieldForm/TextFieldForm";
 import {validateEmail, validatePassword} from "../../helpers/validators"
 
@@ -121,6 +122,14 @@ const Login = () => {
 
         <main className={styles.rightPanel}>
           <div className={styles.header}>
+            <IconButton
+              onClick={() => navigate("/")}
+              className={styles.backButton}
+              aria-label="Volver al inicio"
+              disabled={loading}
+            >
+              <ArrowBackIcon />
+            </IconButton>
             <div className={styles.row}>
               <h2 id="login-title" className={styles.loginTitle}>
                 Iniciar sesión

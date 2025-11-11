@@ -10,6 +10,7 @@ const ProductService = {
   async getAllWithFilters(filters) {
     const params = new URLSearchParams();
     
+    if (filters.vendedorId) params.append('vendedorId', filters.vendedorId);
     if (filters.titulo) params.append('titulo', filters.titulo);
     if (filters.descripcion) params.append('descripcion', filters.descripcion);
     if (filters.categoria) params.append('categoria', filters.categoria);
