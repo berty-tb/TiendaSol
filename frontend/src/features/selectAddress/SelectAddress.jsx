@@ -4,6 +4,18 @@ import api from "../../services/axios";
 import { useUser } from "../../context/UserContext";
 import { useCart } from "../../context/CartContext";
 import styles from "./SelectAddress.module.css";
+import { CircularProgress } from "@mui/material";
+import LocationOnIcon from "@mui/icons-material/LocationOn";
+import AddLocationIcon from "@mui/icons-material/AddLocation";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import ErrorOutlineIcon from "@mui/icons-material/ErrorOutline";
+import ShoppingCartCheckoutIcon from "@mui/icons-material/ShoppingCartCheckout";
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import RefreshIcon from "@mui/icons-material/Refresh";
+import HomeIcon from "@mui/icons-material/Home";
+import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
+import LocalShippingIcon from "@mui/icons-material/LocalShipping";
+import ReceiptIcon from "@mui/icons-material/Receipt";
 
 /**
  * SelectAddress
@@ -80,7 +92,6 @@ export default function SelectAddress() {
       await fetchAddresses();
       setSelectedId(created._id || created.id || "");
       setForm({
-        ...form,
         calle: "",
         altura: "",
         piso: "",
@@ -88,6 +99,9 @@ export default function SelectAddress() {
         codigoPostal: "",
         ciudad: "",
         provincia: "",
+        pais: "",
+        lat: null,
+        lon: null,
       });
     } catch (err) {
       console.error("SelectAddress.handleCreateAddress:", err);
@@ -149,43 +163,81 @@ export default function SelectAddress() {
   if (ordersResult) {
     return (
         <main className={styles.page}>
-          <section className={styles.confirmation}>
-            <h1>Pedidos generados</h1>
-            <p role="status" aria-live="polite">Se generaron {ordersResult.length} pedido(s).</p>
+          <div className={styles.confirmationContainer}>
+            <section className={styles.confirmation}>
+              <div className={styles.confirmationHeader}>
+                <div className={styles.successIconWrapper}>
+                  <CheckCircleOutlineIcon className={styles.successIcon} />
+                </div>
+                <h1 className={styles.confirmationTitle}>¡Pedidos generados exitosamente!</h1>
+                <p className={styles.confirmationSubtitle} role="status" aria-live="polite">
+                  Se generaron {ordersResult.length} pedido(s). Recibirás un email de confirmación próximamente.
+                </p>
+              </div>
 
-            {ordersResult.map((pedido) => (
-                <article key={pedido.id} className={styles.orderCard}>
-                  <h2>Pedido: {pedido.id}</h2>
-                  <p><strong>Vendedor:</strong> {pedido.vendedor || pedido.vendedorId || "—"}</p>
+              <div className={styles.ordersGrid}>
+                {ordersResult.map((pedido) => (
+                    <article key={pedido.id} className={styles.orderCard}>
+                      <div className={styles.orderCardHeader}>
+                        <ReceiptIcon className={styles.orderIcon} />
+                        <h2 className={styles.orderCardTitle}>Pedido #{pedido.id}</h2>
+                      </div>
+                      
+                      <div className={styles.orderCardSection}>
+                        <p className={styles.orderCardLabel}>Vendedor</p>
+                        <p className={styles.orderCardValue}>{pedido.vendedor || pedido.vendedorId || "—"}</p>
+                      </div>
 
-                  <h3>Dirección de entrega</h3>
-                  <address>
-                    {pedido.direccionEntrega?.calle ?? "Dirección registrada"}
-                    <br />
-                    {pedido.direccionEntrega?.ciudad ?? ""}
-                  </address>
+                      <div className={styles.orderCardSection}>
+                        <div className={styles.orderCardLabel}>
+                          <LocalShippingIcon className={styles.sectionIcon} />
+                          Dirección de entrega
+                        </div>
+                        <address className={styles.orderAddress}>
+                          {pedido.direccionEntrega?.calle ?? "Dirección registrada"}
+                          {pedido.direccionEntrega?.altura && ` ${pedido.direccionEntrega.altura}`}
+                          {pedido.direccionEntrega?.piso && `, Piso ${pedido.direccionEntrega.piso}`}
+                          {pedido.direccionEntrega?.departamento && `, Dto. ${pedido.direccionEntrega.departamento}`}
+                          <br />
+                          {pedido.direccionEntrega?.ciudad && `${pedido.direccionEntrega.ciudad}, `}
+                          {pedido.direccionEntrega?.provincia && `${pedido.direccionEntrega.provincia}`}
+                          {pedido.direccionEntrega?.codigoPostal && ` (${pedido.direccionEntrega.codigoPostal})`}
+                        </address>
+                      </div>
 
-                  <h3>Items</h3>
-                  <ul>
-                    {pedido.items.map((it, idx) => (
-                        <li key={idx}>
-                          {it.cantidad} x {it.producto || it.title} —{" "}
-                          {(it.precioUnitario ?? it.price)?.toLocaleString?.("es-AR", { style: "currency", currency: "ARS" }) ?? ""}
-                        </li>
-                    ))}
-                  </ul>
+                      <div className={styles.orderCardSection}>
+                        <p className={styles.orderCardLabel}>Items</p>
+                        <ul className={styles.orderItemsList}>
+                          {pedido.items.map((it, idx) => (
+                              <li key={idx} className={styles.orderItem}>
+                                <span className={styles.orderItemQuantity}>{it.cantidad}x</span>
+                                <span className={styles.orderItemName}>{it.producto || it.title}</span>
+                                <span className={styles.orderItemPrice}>
+                                  {(it.precioUnitario ?? it.price)?.toLocaleString?.("es-AR", { style: "currency", currency: "ARS" }) ?? ""}
+                                </span>
+                              </li>
+                          ))}
+                        </ul>
+                      </div>
 
-                  <div>
-                    <strong>Total pedido:</strong>{" "}
-                    <strong>{(pedido.total ?? 0).toLocaleString("es-AR", { style: "currency", currency: "ARS" })}</strong>
-                  </div>
-                </article>
-            ))}
+                      <div className={styles.orderCardTotal}>
+                        <span className={styles.orderTotalLabel}>Total pedido</span>
+                        <strong className={styles.orderTotalValue}>
+                          {(pedido.total ?? 0).toLocaleString("es-AR", { style: "currency", currency: "ARS" })}
+                        </strong>
+                      </div>
+                    </article>
+                ))}
+              </div>
 
-            <div style={{ marginTop: 16 }}>
-              <button className={styles.btn} onClick={() => navigate("/")}>Volver al inicio</button>
-            </div>
-          </section>
+              <div className={styles.confirmationActions}>
+                <button className={`${styles.btn} ${styles.btnPrimary}`} onClick={() => navigate("/")}>
+                  <HomeIcon className={styles.btnIcon} />
+                  Volver al inicio
+                </button>
+              </div>
+            </section>
+          </div>
         </main>
     );
   }
@@ -193,108 +245,274 @@ export default function SelectAddress() {
   // UI principal: selección/creación de dirección + resumen lateral
   return (
       <main className={styles.page}>
-        <header className={styles.header}>
-          <h1>Elegir dirección de entrega</h1>
-          <p>Seleccioná una de tus direcciones o creá una nueva</p>
-        </header>
+        <div className={styles.container}>
+          <header className={styles.header}>
+            <div className={styles.headerContent}>
+              <LocationOnIcon className={styles.headerIcon} />
+              <div>
+                <h1 className={styles.headerTitle}>Elegir dirección de entrega</h1>
+                <p className={styles.headerSubtitle}>Seleccioná una de tus direcciones o creá una nueva</p>
+              </div>
+            </div>
+          </header>
 
-        <div className={styles.grid}>
-          <div className={styles.left}>
-            <section className={styles.section}>
-              <h2>Direcciones</h2>
-              {loading && <p>Cargando direcciones…</p>}
-              {error && <p className={styles.error}>{error}</p>}
-              {!loading && addresses.length === 0 && <p>No tenés direcciones guardadas.</p>}
+          {error && (
+            <div className={styles.alert} role="alert" aria-live="assertive">
+              <ErrorOutlineIcon className={styles.alertIcon} />
+              <span>{error}</span>
+            </div>
+          )}
 
-              <ul className={styles.itemList}>
-                {addresses.map((d) => (
-                    <li key={d._id || d.id} className={styles.item}>
-                      <div className={styles.itemInfo}>
-                        <div className={styles.itemTitle}>{d.calle} {d.altura}</div>
-                        <div className={styles.itemMeta}>{d.ciudad} - {d.provincia} ({d.codigoPostal})</div>
-                      </div>
-                      <div>
-                        <label>
-                          <input
+          <div className={styles.grid}>
+            <div className={styles.left}>
+              <section className={styles.section}>
+                <div className={styles.sectionHeader}>
+                  <LocationOnIcon className={styles.sectionIcon} />
+                  <h2 className={styles.sectionTitle}>Direcciones guardadas</h2>
+                </div>
+                
+                {loading ? (
+                  <div className={styles.loadingContainer}>
+                    <CircularProgress size={32} />
+                    <p className={styles.loadingText}>Cargando direcciones…</p>
+                  </div>
+                ) : addresses.length === 0 ? (
+                  <div className={styles.emptyState}>
+                    <LocationOnIcon className={styles.emptyStateIcon} />
+                    <p className={styles.emptyStateText}>No tenés direcciones guardadas.</p>
+                    <p className={styles.emptyStateSubtext}>Creá una nueva dirección más abajo.</p>
+                  </div>
+                ) : (
+                  <ul className={styles.itemList}>
+                    {addresses.map((d) => {
+                      const isSelected = selectedId === (d._id || d.id);
+                      return (
+                        <li 
+                          key={d._id || d.id} 
+                          className={`${styles.item} ${isSelected ? styles.itemSelected : ''}`}
+                          onClick={() => setSelectedId(d._id || d.id)}
+                        >
+                          <div className={styles.itemRadio}>
+                            <input
                               type="radio"
                               name="address"
                               value={d._id || d.id}
-                              checked={selectedId === (d._id || d.id)}
+                              checked={isSelected}
                               onChange={() => setSelectedId(d._id || d.id)}
-                          />{" "}
-                          Usar
-                        </label>
-                      </div>
-                    </li>
-                ))}
-              </ul>
-            </section>
+                              className={styles.radioInput}
+                            />
+                            {isSelected && <CheckCircleIcon className={styles.radioCheck} />}
+                          </div>
+                          <div className={styles.itemInfo}>
+                            <div className={styles.itemTitle}>
+                              {d.calle} {d.altura}
+                              {d.piso && `, Piso ${d.piso}`}
+                              {d.departamento && `, Dto. ${d.departamento}`}
+                            </div>
+                            <div className={styles.itemMeta}>
+                              {d.ciudad} - {d.provincia}
+                              {d.codigoPostal && ` (${d.codigoPostal})`}
+                            </div>
+                          </div>
+                          {isSelected && (
+                            <div className={styles.itemBadge}>
+                              <CheckCircleIcon className={styles.badgeIcon} />
+                              Seleccionada
+                            </div>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </section>
 
-            <section className={styles.section}>
-              <h2>Crear nueva dirección</h2>
-              <form onSubmit={handleCreateAddress} className={styles.form} noValidate>
-                <div className={styles.formRow}>
-                  <input name="calle" placeholder="Calle" value={form.calle} onChange={onChangeField} required />
-                  <input name="altura" placeholder="Altura" value={form.altura} onChange={onChangeField} required />
+              <section className={styles.section}>
+                <div className={styles.sectionHeader}>
+                  <AddLocationIcon className={styles.sectionIcon} />
+                  <h2 className={styles.sectionTitle}>Crear nueva dirección</h2>
                 </div>
+                <form onSubmit={handleCreateAddress} className={styles.form} noValidate>
+                  <div className={styles.formRow}>
+                    <div className={styles.formField}>
+                      <input 
+                        name="calle" 
+                        placeholder="Calle" 
+                        value={form.calle} 
+                        onChange={onChangeField} 
+                        required 
+                        className={styles.input}
+                      />
+                    </div>
+                    <div className={styles.formField}>
+                      <input 
+                        name="altura" 
+                        placeholder="Altura" 
+                        value={form.altura} 
+                        onChange={onChangeField} 
+                        required 
+                        className={styles.input}
+                      />
+                    </div>
+                  </div>
 
-                <div className={styles.formRow}>
-                  <input name="piso" placeholder="Piso" value={form.piso} onChange={onChangeField} />
-                  <input name="departamento" placeholder="Departamento" value={form.departamento} onChange={onChangeField} />
-                </div>
+                  <div className={styles.formRow}>
+                    <div className={styles.formField}>
+                      <input 
+                        name="piso" 
+                        placeholder="Piso (opcional)" 
+                        value={form.piso} 
+                        onChange={onChangeField} 
+                        className={styles.input}
+                      />
+                    </div>
+                    <div className={styles.formField}>
+                      <input 
+                        name="departamento" 
+                        placeholder="Departamento (opcional)" 
+                        value={form.departamento} 
+                        onChange={onChangeField} 
+                        className={styles.input}
+                      />
+                    </div>
+                  </div>
 
-                <div className={styles.formRow}>
-                  <input name="codigoPostal" placeholder="Código Postal" value={form.codigoPostal} onChange={onChangeField} />
-                  <input name="ciudad" placeholder="Ciudad" value={form.ciudad} onChange={onChangeField} required />
-                </div>
+                  <div className={styles.formRow}>
+                    <div className={styles.formField}>
+                      <input 
+                        name="codigoPostal" 
+                        placeholder="Código Postal" 
+                        value={form.codigoPostal} 
+                        onChange={onChangeField} 
+                        className={styles.input}
+                      />
+                    </div>
+                    <div className={styles.formField}>
+                      <input 
+                        name="ciudad" 
+                        placeholder="Ciudad" 
+                        value={form.ciudad} 
+                        onChange={onChangeField} 
+                        required 
+                        className={styles.input}
+                      />
+                    </div>
+                  </div>
 
-                <div className={styles.formRow}>
-                  <input name="provincia" placeholder="Provincia" value={form.provincia} onChange={onChangeField} required />
-                  <input name="pais" placeholder="País" value={form.pais} onChange={onChangeField} required />
-                </div>
+                  <div className={styles.formRow}>
+                    <div className={styles.formField}>
+                      <input 
+                        name="provincia" 
+                        placeholder="Provincia" 
+                        value={form.provincia} 
+                        onChange={onChangeField} 
+                        required 
+                        className={styles.input}
+                      />
+                    </div>
+                    <div className={styles.formField}>
+                      <input 
+                        name="pais" 
+                        placeholder="País" 
+                        value={form.pais} 
+                        onChange={onChangeField} 
+                        required 
+                        className={styles.input}
+                      />
+                    </div>
+                  </div>
 
-                <div className={styles.actionsRow}>
-                  <button className={`${styles.btn} ${styles.btnPrimary}`} type="submit" disabled={creating}>{creating ? "Creando…" : "Crear dirección"}</button>
-                  <button type="button" className={`${styles.btn} ${styles.btnSecondary}`} onClick={fetchAddresses}>Refrescar</button>
+                  <div className={styles.actionsRow}>
+                    <button 
+                      className={`${styles.btn} ${styles.btnPrimary}`} 
+                      type="submit" 
+                      disabled={creating}
+                    >
+                      {creating ? (
+                        <>
+                          <CircularProgress size={16} className={styles.btnSpinner} />
+                          Creando…
+                        </>
+                      ) : (
+                        <>
+                          <AddLocationIcon className={styles.btnIcon} />
+                          Crear dirección
+                        </>
+                      )}
+                    </button>
+                    <button 
+                      type="button" 
+                      className={`${styles.btn} ${styles.btnSecondary}`} 
+                      onClick={fetchAddresses}
+                      disabled={loading}
+                    >
+                      <RefreshIcon className={styles.btnIcon} />
+                      Refrescar
+                    </button>
+                  </div>
+                </form>
+              </section>
+            </div>
+
+            <aside className={styles.aside}>
+              <div className={styles.summaryBox}>
+                <div className={styles.summaryHeader}>
+                  <ShoppingCartCheckoutIcon className={styles.summaryIcon} />
+                  <h3 className={styles.summaryTitle}>Resumen del pedido</h3>
                 </div>
-              </form>
-            </section>
+                <div className={styles.summaryContent}>
+                  <div className={styles.row}>
+                    <span className={styles.rowLabel}>Subtotal</span>
+                    <span className={styles.rowValue}>{(totalPrice ?? 0).toLocaleString("es-AR", { style: "currency", currency: "ARS" })}</span>
+                  </div>
+                  <div className={styles.row}>
+                    <span className={styles.rowLabel}>Envío</span>
+                    <span className={styles.rowValue}>{(totalPrice > 0 ? 1200 : 0).toLocaleString("es-AR", { style: "currency", currency: "ARS" })}</span>
+                  </div>
+                  <div className={styles.row}>
+                    <span className={styles.rowLabel}>IVA (21%)</span>
+                    <span className={styles.rowValue}>{Math.round((totalPrice ?? 0) * 0.21).toLocaleString("es-AR", { style: "currency", currency: "ARS" })}</span>
+                  </div>
+                  <div className={styles.summaryDivider}></div>
+                  <div className={styles.rowTotal}>
+                    <span className={styles.rowTotalLabel}>Total</span>
+                    <strong className={styles.rowTotalValue}>
+                      {((totalPrice ?? 0) + (totalPrice > 0 ? 1200 : 0) + Math.round((totalPrice ?? 0) * 0.21)).toLocaleString("es-AR", { style: "currency", currency: "ARS" })}
+                    </strong>
+                  </div>
+                </div>
+              </div>
+            </aside>
           </div>
 
-          <aside className={styles.aside}>
-            <div className={styles.summaryBox}>
-              <h3>Resumen del pedido</h3>
-              <div className={styles.row}>
-                <span>Subtotal</span>
-                <strong>{(totalPrice ?? 0).toLocaleString("es-AR", { style: "currency", currency: "ARS" })}</strong>
-              </div>
-              <div className={styles.row}>
-                <span>Envío</span>
-                <strong>{(totalPrice > 0 ? 1200 : 0).toLocaleString("es-AR", { style: "currency", currency: "ARS" })}</strong>
-              </div>
-              <div className={styles.row}>
-                <span>IVA (21%)</span>
-                <strong>{Math.round((totalPrice ?? 0) * 0.21).toLocaleString("es-AR", { style: "currency", currency: "ARS" })}</strong>
-              </div>
-              <hr />
-              <div className={styles.rowTotal}>
-                <span>Total</span>
-                <strong>{((totalPrice ?? 0) + (totalPrice > 0 ? 1200 : 0) + Math.round((totalPrice ?? 0) * 0.21)).toLocaleString("es-AR", { style: "currency", currency: "ARS" })}</strong>
-              </div>
-            </div>
-          </aside>
-        </div>
-
-        {/* Floating action area bottom-right */}
-        <div className={styles.footerActions} role="region" aria-label="Acciones de checkout">
-          <button className={`${styles.btn} ${styles.btnSecondary}`} onClick={handleBack} disabled={placing}>Volver</button>
-          <button
+          {/* Floating action area bottom-right */}
+          <div className={styles.footerActions} role="region" aria-label="Acciones de checkout">
+            <button 
+              className={`${styles.btn} ${styles.btnSecondary}`} 
+              onClick={handleBack} 
+              disabled={placing}
+            >
+              <ArrowBackIcon className={styles.btnIcon} />
+              Volver
+            </button>
+            <button
               className={`${styles.btn} ${styles.btnPrimary}`}
               onClick={handlePlaceOrder}
               disabled={placing || !selectedId || (cartItems?.length === 0)}
-          >
-            {placing ? "Procesando…" : "Confirmar pedido"}
-          </button>
+            >
+              {placing ? (
+                <>
+                  <CircularProgress size={16} className={styles.btnSpinner} />
+                  Procesando…
+                </>
+              ) : (
+                <>
+                  <ShoppingCartCheckoutIcon className={styles.btnIcon} />
+                  Confirmar pedido
+                </>
+              )}
+            </button>
+          </div>
         </div>
       </main>
   );
