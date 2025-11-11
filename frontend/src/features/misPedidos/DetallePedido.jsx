@@ -67,7 +67,7 @@ const DetallePedido = ({pedido, onVolver}) => {
             <div>
               <h3 className={styles.subtitulo}>Información del comprador</h3>
               <div className={styles.infoText}>
-                <p><strong>Nombre:</strong> {pedido.comprador || 'No especificado'}</p>
+                <p><strong>Nombre:</strong> {pedido.comprador.nombre || 'No especificado'}</p>
                 <p><strong>Moneda:</strong> {pedido.moneda || 'No especificada'}</p>
               </div>
             </div>

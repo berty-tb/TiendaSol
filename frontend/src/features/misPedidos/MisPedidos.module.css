@@ -11,7 +11,7 @@
 
 .bodyPedidos {
   min-height: 100vh;
-  background: linear-gradient(135deg, #FFAE5D 0%, #FF9C3F 50%, #d3d3d3 100%);
+  background: #FFDBB8;
   padding: 2rem 1.5rem;
   padding-top: calc(80px + 2rem);
 }

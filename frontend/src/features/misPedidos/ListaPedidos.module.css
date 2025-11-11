@@ -6,19 +6,19 @@
 }
 
 .tituloPrincipal {
-    font-size: 2.5rem;
+    font-size: 6rem;
     font-weight: 700;
-    color: #1f2937;
+    color: black;
     margin-bottom: 0.5rem;
-    background: linear-gradient(135deg, #1f2937, #FFAE5D);
+    background: #FFDBB8;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
 }
 
 .subtitulo {
-    font-size: 1rem;
-    color: #6b7280;
+    font-size: 1.5rem;
+    color: black;
 }
 
 .gridPedidos {
@@ -56,6 +56,10 @@
     }
     
     .tituloPrincipal {
-        font-size: 2rem;
+        font-size: 3rem;
+    }
+
+    .subtitulo{
+        font-size: 0.75
     }
 }

@@ -1,4 +1,6 @@
 import styles from "./MisPedidos.module.css";
+import Header from "../../components/header/Header.jsx";
+import Footer from "../../components/footer/Footer.jsx";
 import {useState} from "react";
 import {Box, CircularProgress, Container, Typography} from "@mui/material";
 import DetallePedido from "./DetallePedido.jsx";
@@ -22,6 +24,8 @@ const MisPedidos = () => {
 
   if (loading) {
     return (
+      <>
+      <Header/>
         <Box sx={{
           display: "flex",
           flexDirection: "column",
@@ -34,11 +38,15 @@ const MisPedidos = () => {
             Cargando pedidos...
           </Typography>
         </Box>
+      <Footer/>
+    </>
     );
   }
 
   if (error) {
     return (
+      <>
+      <Header/>
         <Box sx={{
           textAlign: "center",
           mt: 4,
@@ -53,10 +61,14 @@ const MisPedidos = () => {
           </Typography>
           <Typography color="error">{error}</Typography>
         </Box>
+        <Footer/>
+    </>
     );
   }
 
   return (
+    <>
+      <Header/>
       <div className={styles.bodyPedidos}>
         <Container maxWidth="lg">
           <div className={styles.marginContainer}>
@@ -68,6 +80,8 @@ const MisPedidos = () => {
           </div>
         </Container>
       </div>
+      <Footer/>
+    </>
   );
 };
 
