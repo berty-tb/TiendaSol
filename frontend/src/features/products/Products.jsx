@@ -30,14 +30,19 @@ const Products = () => {
         };
 
         const data = await ProductService.getAllWithFilters(filters);
+        console.log('📦 Datos del backend:', data);
         const productosArray = Array.isArray(data) ? data : data.items || [];
+        console.log('📊 Productos recibidos:', productosArray.length);
 
         setProductos(productosArray);
 
         // Actualizar info de paginado si viene del backend
         if (data.totalPages) {
           setTotalPages(data.totalPages);
-        } else if (!Array.isArray(data)) {
+        } else if (data.total && data.size) {
+          // Calcular totalPages desde total y size
+          setTotalPages(Math.ceil(data.total / data.size));
+        } else {
           setTotalPages(1);
         }
 
