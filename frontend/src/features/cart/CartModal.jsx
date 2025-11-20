@@ -51,7 +51,6 @@ export default function CartModal({open, onClose, onCheckout}) {
 
   const handleClearCart = () => {
     if (!shouldShowConfirmation('clear')) {
-      // Ejecutar directamente sin confirmación
       clearCart();
       setSnackbar({
         open: true,

@@ -16,7 +16,8 @@ export class ProductoService {
         productoData.precio,
         productoData.moneda,
         productoData.stock,
-        productoData.fotos
+        productoData.fotos,
+        this.activo = true,
     );
 
     return await this.productRepository.save(producto);
