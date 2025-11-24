@@ -1,0 +1,188 @@
+@import '../../styles/variables.css';
+
+.container {
+    min-height: 80vh;
+    padding-top: 0;
+}
+
+.loading {
+    text-align: center;
+    padding: var(--spacing-2xl);
+    color: var(--color-text-secondary);
+    font-size: 1rem;
+    margin-top: 90px;
+}
+
+/* Banner del Vendedor - Tipo SubNav */
+.vendedorBanner {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: linear-gradient(135deg,
+        rgba(255, 107, 53, 0.95) 0%,
+        rgba(255, 140, 0, 0.95) 100%);
+    backdrop-filter: blur(10px);
+    border-bottom: 3px solid var(--color-accent);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    margin-top: 70px;
+}
+
+.bannerContent {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: var(--spacing-lg) var(--spacing-xl);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-lg);
+}
+
+.vendedorInfo {
+    flex: 1;
+}
+
+.vendedorNombre {
+    font-size: 1.75rem;
+    font-weight: var(--font-weight-bold);
+    color: white;
+    margin: 0;
+    line-height: 1.2;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.vendedorEmail {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.95rem;
+    margin: var(--spacing-xs) 0 0 0;
+    font-weight: var(--font-weight-medium);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.vendedorEmail::before {
+    content: "📧";
+    font-size: 1rem;
+}
+
+.vendedorStats {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.productosCount {
+    background: white;
+    color: var(--color-accent);
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border-radius: var(--radius-full);
+    font-size: 0.9rem;
+    font-weight: var(--font-weight-bold);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    white-space: nowrap;
+}
+
+/* Grid de 2 columnas: Filtros | Productos Centrados */
+.contentGrid {
+    max-width: 100%;
+    margin: 0;
+    padding: var(--spacing-xl) var(--spacing-md);
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: var(--spacing-xl);
+    align-items: start;
+}
+
+.filtersColumn {
+    /* Columna izquierda: Filtros */
+}
+
+.productsColumn {
+    /* Columna centro: Productos centrados */
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.productosGrid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: flex-start;
+}
+
+@media (max-width: 1200px) {
+    .bannerContent {
+        padding: var(--spacing-md) var(--spacing-lg);
+    }
+
+    .vendedorNombre {
+        font-size: 1.5rem;
+    }
+
+    .contentGrid {
+        grid-template-columns: 280px 1fr;
+        gap: var(--spacing-lg);
+    }
+}
+
+@media (max-width: 1024px) {
+    .contentGrid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-lg);
+    }
+
+    .productsColumn {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .vendedorBanner {
+        top: 0;
+        margin-top: 60px;
+    }
+
+    .bannerContent {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: var(--spacing-md);
+        gap: var(--spacing-md);
+    }
+
+    .vendedorNombre {
+        font-size: 1.35rem;
+    }
+
+    .vendedorEmail {
+        font-size: 0.85rem;
+    }
+
+    .vendedorStats {
+        width: 100%;
+    }
+
+    .productosCount {
+        font-size: 0.85rem;
+        padding: var(--spacing-xs) var(--spacing-md);
+    }
+
+    .contentGrid {
+        padding: var(--spacing-md);
+    }
+
+    .productosGrid {
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .vendedorNombre {
+        font-size: 1.25rem;
+    }
+
+    .productosGrid {
+        justify-content: flex-start;
+    }
+}
+

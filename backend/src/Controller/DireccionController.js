@@ -11,7 +11,12 @@ export class DireccionController {
   async crearDireccion(req, res) {
     try {
       const body = req.body;
-      const direccionParsed = DireccionEntregaSchema.safeParse(body);
+
+      const userId = req.params.id;
+
+      const direccionCompleta = { ...body, usuario: userId };
+
+      const direccionParsed = DireccionEntregaSchema.safeParse(direccionCompleta);
 
       if (direccionParsed.error) {
         return res.status(400).json(direccionParsed.error.issues);
@@ -33,6 +38,21 @@ export class DireccionController {
       return res.status(200).json(direccionesDTO);
     } catch (err) {
       if (err instanceof DireccionInvalida) {
+        return res.status(400).json({error: err.message});
+      }
+      return res.status(500).json({error: err.message});
+    }
+  }
+
+  async listarDireccionesDeUnUsuario(req, res) {
+    try {
+      const user = req.params.id;
+      const direcciones = await this.direccionService.listDireccionesDeUnUsuario(user);
+      const direccionesREST = direcciones.map(DireccionREST);
+      return res.status(200).json(direccionesREST);
+    }
+    catch (err) {
+      if (err instanceof DireccionInvalida){
         return res.status(400).json({error: err.message});
       }
       return res.status(500).json({error: err.message});

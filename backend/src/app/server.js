@@ -1,18 +1,37 @@
-import bodyParser from "body-parser";
+import http from "http";
+import {Server} from "socket.io";
 import {configureRoutes} from "./routes.js";
-import {connectToDB} from "./db/db.js";
-import {initIndexes} from "./db/init-indexes.js";
 
 export const startServer = (app, port, appContext) => {
-    app.use(bodyParser.json());
 
-    app.get("/healthCheck", (req, res) => {
-        res.status(200).send("OK");
-    }); //Sugiero cambiarlo a /health pues "check" puede ser redundante teniendo un GET
+  app.get("/healthCheck", (req, res) => res.status(200).send("OK"));
 
-    configureRoutes(app, appContext);
+  const server = http.createServer(app);
+  const io = new Server(server, {
+    cors: {
+      origin: "http://localhost:3000",
+      methods: ["GET", "POST"],
+      credentials: true
+    },
+  });
 
-    app.listen(port, () => {
-        console.log(`Servidor corriendo en puerto ${port}`);
+
+  io.on("connection", (socket) => {
+    socket.on("registrar_usuario", (userId) => {
+      socket.join(userId);
     });
+
+    socket.on("disconnect", () => {
+    });
+  });
+
+  appContext.io = io;
+  appContext.notificationService.setSocket(io);
+
+  configureRoutes(app, appContext);
+
+  server.listen(port, () => {
+    console.log(`Servidor corriendo en puerto ${port}`);
+  });
 };
+

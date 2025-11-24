@@ -3,22 +3,28 @@ const SORTS = ['price_asc', 'price_desc', 'sold_desc'];
 export class ListadoProductosFiltro {
     constructor({
                     vendedorId,
+                    //q,
                     titulo,
                     descripcion,
                     categoria,
                     minPrice,
                     maxPrice,
                     page = 1,
-                    size = 10,
+                    size = 12,
                     sort = 'price_asc',
                     activo = true,
                 }) {
     
-        if (!vendedorId) throw new Error('vendedorId es requerido');
-        if (!this._esIdValido(vendedorId)) throw new Error('vendedorId debe ser un ObjectId valido');
-
+        // if (!vendedorId) throw new Error('vendedorId es requerido');
+        if (!vendedorId) {
+            this.vendedorId = null;
+        } else if (!this._esIdValido(vendedorId)) {
+            throw new Error('vendedorId debe ser un ObjectId valido');
+        } else {
+            this.vendedorId = vendedorId;
+        }
        
-        this.vendedorId = vendedorId;
+        //this.q = q?.toString().trim() || null; 
         this.titulo       = titulo?.toString().trim() || null;
         this.descripcion  = descripcion?.toString().trim() || null;
         this.categoria = categoria?.toString().trim() || null;
@@ -86,4 +92,5 @@ export class ListadoProductosFiltro {
     getSize() { return this.size; }
     getSort() { return this.sort; }
     isActivo() { return this.activo; }
+   // getQ() { return this.q; }
 }

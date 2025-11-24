@@ -17,6 +17,8 @@ import {NotificacionController} from "../Controller/NotificacionesController.js"
 import {CarritoRepository} from "../Repositories/CarritoRepository.js";
 import {CarritoService} from "../Services/CarritoService.js";
 import {CarritoController} from "../Controller/CarritoController.js";
+import {CheckoutService} from "../Services/CheckoutService.js";
+import {CheckoutController} from "../Controller/CheckoutController.js";
 
 export const buildAppContext = () => {
   const notificationRepository = new NotificacionRepository();
@@ -33,6 +35,7 @@ export const buildAppContext = () => {
   const direccionService = new DireccionService(direccionRepository, userRepository);
   const productoService = new ProductoService(productRepository);
   const carritoService = new CarritoService(carritoRepository, pedidoService, productRepository, userRepository, direccionRepository);
+  const checkoutService = new CheckoutService(productRepository, pedidoService, userRepository, direccionRepository);
 
   const pedidoController = new PedidosController(pedidoService);
   const userController = new UserController(userService);
@@ -40,6 +43,7 @@ export const buildAppContext = () => {
   const productoController = new ProductoController(productoService);
   const notificationController = new NotificacionController(notificationService);
   const carritoController = new CarritoController(carritoService);
+  const checkoutController = new CheckoutController(checkoutService);
 
   return {
     pedidoController,
@@ -48,5 +52,8 @@ export const buildAppContext = () => {
     productoController,
     notificationController,
     carritoController,
+    notificationService,
+    checkoutController,
+    io: null,
   };
 };

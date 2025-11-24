@@ -17,16 +17,18 @@ export class ProductRepository {
         return await this.model.find().exec();
     }
 
-    async findById(id) {
-        const producto = await this.model.findById(id).exec()
-            .findById(id)
-            .populate({path: 'vendedor', select: 'nombre email telefono tipo _id'})
-            .lean()
-            .exec();
+    async findById(id, options = {}) {
+        let query = this.model.findById(id)
+            .populate({path: 'vendedor', select: 'nombre email telefono tipo _id'});
+
+        if (options.session) query = query.session(options.session);
+
+        const producto = await query.lean().exec();
 
         if (!producto) {
             throw new ProductoInexistente(id);
         }
+
         return producto;
     }
 
@@ -49,6 +51,7 @@ export class ProductRepository {
 
         const items = await this.model
             .find(filter, projection)
+            .populate({path: 'vendedor', select: 'nombre email _id'})
             .sort(sort)
             .skip(pagination.skip)
             .limit(pagination.limit)

@@ -1,0 +1,384 @@
+@import '../../styles/variables.css';
+
+/* ===============================
+   PAGE CONTAINER (copiado para OrderConfirmation)
+   =============================== */
+.page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--color-bg-light) 0%, #ffffff 50%, var(--color-accent-light) 100%);
+    font-family: var(--font-family-base);
+    color: var(--color-text-primary);
+    position: relative;
+    overflow-x: hidden;
+    padding: var(--spacing-lg);
+    box-sizing: border-box;
+}
+
+.page::before {
+    content: "";
+    position: fixed;
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: float 20s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.page::after {
+    content: "";
+    position: fixed;
+    bottom: -30%;
+    left: -15%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(14, 165, 233, 0.06) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: float 25s ease-in-out infinite reverse;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+    }
+    50% {
+        transform: translate(30px, -30px) scale(1.1);
+    }
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===============================
+   CONFIRMATION (OrderConfirmation)
+   =============================== */
+.confirmationContainer {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.confirmation {
+    background: var(--color-overlay);
+    backdrop-filter: blur(20px);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-2xl);
+    box-shadow: var(--shadow-xl);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.confirmationHeader {
+    text-align: center;
+    margin-bottom: var(--spacing-2xl);
+    padding-bottom: var(--spacing-xl);
+    border-bottom: 2px solid var(--color-border);
+}
+
+.successIconWrapper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    border-radius: var(--radius-full);
+    background: linear-gradient(135deg, var(--color-success), #16a34a);
+    margin-bottom: var(--spacing-lg);
+    animation: scaleIn 0.5s ease-out;
+    box-shadow: var(--shadow-colored);
+}
+
+.successIcon {
+    font-size: 48px !important;
+    color: white;
+}
+
+.confirmationTitle {
+    margin: 0 0 var(--spacing-md) 0;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-primary);
+    letter-spacing: -0.02em;
+}
+
+.confirmationSubtitle {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 1.1rem;
+    line-height: var(--line-height-normal);
+}
+
+/* ===============================
+   ORDERS GRID & CARDS (OrderConfirmation)
+   =============================== */
+.ordersGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+}
+
+.orderCard {
+    background: var(--color-primary);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--color-border);
+    transition: all var(--transition-base);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.orderCard:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--color-accent);
+}
+
+.orderCardHeader {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 2px solid var(--color-border);
+    min-width: 0;
+}
+
+.orderIcon {
+    font-size: 28px !important;
+    color: var(--color-accent);
+}
+
+.orderCardTitle {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    flex: 1;
+    min-width: 0;
+}
+
+.orderCardSection {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.orderCardLabel {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0;
+}
+
+.orderCardValue {
+    color: var(--color-text-primary);
+    font-size: var(--font-size-body);
+    margin: 0;
+}
+
+.orderAddress {
+    font-style: normal;
+    color: var(--color-text-primary);
+    line-height: var(--line-height-normal);
+    margin: 0;
+}
+
+.orderItemsList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.orderItem {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm);
+    background: var(--color-bg-light);
+    border-radius: var(--radius-sm);
+}
+
+.orderItemQuantity {
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-accent);
+    min-width: 32px;
+}
+
+.orderItemName {
+    flex: 1;
+    color: var(--color-text-primary);
+}
+
+.orderItemPrice {
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-primary);
+}
+
+.orderCardSummary {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-md) 0;
+    margin-top: var(--spacing-sm);
+    border-top: 1px solid var(--color-border);
+}
+
+.orderSummaryRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-xs) 0;
+}
+
+.orderSummaryLabel {
+    font-size: var(--font-size-small);
+    color: var(--color-text-secondary);
+    font-weight: var(--font-weight-medium);
+}
+
+.orderSummaryValue {
+    font-size: var(--font-size-small);
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-medium);
+}
+
+.orderCardTotal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-md) 0;
+    margin-top: var(--spacing-sm);
+    border-top: 2px solid var(--color-border);
+}
+
+.orderTotalLabel {
+    font-size: 1rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+}
+
+.orderTotalValue {
+    font-size: 1.5rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-accent);
+    letter-spacing: -0.02em;
+}
+
+.confirmationActions {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--spacing-xl);
+    padding-top: var(--spacing-xl);
+    border-top: 2px solid var(--color-border);
+}
+
+.confirmationActions .btn {
+    min-width: 200px;
+}
+
+/* ===============================
+   BUTTONS (copiados para OrderConfirmation)
+   =============================== */
+.btn {
+    appearance: none;
+    border: 0;
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-weight: var(--font-weight-semibold);
+    font-size: 1rem;
+    font-family: var(--font-family-base);
+    transition: all var(--transition-base);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    position: relative;
+    overflow: hidden;
+    min-height: 44px;
+}
+
+.btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent);
+    transition: left 0.5s ease;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btnPrimary {
+    background: linear-gradient(135deg, var(--color-gradient-start), var(--color-gradient-end));
+    color: white;
+    box-shadow: var(--shadow-colored);
+}
+
+.btnIcon {
+    font-size: 20px !important;
+}
+
+.btnSpinner {
+    color: white !important;
+}
+
+/* ===============================
+   RESPONSIVE (OrderConfirmation)
+   =============================== */
+@media (max-width: 900px) {
+    .ordersGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .confirmation {
+        padding: var(--spacing-lg);
+    }
+}
