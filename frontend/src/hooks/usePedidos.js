@@ -42,7 +42,7 @@ export const usePedidos = () => {
         setPedidos([]);
       } finally {
         setLoading(false);
-        console.log('✅ Carga de pedidos finalizada');
+        //console.log('✅ Carga de pedidos finalizada');
       }
     };
 

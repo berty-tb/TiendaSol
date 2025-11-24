@@ -46,7 +46,6 @@ const MisPedidos = () => {
   }
 
   if (error) {
-    console.log('🚨 Mostrando pantalla de error:', error);
     const isAuthError = error.includes('401') || error.includes('403') || error.includes('autenticación') || error.includes('token') || error.includes('Token inválido') || error.includes('expirado');
     const isNetworkError = error.includes('Network Error') || error.includes('ERR_CONNECTION');
 

@@ -30,9 +30,9 @@ const Products = () => {
         };
 
         const data = await ProductService.getAllWithFilters(filters);
-        console.log('📦 Datos del backend:', data);
+        //console.log('📦 Datos del backend:', data);
         const productosArray = Array.isArray(data) ? data : data.items || [];
-        console.log('📊 Productos recibidos:', productosArray.length);
+        //console.log('📊 Productos recibidos:', productosArray.length);
 
         setProductos(productosArray);
 
@@ -48,7 +48,7 @@ const Products = () => {
 
         setError('');
       } catch (err) {
-        console.error('Error al cargar productos:', err);
+        //console.error('Error al cargar productos:', err);
         setError('Error al cargar los productos');
       } finally {
         setLoading(false);

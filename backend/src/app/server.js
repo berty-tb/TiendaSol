@@ -7,9 +7,13 @@ export const startServer = (app, port, appContext) => {
   app.get("/healthCheck", (req, res) => res.status(200).send("OK"));
 
   const server = http.createServer(app);
+
+  const rawOrigins = process.env.FRONTEND_ORIGIN || 'http://localhost:3000';
+  const allowedOrigins = rawOrigins.split(',').map(s => s.trim());
+
   const io = new Server(server, {
     cors: {
-      origin: "http://localhost:3000",
+      origin: allowedOrigins,
       methods: ["GET", "POST"],
       credentials: true
     },
@@ -34,4 +38,3 @@ export const startServer = (app, port, appContext) => {
     console.log(`Servidor corriendo en puerto ${port}`);
   });
 };
-
