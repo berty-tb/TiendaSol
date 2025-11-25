@@ -232,23 +232,21 @@ export class ProductoController {
       const q = req.query.q?.trim();
       if (!q) return res.json([]);
 
-      const resultados = await ProductoModel
-          .find(
-              {$text: {$search: q}},
-              {score: {$meta: "textScore"}, nombre: 1}
-          )
-          .sort({score: {$meta: "textScore"}})
+      const resultados = await ProductoModel.find({
+        titulo: {$regex: q, $options: "i"}
+      })
+          .select("titulo _id")
           .limit(5)
-          .exec();
+          .lean();
 
       return res.json(resultados.map(r => ({
         id: r._id,
-        nombre: r.nombre
+        nombre: r.titulo
       })));
+
     } catch (err) {
-      console.error(err);
+      console.error("Error en sugerencias:", err);
       return res.status(500).json({error: err.message});
     }
   }
-
 }
