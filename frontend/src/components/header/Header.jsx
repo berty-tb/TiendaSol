@@ -1,11 +1,13 @@
 import styles from "./Header.module.css"
-// ... tus imports (Person, Search, etc)
 import {useProductSearch} from "../../hooks/useProductSearch";
 import {useUserMenu} from "../../hooks/useUserMenu";
 import {useNavigate} from "react-router-dom";
 import {useUser} from "../../context/UserContext";
 import {useNotifications} from "../../context/NotificationsContext";
-import {Search} from "@mui/icons-material";
+import {Person, Search} from "@mui/icons-material";
+import {Badge, IconButton, Menu, MenuItem} from "@mui/material";
+import CartIconButton from "../../features/cart/CartIconButton";
+import NotificationsIcon from '@mui/icons-material/Notifications';
 
 const Header = () => {
   const {user} = useUser();
@@ -36,7 +38,6 @@ const Header = () => {
             <span className={styles.logoText}>Tienda<b>Sol</b></span>
           </div>
 
-          {/* 2. Asignamos la ref al formulario o al div que envuelve input+lista */}
           <form
               className={styles.searchContainer}
               onSubmit={handleSearchSubmit}
@@ -53,7 +54,6 @@ const Header = () => {
                   className={styles.searchInput}
                   placeholder="Buscar productos..."
                   value={searchTerm}
-                  // Añadimos onFocus para que si vuelves a tocar el input, se reabran si hay texto
                   onFocus={() => {
                     if (searchTerm && suggestions.length > 0) setIsOpen(true);
                   }}
@@ -72,9 +72,81 @@ const Header = () => {
             </div>
           </form>
 
-          {/* ... resto del código (actions, userMenu, etc) igual ... */}
           <div className={styles.actions}>
-            {/* ... */}
+            <CartIconButton className={styles.actionButton}/>
+            {user ? (
+                <>
+                  <div className={styles.actionsGroup}>
+                    <IconButton
+                        aria-label="Notificaciones de usuario"
+                        className={styles.actionButton}
+                    >
+                      <Badge
+                          badgeContent={count}
+                          color="primary"
+                          sx={{
+                            '& .MuiBadge-badge': {
+                              backgroundColor: 'var(--color-accent)',
+                              color: 'white',
+                              fontWeight: 'bold',
+                              fontSize: '0.7rem',
+                            }
+                          }}
+                      >
+                        <NotificationsIcon/>
+                      </Badge>
+                    </IconButton>
+                  </div>
+                  <div className={styles.userMenu}>
+                    <IconButton
+                        aria-label="Perfil de usuario"
+                        onClick={handleOpen}
+                        className={styles.actionButton}
+                    >
+                      <Person/>
+                    </IconButton>
+                    <Menu
+                        {...menuProps}
+                        PaperProps={{
+                          sx: {
+                            mt: 1.5,
+                            minWidth: 200,
+                            borderRadius: 'var(--radius-lg)',
+                            boxShadow: 'var(--shadow-lg)',
+                            border: '1px solid var(--color-border)',
+                            '& .MuiMenuItem-root': {
+                              padding: 'var(--spacing-sm) var(--spacing-md)',
+                              transition: 'all var(--transition-base)',
+                              '&:hover': {
+                                backgroundColor: 'var(--color-accent-light)',
+                                color: 'var(--color-accent)',
+                              }
+                            }
+                          }
+                        }}
+                    >
+                      <MenuItem onClick={() => handleMenuClick('profile')}>
+                        Perfil
+                      </MenuItem>
+                      <MenuItem onClick={() => handleMenuClick('orders')}>
+                        Mis pedidos
+                      </MenuItem>
+                      <MenuItem onClick={() => handleMenuClick('logout')}>
+                        Cerrar sesión
+                      </MenuItem>
+                    </Menu>
+                  </div>
+                </>
+            ) : (
+                <>
+                  <a href="/login" className={styles.loginLink}>
+                    Iniciar sesión
+                  </a>
+                  <a href="/register">
+                    Registrarse
+                  </a>
+                </>
+            )}
           </div>
         </div>
       </header>
