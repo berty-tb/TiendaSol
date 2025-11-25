@@ -6,22 +6,17 @@ import {validateEmail, validateName, validatePassword, validatePhone,} from "../
 export const useRegisterForm = () => {
   const navigate = useNavigate();
 
-  // estados de inputs
-  const [form, setForm] = useState({
-    nombre: "",
-    email: "",
-    password: "",
-    telefono: "",
-  });
+  const [nombre, setNombre] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [telefono, setTelefono] = useState("");
 
-  // errores y estado de cada campo
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
 
-  // Validaciones
   const validators = {
     email: validateEmail,
     nombre: validateName,
@@ -29,19 +24,55 @@ export const useRegisterForm = () => {
     telefono: validatePhone,
   };
 
-  const handleChange = (e) => {
-    const {name, value} = e.target;
-    setForm((prev) => ({...prev, [name]: value}));
-    setError("");
+  const currentValues = {
+    nombre,
+    email,
+    password,
+    telefono,
+  };
 
-    if (touched[name]) {
-      setErrors((prev) => ({...prev, [name]: validators[name](value)}));
+  const handleNombreChange = (e) => {
+    const value = e.target.value;
+    setNombre(value);
+    setError("");
+    if (touched.nombre) {
+      setErrors((prev) => ({...prev, nombre: validateName(value)}));
+    }
+  };
+
+  const handleEmailChange = (e) => {
+    const value = e.target.value;
+    setEmail(value);
+    setError("");
+    if (touched.email) {
+      setErrors((prev) => ({...prev, email: validateEmail(value)}));
+    }
+  };
+
+  const handleTelefonoChange = (e) => {
+    const value = e.target.value;
+    setTelefono(value);
+    setError("");
+    if (touched.telefono) {
+      setErrors((prev) => ({...prev, telefono: validatePhone(value)}));
+    }
+  };
+
+  const handlePasswordChange = (e) => {
+    const value = e.target.value;
+    setPassword(value);
+    setError("");
+    if (touched.password) {
+      setErrors((prev) => ({...prev, password: validatePassword(value)}));
     }
   };
 
   const handleBlur = (name) => {
     setTouched((prev) => ({...prev, [name]: true}));
-    setErrors((prev) => ({...prev, [name]: validators[name](form[name])}));
+    setErrors((prev) => ({
+      ...prev,
+      [name]: validators[name](currentValues[name]),
+    }));
   };
 
   const handlePasswordVisibility = () => {
@@ -53,7 +84,7 @@ export const useRegisterForm = () => {
     if (loading) return;
 
     const newErrors = Object.keys(validators).reduce((acc, key) => {
-      acc[key] = validators[key](form[key]);
+      acc[key] = validators[key](currentValues[key]);
       return acc;
     }, {});
 
@@ -68,7 +99,10 @@ export const useRegisterForm = () => {
     try {
       setLoading(true);
       await UserService.register({
-        ...form,
+        nombre,
+        email,
+        password,
+        telefono,
         tipo: "Comprador",
       });
       navigate("/login");
@@ -84,13 +118,19 @@ export const useRegisterForm = () => {
   };
 
   return {
-    form,
+    nombre,
+    email,
+    password,
+    telefono,
     errors,
     touched,
     loading,
     error,
     showPassword,
-    handleChange,
+    handleNombreChange,
+    handleEmailChange,
+    handleTelefonoChange,
+    handlePasswordChange,
     handleBlur,
     handlePasswordVisibility,
     handleSubmit,
