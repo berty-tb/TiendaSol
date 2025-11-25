@@ -1,8 +1,7 @@
-import {ProductoInvalido, ProductoInexistente} from "../Excepciones/ProductoExceptions.js";
-import {ProductoSchema} from "../Schema/zod/ProductoSchema.js";
+import {ProductoInexistente, ProductoInvalido} from "../Excepciones/ProductoExceptions.js";
 import {ProductoREST, ProductosPageREST} from "../dtos/ProductoREST.js";
-import {ListadoProductosFiltro} from "../queries/ListadoProductosFiltro.js";
-
+import ListadoProductosFiltro from "../dtos/ListadoProductosFiltros.js";
+import {ProductoModel} from "../Schema/mongoose/ProductSchema.js";
 
 /**
  * @swagger
@@ -176,36 +175,78 @@ export class ProductoController {
    *       500:
    *         $ref: '#/components/responses/InternalServerError'
    */
+// controllers/productosController.js
   async listarProductosPorVendedor(req, res) {
     try {
+      const vendedorId = req.query.vendedorId ?? null;
+      const titulo = req.query.titulo ?? null;
+      const descripcion = req.query.descripcion ?? null;
+      const categoria = req.query.categoria ?? null;
+      const minPrice = req.query.minPrice != null ? parseFloat(req.query.minPrice) : null;
+      const maxPrice = req.query.maxPrice != null ? parseFloat(req.query.maxPrice) : null;
+      const page = req.query.page != null ? parseInt(req.query.page, 10) : undefined;
+      const size = req.query.size != null ? parseInt(req.query.size, 10) : undefined;
+      const sort = req.query.sort ?? null;
+
+      let activos = req.query.activo ?? req.query.activos ?? undefined;
+      if (activos !== undefined) {
+        activos = (String(activos).toLowerCase() === "true" || String(activos) === "1");
+      }
+
+      const q = (req.query.q ?? req.query.buscar ?? "").trim() || null;
+
       const filtros = new ListadoProductosFiltro({
-        vendedorId: req.query.vendedorId,
-        titulo: req.query.titulo,
-        descripcion: req.query.descripcion,
-        categoria: req.query.categoria,
-        minPrice: req.query.minPrice,
-        maxPrice: req.query.maxPrice,
-        page: req.query.page,
-        size: req.query.size,
-        sort: req.query.sort,
-        activos: req.query.activo
+        vendedorId,
+        titulo,
+        descripcion,
+        categoria,
+        minPrice,
+        maxPrice,
+        page,
+        size,
+        sort,
+        activo: activos,
+        q
       });
 
       const resultado = await this.productoService.listarProductosPorVendedor(filtros);
 
       return res.status(200).json(ProductosPageREST(resultado));
-
-    } catch (err) {//errores definidos en ListaodProductosFiltro
-      if (err.message.includes('requerido') ||
-          err.message.includes('invalido') ||
-          err.message.includes('mayor') ||
-          err.message.includes('valido') ||
-          err.message.includes('positivo') ||
-          err.message.includes('numero')) {
+    } catch (err) {
+      if (err.message &&
+          (err.message.includes('requerido') ||
+              err.message.includes('invalido') ||
+              err.message.includes('mayor') ||
+              err.message.includes('valido') ||
+              err.message.includes('positivo') ||
+              err.message.includes('numero'))) {
         return res.status(400).json({error: err.message});
       }
-      return res.status(500).json({error: err.message});
+      console.error(err);
+      return res.status(500).json({error: err.message || "error interno"});
     }
   }
 
+  async sugerencias(req, res) {
+    try {
+      const q = req.query.q?.trim();
+      if (!q) return res.json([]);
+
+      const resultados = await ProductoModel.find({
+        titulo: {$regex: q, $options: "i"}
+      })
+          .select("titulo _id")
+          .limit(5)
+          .lean();
+
+      return res.json(resultados.map(r => ({
+        id: r._id,
+        nombre: r.titulo
+      })));
+
+    } catch (err) {
+      console.error("Error en sugerencias:", err);
+      return res.status(500).json({error: err.message});
+    }
+  }
 }

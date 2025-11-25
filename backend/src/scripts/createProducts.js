@@ -67,12 +67,12 @@ async function main() {
       });
 
       if (!res.ok) {
-        console.error(`❌ Error en producto ${i + 1}:`, await res.text());
+        //console.error(`❌ Error en producto ${i + 1}:`, await res.text());
       } else {
-        console.log(`✅ Producto ${i + 1} cargado correctamente`);
+        //console.log(`✅ Producto ${i + 1} cargado correctamente`);
       }
     } catch (err) {
-      console.error(`⚠️ Falló el envío del producto ${i + 1}:`, err.message);
+      //console.error(`⚠️ Falló el envío del producto ${i + 1}:`, err.message);
     }
   }
 }

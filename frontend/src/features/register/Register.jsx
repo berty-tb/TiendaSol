@@ -17,10 +17,17 @@ const Register = () => {
     loading,
     error,
     showPassword,
-    handleChange,
     handleBlur,
     handlePasswordVisibility,
     handleSubmit,
+    nombre,
+    email,
+    password,
+    telefono,
+    handleEmailChange,
+    handleNombreChange,
+    handlePasswordChange,
+    handleTelefonoChange
   } = useRegisterForm();
 
   return (
@@ -79,8 +86,8 @@ const Register = () => {
                 label="Nombre completo"
                 type="text"
                 name="nombre"
-                value={form.nombre}
-                onChange={handleChange}
+                value={nombre}
+                onChange={handleNombreChange}
                 onBlur={() => handleBlur("nombre")}
                 error={!!errors.nombre}
                 errorMessage={errors.nombre}
@@ -93,8 +100,8 @@ const Register = () => {
                 label="Correo electrónico"
                 type="email"
                 name="email"
-                value={form.email}
-                onChange={handleChange}
+                value={email}
+                onChange={handleEmailChange}
                 onBlur={() => handleBlur("email")}
                 error={!!errors.email}
                 errorMessage={errors.email}
@@ -107,8 +114,8 @@ const Register = () => {
                 label="Número de teléfono"
                 type="text"
                 name="telefono"
-                value={form.telefono}
-                onChange={handleChange}
+                value={telefono}
+                onChange={handleTelefonoChange}
                 onBlur={() => handleBlur("telefono")}
                 error={!!errors.telefono}
                 errorMessage={errors.telefono}
@@ -121,8 +128,8 @@ const Register = () => {
                 label="Contraseña"
                 type="password"
                 name="password"
-                value={form.password}
-                onChange={handleChange}
+                value={password}
+                onChange={handlePasswordChange}
                 onBlur={() => handleBlur("password")}
                 error={!!errors.password}
                 errorMessage={errors.password}

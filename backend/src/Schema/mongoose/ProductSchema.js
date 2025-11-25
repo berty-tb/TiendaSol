@@ -67,8 +67,24 @@ ProductoSchema.index({vendedor: 1, activo: 1, titulo: 1});
 ProductoSchema.index({vendedor: 1, activo: 1, descripcion: 1});
 ProductoSchema.index({vendedor: 1, activo: 1, "categorias.nombre": 1});
 
-ProductoSchema.index({vendedor: 1, precio: 1});      // Listar por vendedor | ord_asc por precio
-ProductoSchema.index({vendedor: 1, soldCount: -1});  // Listar por vendedor | ord_desc por mas vendido
-ProductoSchema.index({vendedor: 1, activo: 1});      // No importa el orden, se usa para filtrado
+ProductoSchema.index({vendedor: 1, precio: 1});
+ProductoSchema.index({vendedor: 1, soldCount: -1});
+ProductoSchema.index({vendedor: 1, activo: 1});
+
+ProductoSchema.index(
+    {
+      nombre: "text",
+      descripcion: "text",
+      categoria: "text"
+    },
+    {
+      weights: {
+        nombre: 10,
+        categoria: 5,
+        descripcion: 1
+      },
+      name: "TextIndex"
+    }
+);
 
 export const ProductoModel = model("Producto", ProductoSchema);

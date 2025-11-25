@@ -1,20 +1,30 @@
 import styles from "./Header.module.css"
-import {Person, Search} from "@mui/icons-material";
-import {Badge, IconButton, Menu, MenuItem} from "@mui/material";
-import NotificationsIcon from '@mui/icons-material/Notifications';
-import {useUser} from "../../context/UserContext";
-import {useNotifications} from "../../context/NotificationsContext";
-import CartIconButton from "../../features/cart/CartIconButton";
 import {useProductSearch} from "../../hooks/useProductSearch";
 import {useUserMenu} from "../../hooks/useUserMenu";
 import {useNavigate} from "react-router-dom";
+import {useUser} from "../../context/UserContext";
+import {useNotifications} from "../../context/NotificationsContext";
+import {Person, Search} from "@mui/icons-material";
+import {Badge, IconButton, Menu, MenuItem} from "@mui/material";
+import CartIconButton from "../../features/cart/CartIconButton";
+import NotificationsIcon from '@mui/icons-material/Notifications';
 
 const Header = () => {
   const {user} = useUser();
   const {count} = useNotifications();
   const navigate = useNavigate();
 
-  const {searchTerm, setSearchTerm, handleSearchSubmit} = useProductSearch();
+  const {
+    searchTerm,
+    setSearchTerm,
+    handleSearchSubmit,
+    isOpen,
+    selectSuggestion,
+    suggestions,
+    wrapperRef,
+    setIsOpen,
+  } = useProductSearch();
+
   const {menuProps, handleOpen, handleMenuClick} = useUserMenu();
 
   const handleLogoClick = () => {
@@ -28,18 +38,40 @@ const Header = () => {
             <span className={styles.logoText}>Tienda<b>Sol</b></span>
           </div>
 
-          <form className={styles.searchContainer} onSubmit={handleSearchSubmit} role="search">
-            <button type="submit" className={styles.searchButton} aria-label="Buscar productos">
+          <form
+              className={styles.searchContainer}
+              onSubmit={handleSearchSubmit}
+              role="search"
+              ref={wrapperRef}
+          >
+            <button type="submit" className={styles.searchButton}>
               <Search className={styles.searchIcon}/>
             </button>
-            <input
-                type="text"
-                className={styles.searchInput}
-                placeholder="Buscar productos..."
-                value={searchTerm}
-                onChange={(event) => setSearchTerm(event.target.value)}
-            />
+
+            <div className={styles.wrapper}>
+              <input
+                  type="text"
+                  className={styles.searchInput}
+                  placeholder="Buscar productos..."
+                  value={searchTerm}
+                  onFocus={() => {
+                    if (searchTerm && suggestions.length > 0) setIsOpen(true);
+                  }}
+                  onChange={(event) => setSearchTerm(event.target.value)}
+              />
+
+              {isOpen && suggestions.length > 0 && (
+                  <ul className={styles.suggestions}>
+                    {suggestions.map(s => (
+                        <li key={s.id} onClick={() => selectSuggestion(s.nombre)}>
+                          {s.nombre}
+                        </li>
+                    ))}
+                  </ul>
+              )}
+            </div>
           </form>
+
           <div className={styles.actions}>
             <CartIconButton className={styles.actionButton}/>
             {user ? (
@@ -121,4 +153,3 @@ const Header = () => {
   )
 }
 export default Header;
-

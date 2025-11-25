@@ -10,12 +10,27 @@ import cors from "cors";
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+const rawOrigins = process.env.FRONTEND_ORIGIN || 'http://localhost:3000';
+const allowedOrigins = rawOrigins.split(',').map(s => s.trim());
+
 app.use(cors({
-  origin: "http://localhost:3000", // o el puerto de tu frontend
-  credentials: true, // si usas cookies o headers de autenticación
+  origin: function(origin, callback) {
+    if (!origin) return callback(null, true);
+    if (allowedOrigins.indexOf(origin) !== -1) {
+      return callback(null, true);
+    } else {
+      return callback(new Error('CORS policy: Origin not allowed'), false);
+    }
+  },
+  credentials: true,
 }));
 
 app.use(express.json());
+
+// lo tengo que poner aca tambien aunque este en las rutas por compatibilidad para el deploy
+app.get('/health', (req, res) => {
+  res.status(200).json({ status: 'ok' });
+});
 
 (async () => {
   try {
@@ -42,8 +57,8 @@ app.use(express.json());
     const appContext = buildAppContext();
     startServer(app, PORT, appContext);
 
-    console.log(`documentacion swagger: http://localhost:${PORT}/api-docs`);
-    console.log(`spec json: http://localhost:${PORT}/api-docs.json`);
+    //console.log(`documentacion swagger: http://localhost:${PORT}/api-docs`);
+    //console.log(`spec json: http://localhost:${PORT}/api-docs.json`);
   } catch (err) {
     console.error("Error arrancando la app:", err);
     process.exit(1);
