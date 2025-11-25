@@ -14,7 +14,7 @@ const Header = () => {
   const {count} = useNotifications();
   const navigate = useNavigate();
 
-  const {searchTerm, setSearchTerm, handleSearchSubmit} = useProductSearch();
+  const {searchTerm, setSearchTerm, handleSearchSubmit, isOpen, selectSuggestion, suggestions} = useProductSearch();
   const {menuProps, handleOpen, handleMenuClick} = useUserMenu();
 
   const handleLogoClick = () => {
@@ -29,17 +29,31 @@ const Header = () => {
           </div>
 
           <form className={styles.searchContainer} onSubmit={handleSearchSubmit} role="search">
-            <button type="submit" className={styles.searchButton} aria-label="Buscar productos">
+            <button type="submit" className={styles.searchButton}>
               <Search className={styles.searchIcon}/>
             </button>
-            <input
-                type="text"
-                className={styles.searchInput}
-                placeholder="Buscar productos..."
-                value={searchTerm}
-                onChange={(event) => setSearchTerm(event.target.value)}
-            />
+
+            <div className={styles.wrapper}>
+              <input
+                  type="text"
+                  className={styles.searchInput}
+                  placeholder="Buscar productos..."
+                  value={searchTerm}
+                  onChange={(event) => setSearchTerm(event.target.value)}
+              />
+
+              {isOpen && suggestions.length > 0 && (
+                  <ul className={styles.suggestions}>
+                    {suggestions.map(s => (
+                        <li key={s.id} onClick={() => selectSuggestion(s.nombre)}>
+                          {s.nombre}
+                        </li>
+                    ))}
+                  </ul>
+              )}
+            </div>
           </form>
+
           <div className={styles.actions}>
             <CartIconButton className={styles.actionButton}/>
             {user ? (

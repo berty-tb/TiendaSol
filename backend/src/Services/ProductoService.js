@@ -1,6 +1,6 @@
-import {ListadoProductosFiltro} from "../queries/ListadoProductosFiltro.js";
 import {Page} from "../pagination/Page.js";
 import {Producto} from "../Domain/Producto.js";
+import ListadoProductosFiltro from "../dtos/ListadoProductosFiltros.js";
 
 export class ProductoService {
   constructor(productRepository) {
@@ -24,20 +24,18 @@ export class ProductoService {
   }
 
   async listarProductosPorVendedor(filtros) {
-    const filtroParams = (filtros instanceof ListadoProductosFiltro)
+    const filtroParams = (filtros instanceof Object && filtros.constructor.name === "ListadoProductosFiltro")
         ? filtros
         : new ListadoProductosFiltro(filtros);
 
     const {items, total} = await this.productRepository.listarPorVendedor(filtroParams);
 
-    const page = new Page({
+    return new Page({
       items,
       total,
-      page: filtroParams.page,
-      size: filtroParams.size,
+      page: filtroParams.getPage(),
+      size: filtroParams.getSize()
     });
-
-    return page;
   }
 
   async listProductos() {
